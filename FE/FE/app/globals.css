@@ -1,0 +1,32 @@
+@import "tailwindcss";
+
+:root {
+  color-scheme: light dark;
+}
+
+html,
+body {
+  min-height: 100%;
+  margin: 0;
+  background-color: #ffffff;
+  color: #0f172a;
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
+
+.dark body {
+  background-color: #0f172a;
+  color: #f8fafc;
+}
+
+html.dark {
+  color-scheme: dark;
+}
+@variant dark (&:is(.dark *));
+
+html, body {
+  min-height: 100%;
+}
+
+html {
+  transition: background-color 0.2s ease, color 0.2s ease;
+}
