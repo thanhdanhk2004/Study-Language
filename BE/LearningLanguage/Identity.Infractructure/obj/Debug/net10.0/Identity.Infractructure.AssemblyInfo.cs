@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("Identity.Infractructure")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+933142aa5c83a3732ecd4bcef90cbf3d953f4677")]
 [assembly: System.Reflection.AssemblyProductAttribute("Identity.Infractructure")]
 [assembly: System.Reflection.AssemblyTitleAttribute("Identity.Infractructure")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]

@@ -1,12 +1,85 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\add\\source\\repos\\LearningLanguage\\",
-  "Documents": [],
+  "WorkspaceRootPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\",
+  "Documents": [
+    {
+      "AbsoluteMoniker": "D:0:0:{8FA83F98-C147-484F-A605-B929F798B89D}|User.Domain\\User.Domain.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\user.domain\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8FA83F98-C147-484F-A605-B929F798B89D}|User.Domain\\User.Domain.csproj|solutionrelative:user.domain\\user.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FD2702F6-7A2D-4345-94CC-E116F51514B8}|LanguageLearning.Api\\LanguageLearning.Api.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\languagelearning.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FD2702F6-7A2D-4345-94CC-E116F51514B8}|LanguageLearning.Api\\LanguageLearning.Api.csproj|solutionrelative:languagelearning.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FD2702F6-7A2D-4345-94CC-E116F51514B8}|LanguageLearning.Api\\LanguageLearning.Api.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\languagelearning.api\\languagelearning.api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}",
+      "RelativeMoniker": "D:0:0:{FD2702F6-7A2D-4345-94CC-E116F51514B8}|LanguageLearning.Api\\LanguageLearning.Api.csproj|solutionrelative:languagelearning.api\\languagelearning.api.http||{5703B403-55E7-4C63-8C88-A8F52C7A45C5}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{FD2702F6-7A2D-4345-94CC-E116F51514B8}|LanguageLearning.Api\\LanguageLearning.Api.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\languagelearning.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}",
+      "RelativeMoniker": "D:0:0:{FD2702F6-7A2D-4345-94CC-E116F51514B8}|LanguageLearning.Api\\LanguageLearning.Api.csproj|solutionrelative:languagelearning.api\\appsettings.json||{90A6B3A7-C1A3-4009-A288-E2FF89E96FA0}"
+    }
+  ],
   "DocumentGroupContainers": [
     {
       "Orientation": 0,
       "VerticalTabListWidth": 256,
-      "DocumentGroups": []
+      "DocumentGroups": [
+        {
+          "DockedWidth": 200,
+          "SelectedChildIndex": 0,
+          "Children": [
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "User.cs",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Domain\\User.cs",
+              "RelativeDocumentMoniker": "User.Domain\\User.cs",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Domain\\User.cs",
+              "RelativeToolTip": "User.Domain\\User.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAuAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-06T14:27:21.355Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "LanguageLearning.Api.http",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\LanguageLearning.Api.http",
+              "RelativeDocumentMoniker": "LanguageLearning.Api\\LanguageLearning.Api.http",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\LanguageLearning.Api.http",
+              "RelativeToolTip": "LanguageLearning.Api\\LanguageLearning.Api.http",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.003502|",
+              "WhenOpened": "2026-07-06T13:39:44.193Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "appsettings.json",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\appsettings.json",
+              "RelativeDocumentMoniker": "LanguageLearning.Api\\appsettings.json",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\appsettings.json",
+              "RelativeToolTip": "LanguageLearning.Api\\appsettings.json",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.001642|",
+              "WhenOpened": "2026-07-06T13:39:42.705Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "Program.cs",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\Program.cs",
+              "RelativeDocumentMoniker": "LanguageLearning.Api\\Program.cs",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\Program.cs",
+              "RelativeToolTip": "LanguageLearning.Api\\Program.cs",
+              "ViewState": "AgIAAAkAAAAAAAAAAAAAABAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-05T14:45:32.975Z"
+            }
+          ]
+        }
+      ]
     }
   ]
 }

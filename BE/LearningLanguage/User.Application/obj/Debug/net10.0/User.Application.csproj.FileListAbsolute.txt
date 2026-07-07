@@ -1,0 +1,12 @@
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\bin\Debug\net10.0\User.Application.deps.json
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\bin\Debug\net10.0\User.Application.dll
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\bin\Debug\net10.0\User.Application.pdb
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\obj\Debug\net10.0\User.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\obj\Debug\net10.0\User.Application.AssemblyInfoInputs.cache
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\obj\Debug\net10.0\User.Application.AssemblyInfo.cs
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\obj\Debug\net10.0\User.Application.csproj.CoreCompileInputs.cache
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\obj\Debug\net10.0\User.Application.sourcelink.json
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\obj\Debug\net10.0\User.Application.dll
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\obj\Debug\net10.0\refint\User.Application.dll
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\obj\Debug\net10.0\User.Application.pdb
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\obj\Debug\net10.0\ref\User.Application.dll

@@ -1,17 +1,17 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\add\\source\\repos\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj": {}
+    "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj": {}
   },
   "projects": {
-    "C:\\Users\\add\\source\\repos\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj": {
+    "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\add\\source\\repos\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj",
         "projectName": "Identity.Domain",
-        "projectPath": "C:\\Users\\add\\source\\repos\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj",
+        "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj",
         "packagesPath": "C:\\Users\\add\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\add\\source\\repos\\LearningLanguage\\Identity.Domain\\obj\\",
+        "outputPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
           "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"

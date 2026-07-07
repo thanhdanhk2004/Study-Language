@@ -1,0 +1,12 @@
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\Identity.Application\bin\Debug\net10.0\Identity.Application.deps.json
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\Identity.Application\bin\Debug\net10.0\Identity.Application.dll
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\Identity.Application\bin\Debug\net10.0\Identity.Application.pdb
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\Identity.Application\obj\Debug\net10.0\Identity.Application.GeneratedMSBuildEditorConfig.editorconfig
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\Identity.Application\obj\Debug\net10.0\Identity.Application.AssemblyInfoInputs.cache
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\Identity.Application\obj\Debug\net10.0\Identity.Application.AssemblyInfo.cs
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\Identity.Application\obj\Debug\net10.0\Identity.Application.csproj.CoreCompileInputs.cache
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\Identity.Application\obj\Debug\net10.0\Identity.Application.sourcelink.json
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\Identity.Application\obj\Debug\net10.0\Identity.Application.dll
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\Identity.Application\obj\Debug\net10.0\refint\Identity.Application.dll
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\Identity.Application\obj\Debug\net10.0\Identity.Application.pdb
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\Identity.Application\obj\Debug\net10.0\ref\Identity.Application.dll

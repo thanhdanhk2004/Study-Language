@@ -1,10 +1,54 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\add\\source\\repos\\LearningLanguage\\",
+  "WorkspaceRootPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\",
   "Documents": [
     {
-      "AbsoluteMoniker": "D:0:0:{FD2702F6-7A2D-4345-94CC-E116F51514B8}|LanguageLearning.Api\\LanguageLearning.Api.csproj|c:\\users\\add\\source\\repos\\learninglanguage\\languagelearning.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
-      "RelativeMoniker": "D:0:0:{FD2702F6-7A2D-4345-94CC-E116F51514B8}|LanguageLearning.Api\\LanguageLearning.Api.csproj|solutionrelative:languagelearning.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+      "AbsoluteMoniker": "D:0:0:{59B05E70-8E1E-4F91-8C57-0204CDD9EF23}|Identity.Infractructure\\Identity.Infractructure.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\identity.infractructure\\configuration\\refreshtokenconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{59B05E70-8E1E-4F91-8C57-0204CDD9EF23}|Identity.Infractructure\\Identity.Infractructure.csproj|solutionrelative:identity.infractructure\\configuration\\refreshtokenconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6E5052-F699-4F86-AAE1-4F0DE9806B6E}|Identity.Domain\\Identity.Domain.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\identity.domain\\entities\\refreshtoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F6E5052-F699-4F86-AAE1-4F0DE9806B6E}|Identity.Domain\\Identity.Domain.csproj|solutionrelative:identity.domain\\entities\\refreshtoken.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6E5052-F699-4F86-AAE1-4F0DE9806B6E}|Identity.Domain\\Identity.Domain.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\identity.domain\\entities\\account.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F6E5052-F699-4F86-AAE1-4F0DE9806B6E}|Identity.Domain\\Identity.Domain.csproj|solutionrelative:identity.domain\\entities\\account.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59B05E70-8E1E-4F91-8C57-0204CDD9EF23}|Identity.Infractructure\\Identity.Infractructure.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\identity.infractructure\\configuration\\rolepermissionconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{59B05E70-8E1E-4F91-8C57-0204CDD9EF23}|Identity.Infractructure\\Identity.Infractructure.csproj|solutionrelative:identity.infractructure\\configuration\\rolepermissionconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6E5052-F699-4F86-AAE1-4F0DE9806B6E}|Identity.Domain\\Identity.Domain.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\identity.domain\\entities\\permissionrole.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F6E5052-F699-4F86-AAE1-4F0DE9806B6E}|Identity.Domain\\Identity.Domain.csproj|solutionrelative:identity.domain\\entities\\permissionrole.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59B05E70-8E1E-4F91-8C57-0204CDD9EF23}|Identity.Infractructure\\Identity.Infractructure.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\identity.infractructure\\configuration\\accountroleconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{59B05E70-8E1E-4F91-8C57-0204CDD9EF23}|Identity.Infractructure\\Identity.Infractructure.csproj|solutionrelative:identity.infractructure\\configuration\\accountroleconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59B05E70-8E1E-4F91-8C57-0204CDD9EF23}|Identity.Infractructure\\Identity.Infractructure.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\identity.infractructure\\configuration\\permissionconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{59B05E70-8E1E-4F91-8C57-0204CDD9EF23}|Identity.Infractructure\\Identity.Infractructure.csproj|solutionrelative:identity.infractructure\\configuration\\permissionconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5F6E5052-F699-4F86-AAE1-4F0DE9806B6E}|Identity.Domain\\Identity.Domain.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\identity.domain\\entities\\role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5F6E5052-F699-4F86-AAE1-4F0DE9806B6E}|Identity.Domain\\Identity.Domain.csproj|solutionrelative:identity.domain\\entities\\role.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59B05E70-8E1E-4F91-8C57-0204CDD9EF23}|Identity.Infractructure\\Identity.Infractructure.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\identity.infractructure\\configuration\\roleconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{59B05E70-8E1E-4F91-8C57-0204CDD9EF23}|Identity.Infractructure\\Identity.Infractructure.csproj|solutionrelative:identity.infractructure\\configuration\\roleconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{59B05E70-8E1E-4F91-8C57-0204CDD9EF23}|Identity.Infractructure\\Identity.Infractructure.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\identity.infractructure\\configuration\\accountconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{59B05E70-8E1E-4F91-8C57-0204CDD9EF23}|Identity.Infractructure\\Identity.Infractructure.csproj|solutionrelative:identity.infractructure\\configuration\\accountconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{7655B988-59A1-4EE3-8888-16AD0E9C6CF4}|User.Infractructure\\User.Infractructure.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\user.infractructure\\configuration\\userconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{7655B988-59A1-4EE3-8888-16AD0E9C6CF4}|User.Infractructure\\User.Infractructure.csproj|solutionrelative:user.infractructure\\configuration\\userconfiguration.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{8FA83F98-C147-484F-A605-B929F798B89D}|User.Domain\\User.Domain.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\user.domain\\entities\\users.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{8FA83F98-C147-484F-A605-B929F798B89D}|User.Domain\\User.Domain.csproj|solutionrelative:user.domain\\entities\\users.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
   "DocumentGroupContainers": [
@@ -14,19 +58,162 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
-          "SelectedChildIndex": 0,
+          "SelectedChildIndex": 1,
           "Children": [
             {
               "$type": "Document",
-              "DocumentIndex": 0,
-              "Title": "Program.cs",
-              "DocumentMoniker": "C:\\Users\\add\\source\\repos\\LearningLanguage\\LanguageLearning.Api\\Program.cs",
-              "RelativeDocumentMoniker": "LanguageLearning.Api\\Program.cs",
-              "ToolTip": "C:\\Users\\add\\source\\repos\\LearningLanguage\\LanguageLearning.Api\\Program.cs",
-              "RelativeToolTip": "LanguageLearning.Api\\Program.cs",
-              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAwAAAABAAAAAAAAAA==",
+              "DocumentIndex": 1,
+              "Title": "RefreshToken.cs",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Entities\\RefreshToken.cs",
+              "RelativeDocumentMoniker": "Identity.Domain\\Entities\\RefreshToken.cs",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Entities\\RefreshToken.cs",
+              "RelativeToolTip": "Identity.Domain\\Entities\\RefreshToken.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
-              "WhenOpened": "2026-07-05T14:45:32.975Z",
+              "WhenOpened": "2026-07-07T15:13:16.129Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "RefreshTokenConfiguration.cs",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Infractructure\\Configuration\\RefreshTokenConfiguration.cs",
+              "RelativeDocumentMoniker": "Identity.Infractructure\\Configuration\\RefreshTokenConfiguration.cs",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Infractructure\\Configuration\\RefreshTokenConfiguration.cs",
+              "RelativeToolTip": "Identity.Infractructure\\Configuration\\RefreshTokenConfiguration.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwBIAAAA1AAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-07T15:12:00.409Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 4,
+              "Title": "PermissionRole.cs",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Entities\\PermissionRole.cs",
+              "RelativeDocumentMoniker": "Identity.Domain\\Entities\\PermissionRole.cs",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Entities\\PermissionRole.cs",
+              "RelativeToolTip": "Identity.Domain\\Entities\\PermissionRole.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAQAAAAXAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-07T15:09:54.04Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 3,
+              "Title": "RolePermissionConfiguration.cs",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Infractructure\\Configuration\\RolePermissionConfiguration.cs",
+              "RelativeDocumentMoniker": "Identity.Infractructure\\Configuration\\RolePermissionConfiguration.cs",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Infractructure\\Configuration\\RolePermissionConfiguration.cs",
+              "RelativeToolTip": "Identity.Infractructure\\Configuration\\RolePermissionConfiguration.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAQwBcAAAAyAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-07T15:08:21.292Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 5,
+              "Title": "AccountRoleConfiguration.cs",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Infractructure\\Configuration\\AccountRoleConfiguration.cs",
+              "RelativeDocumentMoniker": "Identity.Infractructure\\Configuration\\AccountRoleConfiguration.cs",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Infractructure\\Configuration\\AccountRoleConfiguration.cs",
+              "RelativeToolTip": "Identity.Infractructure\\Configuration\\AccountRoleConfiguration.cs",
+              "ViewState": "AgIAAAoAAAAAAAAAAAAuwBQAAAApAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-07T15:06:15.307Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+              "Title": "Account.cs",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Entities\\Account.cs",
+              "RelativeDocumentMoniker": "Identity.Domain\\Entities\\Account.cs",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Entities\\Account.cs",
+              "RelativeToolTip": "Identity.Domain\\Entities\\Account.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-07T14:57:30.796Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 6,
+              "Title": "PermissionConfiguration.cs",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Infractructure\\Configuration\\PermissionConfiguration.cs",
+              "RelativeDocumentMoniker": "Identity.Infractructure\\Configuration\\PermissionConfiguration.cs",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Infractructure\\Configuration\\PermissionConfiguration.cs",
+              "RelativeToolTip": "Identity.Infractructure\\Configuration\\PermissionConfiguration.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAwAAABJAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-07T15:05:19.446Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 8,
+              "Title": "RoleConfiguration.cs",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Infractructure\\Configuration\\RoleConfiguration.cs",
+              "RelativeDocumentMoniker": "Identity.Infractructure\\Configuration\\RoleConfiguration.cs",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Infractructure\\Configuration\\RoleConfiguration.cs",
+              "RelativeToolTip": "Identity.Infractructure\\Configuration\\RoleConfiguration.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAmwA4AAAAjAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-07T15:04:03.269Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 7,
+              "Title": "Role.cs",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Entities\\Role.cs",
+              "RelativeDocumentMoniker": "Identity.Domain\\Entities\\Role.cs",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Entities\\Role.cs",
+              "RelativeToolTip": "Identity.Domain\\Entities\\Role.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-07T15:03:47.221Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 9,
+              "Title": "AccountConfiguration.cs",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Infractructure\\Configuration\\AccountConfiguration.cs",
+              "RelativeDocumentMoniker": "Identity.Infractructure\\Configuration\\AccountConfiguration.cs",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Infractructure\\Configuration\\AccountConfiguration.cs",
+              "RelativeToolTip": "Identity.Infractructure\\Configuration\\AccountConfiguration.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAoAAAAnAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-07T14:58:10.127Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 11,
+              "Title": "Users.cs",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Domain\\Entities\\Users.cs",
+              "RelativeDocumentMoniker": "User.Domain\\Entities\\Users.cs",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Domain\\Entities\\Users.cs",
+              "RelativeToolTip": "User.Domain\\Entities\\Users.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAUAAAAVAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-07T14:48:25.825Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 10,
+              "Title": "UserConfiguration.cs",
+              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Infractructure\\Configuration\\UserConfiguration.cs",
+              "RelativeDocumentMoniker": "User.Infractructure\\Configuration\\UserConfiguration.cs",
+              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Infractructure\\Configuration\\UserConfiguration.cs",
+              "RelativeToolTip": "User.Infractructure\\Configuration\\UserConfiguration.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAAEAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-07T14:40:20.731Z",
               "EditorCaption": ""
             }
           ]
