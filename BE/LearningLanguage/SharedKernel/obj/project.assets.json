@@ -8,23 +8,25 @@
     "net10.0": []
   },
   "packageFolders": {
-    "C:\\Users\\add\\.nuget\\packages\\": {},
-    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {}
+    "C:\\Users\\daniel.le\\.nuget\\packages\\": {},
+    "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages": {},
+    "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder": {}
   },
   "project": {
     "version": "1.0.0",
     "restore": {
-      "projectUniqueName": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\SharedKernel\\SharedKernel.csproj",
+      "projectUniqueName": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\SharedKernel\\SharedKernel.csproj",
       "projectName": "SharedKernel",
-      "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\SharedKernel\\SharedKernel.csproj",
-      "packagesPath": "C:\\Users\\add\\.nuget\\packages\\",
-      "outputPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\SharedKernel\\obj\\",
+      "projectPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\SharedKernel\\SharedKernel.csproj",
+      "packagesPath": "C:\\Users\\daniel.le\\.nuget\\packages\\",
+      "outputPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\SharedKernel\\obj\\",
       "projectStyle": "PackageReference",
       "fallbackFolders": [
-        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+        "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+        "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
       ],
       "configFilePaths": [
-        "C:\\Users\\add\\AppData\\Roaming\\NuGet\\NuGet.Config",
+        "C:\\Users\\daniel.le\\AppData\\Roaming\\NuGet\\NuGet.Config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
         "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
       ],
@@ -33,7 +35,6 @@
       ],
       "sources": {
         "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-        "C:\\Program Files\\dotnet\\library-packs": {},
         "https://api.nuget.org/v3/index.json": {}
       },
       "frameworks": {
@@ -75,7 +76,7 @@
             "privateAssets": "all"
           }
         },
-        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
+        "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
         "packagesToPrune": {
           "Microsoft.CSharp": "(,4.7.32767]",
           "Microsoft.VisualBasic": "(,10.4.32767]",
