@@ -1,12 +1,9 @@
 <Solution>
   <Folder Name="/Modules/" />
-  <Folder Name="/Modules/Assessment/" />
   <Folder Name="/Modules/Identity/">
     <Project Path="Identity.Application/Identity.Application.csproj" Id="f4fc5b6e-66ec-4aec-826d-92e020b15513" />
     <Project Path="Identity.Domain/Identity.Domain.csproj" Id="5f6e5052-f699-4f86-aae1-4f0de9806b6e" />
-    <Project Path="Identity.Infractructure/Identity.Infractructure.csproj" Id="59b05e70-8e1e-4f91-8c57-0204cdd9ef23" />
   </Folder>
-  <Folder Name="/Modules/Learning/" />
   <Folder Name="/Modules/User/">
     <Project Path="User.Application/User.Application.csproj" Id="ba653c63-1224-4943-a74d-1cdbed6c5545" />
     <Project Path="User.Domain/User.Domain.csproj" Id="8fa83f98-c147-484f-a605-b929f798b89d" />

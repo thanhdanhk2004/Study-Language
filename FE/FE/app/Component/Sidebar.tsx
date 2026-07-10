@@ -1,6 +1,7 @@
 "use client";
 
 import { useState } from "react";
+import { useLanguage } from "../Context/LanguageContext";
 import {
   Menu,
   X,
@@ -13,7 +14,21 @@ import {
   Calendar,
   FileText,
   ChevronLeft,
+  type LucideIcon,
 } from "lucide-react";
+
+type SidebarSubItem = {
+  id: string;
+  label: string;
+  children?: string[];
+};
+
+type SidebarNavItem = {
+  id: string;
+  label: string;
+  icon: LucideIcon;
+  submenu: SidebarSubItem[] | null;
+};
 
 export default function Sidebar() {
   const [openSidebar, setOpenSidebar] = useState(false);
@@ -26,6 +41,8 @@ export default function Sidebar() {
     projects: false,
   });
 
+  const { t } = useLanguage();
+
   const toggleMenu = (key: string) => {
     setOpenMenus((prev: any) => ({
       ...prev,
@@ -33,59 +50,67 @@ export default function Sidebar() {
     }));
   };
 
-  const navItems = [
+  const navItems: SidebarNavItem[] = [
     {
       id: "dashboard",
-      label: "Dashboard",
+      label: t.sidebar.dashboard,
       icon: LayoutDashboard,
       submenu: null,
     },
     {
       id: "users",
-      label: "Users",
+      label: t.sidebar.users,
       icon: Users,
       submenu: [
         {
           id: "sub1",
-          label: "User Management",
-          children: ["All Users", "Active Users", "Inactive Users"],
+          label: t.sidebar.usersSubmenu.management,
+          children: [
+            t.sidebar.usersSubmenu.allUsers,
+            t.sidebar.usersSubmenu.activeUsers,
+            t.sidebar.usersSubmenu.inactiveUsers,
+          ],
         },
         {
           id: "sub2",
-          label: "User Groups",
-          children: ["View Groups", "Create Group", "Manage Permissions"],
+          label: t.sidebar.usersSubmenu.groups,
+          children: [
+            t.sidebar.usersSubmenu.viewGroups,
+            t.sidebar.usersSubmenu.createGroup,
+            t.sidebar.usersSubmenu.managePermissions,
+          ],
         },
       ],
     },
     {
       id: "account",
-      label: "Account",
+      label: t.sidebar.account,
       icon: Settings,
       submenu: [
-        { id: "account-link1", label: "Profile Settings" },
-        { id: "account-link2", label: "Security" },
-        { id: "account-link3", label: "Billing" },
+        { id: "account-link1", label: t.sidebar.accountSubmenu.profile },
+        { id: "account-link2", label: t.sidebar.accountSubmenu.security },
+        { id: "account-link3", label: t.sidebar.accountSubmenu.billing },
       ],
     },
     {
       id: "projects",
-      label: "Projects",
+      label: t.sidebar.projects,
       icon: FolderOpen,
       submenu: [
-        { id: "project-link1", label: "All Projects" },
-        { id: "project-link2", label: "Active Projects" },
-        { id: "project-link3", label: "Archived" },
+        { id: "project-link1", label: t.sidebar.projectSubmenu.allProjects },
+        { id: "project-link2", label: t.sidebar.projectSubmenu.activeProjects },
+        { id: "project-link3", label: t.sidebar.projectSubmenu.archived },
       ],
     },
     {
       id: "calendar",
-      label: "Calendar",
+      label: t.sidebar.calendar,
       icon: Calendar,
       submenu: null,
     },
     {
       id: "docs",
-      label: "Documentation",
+      label: t.sidebar.docs,
       icon: FileText,
       submenu: null,
     },
@@ -120,7 +145,7 @@ export default function Sidebar() {
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center font-bold text-white shadow-md">
                   T
                 </div>
-                <span className="font-bold text-lg text-gray-900">Tool</span>
+                <span className="font-bold text-lg text-gray-900">{t.sidebar.toolBrand}</span>
               </div>
             )}
 
@@ -136,7 +161,7 @@ export default function Sidebar() {
               <button
                 onClick={() => setCollapsed(!collapsed)}
                 className="hidden lg:flex p-1 hover:bg-indigo-100 rounded transition-colors text-gray-700"
-                title={collapsed ? "Expand" : "Collapse"}
+                title={collapsed ? t.sidebar.expand : t.sidebar.collapse}
               >
                 {collapsed ? <ChevronRight size={20} /> : <ChevronLeft size={20} />}
               </button>
@@ -147,7 +172,7 @@ export default function Sidebar() {
           <nav className="flex-1 overflow-y-auto px-3 py-4 space-y-2">
             {navItems.map((item) => {
               const Icon = item.icon;
-              const hasSubmenu = item.submenu && item.submenu.length > 0;
+              const hasSubmenu = Boolean(item.submenu?.length);
               const isOpen = openMenus[item.id];
 
               return (
@@ -165,9 +190,8 @@ export default function Sidebar() {
                       </div>
                       {!collapsed && (
                         <div
-                          className={`transition-transform duration-200 flex-shrink-0 ${
-                            isOpen ? "rotate-180" : ""
-                          }`}
+                          className={`transition-transform duration-200 flex-shrink-0 ${isOpen ? "rotate-180" : ""
+                            }`}
                         >
                           <ChevronDown size={16} className="text-slate-400" />
                         </div>
@@ -188,10 +212,9 @@ export default function Sidebar() {
                   {/* SUBMENU */}
                   {hasSubmenu && isOpen && !collapsed && (
                     <div className="ml-2 mt-1 space-y-1 border-l border-slate-700 pl-3">
-                      {item.submenu.map((subitem) => {
+                      {item.submenu?.map((subitem) => {
                         const subIsOpen = openMenus[subitem.id];
-                        const hasChildren =
-                          subitem.children && subitem.children.length > 0;
+                        const hasChildren = Boolean(subitem.children?.length);
 
                         return (
                           <div key={subitem.id}>
@@ -203,9 +226,8 @@ export default function Sidebar() {
                                 <span className="truncate">{subitem.label}</span>
                                 <ChevronDown
                                   size={14}
-                                  className={`flex-shrink-0 transition-transform ${
-                                    subIsOpen ? "rotate-180" : ""
-                                  }`}
+                                  className={`flex-shrink-0 transition-transform ${subIsOpen ? "rotate-180" : ""
+                                    }`}
                                 />
                               </button>
                             ) : (
@@ -220,7 +242,7 @@ export default function Sidebar() {
                             {/* NESTED CHILDREN */}
                             {hasChildren && subIsOpen && (
                               <div className="mt-1 space-y-1 ml-2">
-                                {subitem.children.map((child, idx) => (
+                                {subitem.children?.map((child, idx) => (
                                   <a
                                     key={idx}
                                     href="#"
@@ -247,8 +269,8 @@ export default function Sidebar() {
               <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex-shrink-0" />
               {!collapsed && (
                 <div className="min-w-0 flex-1">
-                  <p className="text-xs font-medium truncate">User</p>
-                  <p className="text-xs text-slate-400 truncate">user@example.com</p>
+                  <p className="text-xs font-medium truncate">{t.sidebar.user}</p>
+                  <p className="text-xs text-slate-400 truncate">{t.sidebar.userEmail}</p>
                 </div>
               )}
             </div>

@@ -1,5 +1,10 @@
+"use client";
+
+import { useLanguage } from "../../Context/LanguageContext";
 
 export default function Register() {
+    const { t } = useLanguage();
+
     return (
         <section className="bg-gray-50 dark:bg-gray-900">
             <div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
@@ -15,7 +20,7 @@ export default function Register() {
                                         htmlFor="firstName"
                                         className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
-                                        First Name
+                                        {t.auth.register.firstName}
                                     </label>
                                     <input
                                         type="text"
@@ -31,7 +36,7 @@ export default function Register() {
                                         htmlFor="lastName"
                                         className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                     >
-                                        Last Name
+                                        {t.auth.register.lastName}
                                     </label>
                                     <input
                                         type="text"
@@ -48,7 +53,7 @@ export default function Register() {
                                     htmlFor="username"
                                     className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
-                                    Username
+                                    {t.auth.register.username}
                                 </label>
                                 <input
                                     type="text"
@@ -64,7 +69,7 @@ export default function Register() {
                                     htmlFor="email"
                                     className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
-                                    Your email
+                                    {t.auth.register.emailLabel}
                                 </label>
                                 <input
                                     type="email"
@@ -80,7 +85,7 @@ export default function Register() {
                                     htmlFor="password"
                                     className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
-                                    Password
+                                    {t.auth.register.passwordLabel}
                                 </label>
                                 <input
                                     type="password"
@@ -96,7 +101,7 @@ export default function Register() {
                                     htmlFor="confirm-password"
                                     className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
-                                    Confirm password
+                                    {t.auth.register.confirmPassword}
                                 </label>
                                 <input
                                     type="confirm-password"
@@ -122,7 +127,7 @@ export default function Register() {
                                         htmlFor="terms"
                                         className="font-light text-gray-500 dark:text-gray-300"
                                     >
-                                        I accept the{" "}
+                                        {t.auth.register.terms}{" "}
                                         <a
                                             className="font-medium text-primary-600 hover:underline dark:text-primary-500"
                                             href="#"
@@ -136,7 +141,7 @@ export default function Register() {
                                 type="submit"
                                 className="mb-4 w-full text-white bg-sky-500/100 hover:bg-primary-700 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
                             >
-                                Create an account
+                                {t.auth.register.createAccount}
                             </button>
                             <div className="mt-4 flex items-center">
                                 <div className="flex-grow border-t border-gray-300" />
@@ -169,12 +174,12 @@ export default function Register() {
                                 </button>
                             </div>
                             <p className="text-sm text-center font-light text-gray-500 dark:text-gray-400">
-                                Already have an account?{" "}
+                                {t.auth.register.alreadyAccount}{" "}
                                 <a
                                     href="/user/login"
                                     className="font-medium text-primary-600 hover:underline dark:text-primary-500"
                                 >
-                                    Login here
+                                    {t.auth.register.loginHere}
                                 </a>
                             </p>
                         </form>

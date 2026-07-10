@@ -2,7 +2,7 @@
 {
     public class AccountRole
     {
-        public string AccountID { get; set; }
+        public Guid AccountID { get; set; }
         public int RoleID { get; set; }
         public Role Role { get; set; }
         public Account Account { get; set; }

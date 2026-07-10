@@ -1,24 +1,23 @@
 {
   "format": 1,
   "restore": {
-    "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\Identity.Application.csproj": {}
+    "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\Identity.Application.csproj": {}
   },
   "projects": {
-    "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\Identity.Application.csproj": {
+    "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\Identity.Application.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\Identity.Application.csproj",
+        "projectUniqueName": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\Identity.Application.csproj",
         "projectName": "Identity.Application",
-        "projectPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\Identity.Application.csproj",
-        "packagesPath": "C:\\Users\\daniel.le\\.nuget\\packages\\",
-        "outputPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\obj\\",
+        "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\Identity.Application.csproj",
+        "packagesPath": "C:\\Users\\add\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
-          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\daniel.le\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\add\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -27,6 +26,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -34,8 +34,8 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj": {
-                "projectPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj"
+              "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj": {
+                "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj"
               }
             }
           }
@@ -72,7 +72,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -350,21 +350,20 @@
         }
       }
     },
-    "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj": {
+    "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj",
+        "projectUniqueName": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj",
         "projectName": "Identity.Domain",
-        "projectPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj",
-        "packagesPath": "C:\\Users\\daniel.le\\.nuget\\packages\\",
-        "outputPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\obj\\",
+        "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj",
+        "packagesPath": "C:\\Users\\add\\.nuget\\packages\\",
+        "outputPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
-          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
         ],
         "configFilePaths": [
-          "C:\\Users\\daniel.le\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\add\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -373,6 +372,7 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
+          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -414,7 +414,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

@@ -1,12 +1,17 @@
+"use client";
+
+import { useLanguage } from "../../Context/LanguageContext";
 
 export default function Login() {
+    const { t } = useLanguage();
+
     return (
         <section className="bg-gray-50 dark:bg-gray-900">
             <div className="flex flex-col items-center justify-center px-6 py-8 mx-auto md:h-screen lg:py-0">
                 <div className="w-full bg-white rounded-lg shadow dark:border md:mt-0 sm:max-w-md xl:p-0 dark:bg-gray-800 dark:border-gray-700">
                     <div className="p-6 space-y-4 md:space-y-6 sm:p-8">
                         <h1 className="text-center text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
-                            Login to account
+                            {t.auth.login.title}
                         </h1>
                         <form className="space-y-4 md:space-y-6" action="#">
                             <div>
@@ -14,7 +19,7 @@ export default function Login() {
                                     htmlFor="email"
                                     className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
-                                    Your email
+                                    {t.auth.login.emailLabel}
                                 </label>
                                 <input
                                     type="email"
@@ -30,7 +35,7 @@ export default function Login() {
                                     htmlFor="password"
                                     className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
-                                    Password
+                                    {t.auth.login.passwordLabel}
                                 </label>
                                 <input
                                     type="password"
@@ -45,12 +50,12 @@ export default function Login() {
                                 type="submit"
                                 className="mb-4 w-full text-white bg-sky-500/100 hover:bg-primary-700 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800"
                             >
-                                Login
+                                {t.auth.login.submitButton}
                             </button>
                             <div className="mt-4 flex items-center">
                                 <div className="flex-grow border-t border-gray-300" />
                                 <span className="mx-4 flex-shrink text-sm text-gray-500">
-                                    Or continue with
+                                    {t.auth.login.orContinueWith}
                                 </span>
                                 <div className="flex-grow border-t border-gray-300" />
                             </div>
@@ -78,12 +83,12 @@ export default function Login() {
                                 </button>
                             </div>
                             <p className="text-sm text-center font-light text-gray-500 dark:text-gray-400">
-                                If you haven't account?{" "}
+                                {t.auth.login.noAccount}{" "}
                                 <a
                                     href="/user/register"
                                     className="font-medium text-primary-600 hover:underline dark:text-primary-500"
                                 >
-                                    Sign in
+                                    {t.auth.login.signIn}
                                 </a>
                             </p>
                         </form>

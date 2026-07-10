@@ -10,3 +10,9 @@ C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.
 C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\obj\Debug\net10.0\refint\User.Application.dll
 C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\obj\Debug\net10.0\User.Application.pdb
 C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\obj\Debug\net10.0\ref\User.Application.dll
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\bin\Debug\net10.0\User.Domain.dll
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\bin\Debug\net10.0\User.Domain.pdb
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\obj\Debug\net10.0\User.Application.csproj.AssemblyReference.cache
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\obj\Debug\net10.0\User.App.1A218819.Up2Date
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\bin\Debug\net10.0\SharedKernel.dll
+C:\Users\add\Pictures\Project Persional\Study-Language\BE\LearningLanguage\User.Application\bin\Debug\net10.0\SharedKernel.pdb
