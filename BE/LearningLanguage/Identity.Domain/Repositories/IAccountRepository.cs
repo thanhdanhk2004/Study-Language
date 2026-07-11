@@ -2,9 +2,9 @@
 
 namespace Identity.Domain.Repositories
 {
-    internal interface IAccountRepository
+    public interface IAccountRepository
     {
-        Task<bool> IsUserNameExistsAsync(string email);
+        Task<bool> IsUserNameExistsAsync(string userName);
         Task AddAsync(Account account);
     }
 }
