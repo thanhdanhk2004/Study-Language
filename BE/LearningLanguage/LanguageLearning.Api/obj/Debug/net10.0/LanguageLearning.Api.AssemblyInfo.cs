@@ -14,7 +14,7 @@ using System.Reflection;
 [assembly: System.Reflection.AssemblyCompanyAttribute("LanguageLearning.Api")]
 [assembly: System.Reflection.AssemblyConfigurationAttribute("Debug")]
 [assembly: System.Reflection.AssemblyFileVersionAttribute("1.0.0.0")]
-[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+fa755d79c8c158d474e3ab9f2ebda729a0ff5b3a")]
+[assembly: System.Reflection.AssemblyInformationalVersionAttribute("1.0.0+d915d4113aa8ff32cac0e213f6aaf6413ee6598e")]
 [assembly: System.Reflection.AssemblyProductAttribute("LanguageLearning.Api")]
 [assembly: System.Reflection.AssemblyTitleAttribute("LanguageLearning.Api")]
 [assembly: System.Reflection.AssemblyVersionAttribute("1.0.0.0")]
