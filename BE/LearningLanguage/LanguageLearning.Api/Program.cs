@@ -1,8 +1,8 @@
-using Identity.Domain.Repositories;
+using Identity.Infractructure;
 using LanguageLearning.Persistence.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
-using User.Domain.Repositories;
+using User.Infractructure;
 
 var builder = WebApplication.CreateBuilder(args);
 var _context = new AppDbContext();
@@ -25,8 +25,8 @@ builder.Services.AddOpenApi();
 builder.Services.AddSwaggerGen();
 
 //Add Dependency Injection
-builder.Services.AddScoped<IUserRepository, IUserRepository>();
-builder.Services.AddScoped<IAccountRepository, IAccountRepository>();
+builder.Services.AddIdentityInfrastructure();
+builder.Services.AddUserInfrastructure();
 
 var app = builder.Build();
 
