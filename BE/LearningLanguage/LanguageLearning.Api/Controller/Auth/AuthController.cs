@@ -1,6 +1,5 @@
-﻿using Microsoft.AspNetCore.Http;
+﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
-using MediatR;
 using User.Application.Features.Register;
 
 namespace LanguageLearning.Api.Controller.Auth

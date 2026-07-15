@@ -45,6 +45,15 @@
           }
         }
       },
+      "MediatR.CQRS/1.0.0": {
+        "type": "package",
+        "compile": {
+          "lib/netstandard2.0/MediatR.CQRS.dll": {}
+        },
+        "runtime": {
+          "lib/netstandard2.0/MediatR.CQRS.dll": {}
+        }
+      },
       "Microsoft.AspNetCore.OpenApi/10.0.9": {
         "type": "package",
         "dependencies": {
@@ -1079,6 +1088,19 @@
           }
         }
       },
+      "Identity.Application/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Identity.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/Identity.Application.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/Identity.Application.dll": {}
+        }
+      },
       "Identity.Domain/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
@@ -1104,6 +1126,33 @@
         },
         "runtime": {
           "bin/placeholder/LanguageLearning.Persistence.dll": {}
+        }
+      },
+      "SharedKernel/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "compile": {
+          "bin/placeholder/SharedKernel.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/SharedKernel.dll": {}
+        }
+      },
+      "User.Application/1.0.0": {
+        "type": "project",
+        "framework": ".NETCoreApp,Version=v10.0",
+        "dependencies": {
+          "Identity.Domain": "1.0.0",
+          "MediatR": "14.2.0",
+          "MediatR.CQRS": "1.0.0",
+          "SharedKernel": "1.0.0",
+          "User.Domain": "1.0.0"
+        },
+        "compile": {
+          "bin/placeholder/User.Application.dll": {}
+        },
+        "runtime": {
+          "bin/placeholder/User.Application.dll": {}
         }
       },
       "User.Domain/1.0.0": {
@@ -1173,6 +1222,18 @@
         "lib/netstandard2.0/MediatR.Contracts.xml",
         "mediatr.contracts.2.0.1.nupkg.sha512",
         "mediatr.contracts.nuspec"
+      ]
+    },
+    "MediatR.CQRS/1.0.0": {
+      "sha512": "UGgvcF1ae9ONRGBKx70J8UpjgJbj1KrWF7HcMfR6b2DgDChPslD11GdB1F8PNakOo6m4hC27VDPt4LWYhSpMyA==",
+      "type": "package",
+      "path": "mediatr.cqrs/1.0.0",
+      "files": [
+        ".nupkg.metadata",
+        ".signature.p7s",
+        "lib/netstandard2.0/MediatR.CQRS.dll",
+        "mediatr.cqrs.1.0.0.nupkg.sha512",
+        "mediatr.cqrs.nuspec"
       ]
     },
     "Microsoft.AspNetCore.OpenApi/10.0.9": {
@@ -3481,6 +3542,11 @@
         "useSharedDesignerContext.txt"
       ]
     },
+    "Identity.Application/1.0.0": {
+      "type": "project",
+      "path": "../Identity.Application/Identity.Application.csproj",
+      "msbuildProject": "../Identity.Application/Identity.Application.csproj"
+    },
     "Identity.Domain/1.0.0": {
       "type": "project",
       "path": "../Identity.Domain/Identity.Domain.csproj",
@@ -3491,6 +3557,16 @@
       "path": "../LanguageLearning.Persistence/LanguageLearning.Persistence.csproj",
       "msbuildProject": "../LanguageLearning.Persistence/LanguageLearning.Persistence.csproj"
     },
+    "SharedKernel/1.0.0": {
+      "type": "project",
+      "path": "../SharedKernel/SharedKernel.csproj",
+      "msbuildProject": "../SharedKernel/SharedKernel.csproj"
+    },
+    "User.Application/1.0.0": {
+      "type": "project",
+      "path": "../User.Application/User.Application.csproj",
+      "msbuildProject": "../User.Application/User.Application.csproj"
+    },
     "User.Domain/1.0.0": {
       "type": "project",
       "path": "../User.Domain/User.Domain.csproj",
@@ -3499,13 +3575,15 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
+      "Identity.Application >= 1.0.0",
       "LanguageLearning.Persistence >= 1.0.0",
       "MediatR >= 14.2.0",
       "Microsoft.AspNetCore.OpenApi >= 10.0.9",
       "Microsoft.EntityFrameworkCore.Tools >= 10.0.0",
       "Npgsql.EntityFrameworkCore.PostgreSQL >= 10.0.0",
       "Scalar.AspNetCore >= 2.16.10",
-      "Swashbuckle.AspNetCore >= 10.2.3"
+      "Swashbuckle.AspNetCore >= 10.2.3",
+      "User.Application >= 1.0.0"
     ]
   },
   "packageFolders": {
@@ -3542,8 +3620,14 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
+            "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\Identity.Application.csproj": {
+              "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\Identity.Application.csproj"
+            },
             "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Persistence\\LanguageLearning.Persistence.csproj": {
               "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Persistence\\LanguageLearning.Persistence.csproj"
+            },
+            "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Application\\User.Application.csproj": {
+              "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Application\\User.Application.csproj"
             }
           }
         }

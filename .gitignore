@@ -1,1 +1,31 @@
-BE/LearningLanguage/.vs/LearningLanguage.slnx/FileContentIndex/c7b4b0ad-d614-451a-9f74-d43f53045692.vsidx
+# Build folders
+bin/
+obj/
+
+# Visual Studio
+.vs/
+
+# Rider
+.idea/
+
+# User files
+*.user
+*.suo
+
+# NuGet
+*.nupkg
+project.assets.json
+
+# Generated files
+*.cache
+*.AssemblyInfo.cs
+*.nuget.dgspec.json
+
+# Logs
+*.log
+
+# Publish
+publish/
+
+# Test Results
+TestResults/

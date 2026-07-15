@@ -427,19 +427,6 @@
           "buildTransitive/net8.0/_._": {}
         }
       },
-      "Identity.Application/1.0.0": {
-        "type": "project",
-        "framework": ".NETCoreApp,Version=v10.0",
-        "dependencies": {
-          "Identity.Domain": "1.0.0"
-        },
-        "compile": {
-          "bin/placeholder/Identity.Application.dll": {}
-        },
-        "runtime": {
-          "bin/placeholder/Identity.Application.dll": {}
-        }
-      },
       "Identity.Domain/1.0.0": {
         "type": "project",
         "framework": ".NETCoreApp,Version=v10.0",
@@ -1145,11 +1132,6 @@
         "useSharedDesignerContext.txt"
       ]
     },
-    "Identity.Application/1.0.0": {
-      "type": "project",
-      "path": "../Identity.Application/Identity.Application.csproj",
-      "msbuildProject": "../Identity.Application/Identity.Application.csproj"
-    },
     "Identity.Domain/1.0.0": {
       "type": "project",
       "path": "../Identity.Domain/Identity.Domain.csproj",
@@ -1168,7 +1150,6 @@
   },
   "projectFileDependencyGroups": {
     "net10.0": [
-      "Identity.Application >= 1.0.0",
       "Identity.Domain >= 1.0.0",
       "LanguageLearning.Persistence >= 1.0.0"
     ]
@@ -1207,9 +1188,6 @@
           "framework": "net10.0",
           "targetAlias": "net10.0",
           "projectReferences": {
-            "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\Identity.Application.csproj": {
-              "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\Identity.Application.csproj"
-            },
             "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj": {
               "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj"
             },
