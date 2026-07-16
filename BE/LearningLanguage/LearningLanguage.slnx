@@ -3,6 +3,7 @@
   <Folder Name="/Modules/Identity/">
     <Project Path="Identity.Application/Identity.Application.csproj" Id="f4fc5b6e-66ec-4aec-826d-92e020b15513" />
     <Project Path="Identity.Domain/Identity.Domain.csproj" Id="5f6e5052-f699-4f86-aae1-4f0de9806b6e" />
+    <Project Path="Identity.Infractructure/Identity.Infractructure.csproj" Id="79167c2c-cf33-470f-9b64-e8826946f04f" />
   </Folder>
   <Folder Name="/Modules/User/">
     <Project Path="User.Application/User.Application.csproj" Id="ba653c63-1224-4943-a74d-1cdbed6c5545" />
