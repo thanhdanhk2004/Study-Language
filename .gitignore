@@ -1,36 +1,4 @@
-<<<<<<< HEAD
-# Build folders
-bin/
-obj/
 
-# Visual Studio
-.vs/
-
-# Rider
-.idea/
-
-# User files
-*.user
-*.suo
-
-# NuGet
-*.nupkg
-project.assets.json
-
-# Generated files
-*.cache
-*.AssemblyInfo.cs
-*.nuget.dgspec.json
-
-# Logs
-*.log
-
-# Publish
-publish/
-
-# Test Results
-TestResults/
-=======
 ### ---------- Backend (.NET) ----------
 [Bb]in/
 [Oo]bj/
@@ -60,4 +28,4 @@ Thumbs.db
 ### ---------- Misc ----------
 *.log
 *.tmp
->>>>>>> dev
+
