@@ -12,9 +12,17 @@ namespace Identity.Infractructure.Repositories
         {
             _context = context;
         }
+
+        public async Task AddAccountRoleAsync(AccountRole accountRole)
+        {
+             _context.AccountRoles.Add(accountRole);
+            await _context.SaveChangesAsync();
+        }
+
         public async Task AddAsync(Account account)
         {
-            await _context.Accounts.AddAsync(account);
+             _context.Accounts.Add(account);
+            await _context.SaveChangesAsync();
         }
 
         public async Task<bool> IsUserNameExistsAsync(string userName)

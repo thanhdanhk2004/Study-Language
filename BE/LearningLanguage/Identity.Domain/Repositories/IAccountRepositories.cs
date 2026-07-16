@@ -2,9 +2,11 @@
 
 namespace Identity.Domain.Repositories
 {
-    public interface IAccountRepository
+    public interface IAccountRepositories
     {
         Task<bool> IsUserNameExistsAsync(string userName);
         Task AddAsync(Account account);
+        Task AddAccountRoleAsync(AccountRole accountRole);
+
     }
 }

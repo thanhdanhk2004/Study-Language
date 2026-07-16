@@ -2,7 +2,7 @@
 
 namespace User.Domain.Repositories
 {
-    public interface IUserRepository
+    public interface IUserRepositories
     {
         Task<bool> IsEmailExistsAsync(string email);
         Task<bool> IsPhoneExistsAsync(string phone);

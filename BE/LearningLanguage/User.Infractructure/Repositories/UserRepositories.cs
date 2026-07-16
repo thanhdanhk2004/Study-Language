@@ -5,7 +5,7 @@ using User.Domain.Repositories;
 
 namespace User.Infractructure.Repositories
 {
-    public class UserRepositories : IUserRepository
+    public class UserRepositories : IUserRepositories
     {
         private readonly AppDbContext _context;
         public UserRepositories(AppDbContext context)
@@ -14,7 +14,8 @@ namespace User.Infractructure.Repositories
         }
         public async Task AddAsync(Users user)
         {
-            await _context.Users.AddAsync(user);
+            _context.Users.Add(user);
+            await _context.SaveChangesAsync();
         }
 
         public async Task<bool> IsEmailExistsAsync(string email)
