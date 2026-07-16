@@ -1,9 +1,10 @@
 {
   "format": 1,
   "restore": {
-    "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\LanguageLearning.Api.csproj": {}
+    "D:\\Language\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\LanguageLearning.Api.csproj": {}
   },
   "projects": {
+<<<<<<< HEAD
     "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\Identity.Application.csproj": {
       "version": "1.0.0",
       "restore": {
@@ -351,19 +352,23 @@
       }
     },
     "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj": {
+=======
+    "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj": {
+>>>>>>> dev
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj",
+        "projectUniqueName": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj",
         "projectName": "Identity.Domain",
-        "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj",
-        "packagesPath": "C:\\Users\\add\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\obj\\",
+        "projectPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj",
+        "packagesPath": "C:\\Users\\daniel.le\\.nuget\\packages\\",
+        "outputPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
         ],
         "configFilePaths": [
-          "C:\\Users\\add\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\daniel.le\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -372,7 +377,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -414,7 +418,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -692,20 +696,21 @@
         }
       }
     },
-    "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\LanguageLearning.Api.csproj": {
+    "D:\\Language\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\LanguageLearning.Api.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\LanguageLearning.Api.csproj",
+        "projectUniqueName": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\LanguageLearning.Api.csproj",
         "projectName": "LanguageLearning.Api",
-        "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\LanguageLearning.Api.csproj",
-        "packagesPath": "C:\\Users\\add\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\obj\\",
+        "projectPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\LanguageLearning.Api.csproj",
+        "packagesPath": "C:\\Users\\daniel.le\\.nuget\\packages\\",
+        "outputPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
         ],
         "configFilePaths": [
-          "C:\\Users\\add\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\daniel.le\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -714,7 +719,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -722,6 +726,7 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
+<<<<<<< HEAD
               "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\Identity.Application.csproj": {
                 "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Application\\Identity.Application.csproj"
               },
@@ -730,6 +735,10 @@
               },
               "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Application\\User.Application.csproj": {
                 "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Application\\User.Application.csproj"
+=======
+              "D:\\Language\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Persistence\\LanguageLearning.Persistence.csproj": {
+                "projectPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Persistence\\LanguageLearning.Persistence.csproj"
+>>>>>>> dev
               }
             }
           }
@@ -797,7 +806,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.AspNetCore": "(,10.0.32767]",
             "Microsoft.AspNetCore.Antiforgery": "(,10.0.32767]",
@@ -1215,20 +1224,21 @@
         }
       }
     },
-    "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Persistence\\LanguageLearning.Persistence.csproj": {
+    "D:\\Language\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Persistence\\LanguageLearning.Persistence.csproj": {
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Persistence\\LanguageLearning.Persistence.csproj",
+        "projectUniqueName": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Persistence\\LanguageLearning.Persistence.csproj",
         "projectName": "LanguageLearning.Persistence",
-        "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Persistence\\LanguageLearning.Persistence.csproj",
-        "packagesPath": "C:\\Users\\add\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Persistence\\obj\\",
+        "projectPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Persistence\\LanguageLearning.Persistence.csproj",
+        "packagesPath": "C:\\Users\\daniel.le\\.nuget\\packages\\",
+        "outputPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Persistence\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
         ],
         "configFilePaths": [
-          "C:\\Users\\add\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\daniel.le\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -1237,7 +1247,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -1245,11 +1254,11 @@
             "framework": "net10.0",
             "targetAlias": "net10.0",
             "projectReferences": {
-              "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj": {
-                "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj"
+              "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj": {
+                "projectPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\Identity.Domain\\Identity.Domain.csproj"
               },
-              "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Domain\\User.Domain.csproj": {
-                "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Domain\\User.Domain.csproj"
+              "D:\\Language\\Study-Language\\BE\\LearningLanguage\\User.Domain\\User.Domain.csproj": {
+                "projectPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\User.Domain\\User.Domain.csproj"
               }
             }
           }
@@ -1322,7 +1331,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",
@@ -1600,6 +1609,7 @@
         }
       }
     },
+<<<<<<< HEAD
     "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\SharedKernel\\SharedKernel.csproj": {
       "version": "1.0.0",
       "restore": {
@@ -2305,19 +2315,23 @@
       }
     },
     "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Domain\\User.Domain.csproj": {
+=======
+    "D:\\Language\\Study-Language\\BE\\LearningLanguage\\User.Domain\\User.Domain.csproj": {
+>>>>>>> dev
       "version": "1.0.0",
       "restore": {
-        "projectUniqueName": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Domain\\User.Domain.csproj",
+        "projectUniqueName": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\User.Domain\\User.Domain.csproj",
         "projectName": "User.Domain",
-        "projectPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Domain\\User.Domain.csproj",
-        "packagesPath": "C:\\Users\\add\\.nuget\\packages\\",
-        "outputPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Domain\\obj\\",
+        "projectPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\User.Domain\\User.Domain.csproj",
+        "packagesPath": "C:\\Users\\daniel.le\\.nuget\\packages\\",
+        "outputPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\User.Domain\\obj\\",
         "projectStyle": "PackageReference",
         "fallbackFolders": [
-          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages"
+          "C:\\Program Files (x86)\\Microsoft Visual Studio\\Shared\\NuGetPackages",
+          "C:\\Program Files\\dotnet\\sdk\\NuGetFallbackFolder"
         ],
         "configFilePaths": [
-          "C:\\Users\\add\\AppData\\Roaming\\NuGet\\NuGet.Config",
+          "C:\\Users\\daniel.le\\AppData\\Roaming\\NuGet\\NuGet.Config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.FallbackLocation.config",
           "C:\\Program Files (x86)\\NuGet\\Config\\Microsoft.VisualStudio.Offline.config"
         ],
@@ -2326,7 +2340,6 @@
         ],
         "sources": {
           "C:\\Program Files (x86)\\Microsoft SDKs\\NuGetPackages\\": {},
-          "C:\\Program Files\\dotnet\\library-packs": {},
           "https://api.nuget.org/v3/index.json": {}
         },
         "frameworks": {
@@ -2368,7 +2381,7 @@
               "privateAssets": "all"
             }
           },
-          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.301/PortableRuntimeIdentifierGraph.json",
+          "runtimeIdentifierGraphPath": "C:\\Program Files\\dotnet\\sdk\\10.0.300/PortableRuntimeIdentifierGraph.json",
           "packagesToPrune": {
             "Microsoft.CSharp": "(,4.7.32767]",
             "Microsoft.VisualBasic": "(,10.4.32767]",

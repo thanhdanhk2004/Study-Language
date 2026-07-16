@@ -5,7 +5,7 @@ using Microsoft.EntityFrameworkCore;
 
 namespace Identity.Infractructure.Repositories
 {
-    public class AccountRepositories : IAccountRepository
+    public class AccountRepositories : IAccountRepositories
     {
         private readonly AppDbContext _context;
         public AccountRepositories(AppDbContext context)

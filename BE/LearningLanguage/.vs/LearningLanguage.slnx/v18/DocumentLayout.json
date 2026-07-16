@@ -1,8 +1,19 @@
 {
   "Version": 1,
-  "WorkspaceRootPath": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\",
+  "WorkspaceRootPath": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\",
   "Documents": [
     {
+<<<<<<< HEAD
+      "AbsoluteMoniker": "D:0:0:{FD2702F6-7A2D-4345-94CC-E116F51514B8}|LanguageLearning.Api\\LanguageLearning.Api.csproj|d:\\language\\study-language\\be\\learninglanguage\\languagelearning.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{FD2702F6-7A2D-4345-94CC-E116F51514B8}|LanguageLearning.Api\\LanguageLearning.Api.csproj|solutionrelative:languagelearning.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{5A74AB25-A9E2-4FEE-9681-A3BA4AA4EF15}|LanguageLearning.Persistence\\LanguageLearning.Persistence.csproj|d:\\language\\study-language\\be\\learninglanguage\\languagelearning.persistence\\persistence\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+      "RelativeMoniker": "D:0:0:{5A74AB25-A9E2-4FEE-9681-A3BA4AA4EF15}|LanguageLearning.Persistence\\LanguageLearning.Persistence.csproj|solutionrelative:languagelearning.persistence\\persistence\\appdbcontext.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
+    },
+    {
+      "AbsoluteMoniker": "D:0:0:{BA653C63-1224-4943-A74D-1CDBED6C5545}|User.Application\\User.Application.csproj|d:\\language\\study-language\\be\\learninglanguage\\user.application\\features\\register\\registercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+=======
       "AbsoluteMoniker": "D:0:0:{FD2702F6-7A2D-4345-94CC-E116F51514B8}|LanguageLearning.Api\\LanguageLearning.Api.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\languagelearning.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
       "RelativeMoniker": "D:0:0:{FD2702F6-7A2D-4345-94CC-E116F51514B8}|LanguageLearning.Api\\LanguageLearning.Api.csproj|solutionrelative:languagelearning.api\\program.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     },
@@ -36,6 +47,7 @@
     },
     {
       "AbsoluteMoniker": "D:0:0:{BA653C63-1224-4943-A74D-1CDBED6C5545}|User.Application\\User.Application.csproj|c:\\users\\add\\pictures\\project persional\\study-language\\be\\learninglanguage\\user.application\\features\\register\\registercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}",
+>>>>>>> RegisterFeature
       "RelativeMoniker": "D:0:0:{BA653C63-1224-4943-A74D-1CDBED6C5545}|User.Application\\User.Application.csproj|solutionrelative:user.application\\features\\register\\registercommandhandler.cs||{A6C744A8-0E4A-4FC6-886A-064283054674}"
     }
   ],
@@ -46,6 +58,70 @@
       "DocumentGroups": [
         {
           "DockedWidth": 200,
+<<<<<<< HEAD
+          "SelectedChildIndex": 8,
+          "Children": [
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{b1e99781-ab81-11d0-b683-00aa00a3ee26}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{34e76e81-ee4a-11d0-ae2e-00a0c90fffc3}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:0:0:{eefa5220-e298-11d0-8f78-00a0c9110057}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:130:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:132:0:{1fc202d4-d401-403c-9834-5b218574bb67}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:129:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:133:0:{116d2292-e37d-41cd-a077-ebacac4c8cc4}"
+            },
+            {
+              "$type": "Bookmark",
+              "Name": "ST:131:0:{13b12e3e-c1b4-4539-9371-4fe9a0d523fc}"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 0,
+              "Title": "Program.cs",
+              "DocumentMoniker": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\Program.cs",
+              "RelativeDocumentMoniker": "LanguageLearning.Api\\Program.cs",
+              "ToolTip": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Api\\Program.cs",
+              "RelativeToolTip": "LanguageLearning.Api\\Program.cs",
+              "ViewState": "AgIAAAAAAAAAAAAAAAAAAA4AAAADAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-11T16:20:35.101Z",
+              "EditorCaption": ""
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 1,
+              "Title": "AppDbContext.cs",
+              "DocumentMoniker": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Persistence\\Persistence\\AppDbContext.cs",
+              "RelativeDocumentMoniker": "LanguageLearning.Persistence\\Persistence\\AppDbContext.cs",
+              "ToolTip": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\LanguageLearning.Persistence\\Persistence\\AppDbContext.cs",
+              "RelativeToolTip": "LanguageLearning.Persistence\\Persistence\\AppDbContext.cs",
+              "ViewState": "AgIAAAMAAAAAAAAAAAAAAAAAAAAAAAAAAAAAAA==",
+              "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
+              "WhenOpened": "2026-07-11T16:01:42.543Z"
+            },
+            {
+              "$type": "Document",
+              "DocumentIndex": 2,
+=======
           "SelectedChildIndex": 1,
           "Children": [
             {
@@ -155,12 +231,17 @@
             {
               "$type": "Document",
               "DocumentIndex": 8,
+>>>>>>> RegisterFeature
               "Title": "RegisterCommandHandler.cs",
-              "DocumentMoniker": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Application\\Features\\Register\\RegisterCommandHandler.cs",
+              "DocumentMoniker": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\User.Application\\Features\\Register\\RegisterCommandHandler.cs",
               "RelativeDocumentMoniker": "User.Application\\Features\\Register\\RegisterCommandHandler.cs",
-              "ToolTip": "C:\\Users\\add\\Pictures\\Project Persional\\Study-Language\\BE\\LearningLanguage\\User.Application\\Features\\Register\\RegisterCommandHandler.cs",
+              "ToolTip": "D:\\Language\\Study-Language\\BE\\LearningLanguage\\User.Application\\Features\\Register\\RegisterCommandHandler.cs",
               "RelativeToolTip": "User.Application\\Features\\Register\\RegisterCommandHandler.cs",
+<<<<<<< HEAD
+              "ViewState": "AgIAAAQAAAAAAAAAAAAYwA4AAAAAAAAAAAAAAA==",
+=======
               "ViewState": "AgIAAAYAAAAAAAAAAAAYwBkAAAAAAAAAAAAAAA==",
+>>>>>>> RegisterFeature
               "Icon": "ae27a6b0-e345-4288-96df-5eaf394ee369.000738|",
               "WhenOpened": "2026-07-10T15:39:50.889Z",
               "EditorCaption": ""
