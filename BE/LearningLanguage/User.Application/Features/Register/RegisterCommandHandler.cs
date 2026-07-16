@@ -8,9 +8,9 @@ namespace User.Application.Features.Register
     public class RegisterCommandHandler : IRequestHandler<RegisterCommand, Result>
     {
         private readonly IUserRepository _userRepository;
-        private readonly IAccountRepository _accountRepository;
+        private readonly IAccountRepositories _accountRepository;
 
-        public RegisterCommandHandler(IUserRepository userRepository, IAccountRepository accountRepository)
+        public RegisterCommandHandler(IUserRepository userRepository, IAccountRepositories accountRepository)
         {
             _userRepository = userRepository;
             _accountRepository = accountRepository;

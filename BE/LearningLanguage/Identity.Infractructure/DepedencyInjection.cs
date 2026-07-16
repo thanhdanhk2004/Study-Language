@@ -8,7 +8,7 @@ namespace Identity.Infractructure
     {
         public static IServiceCollection AddIdentityInfrastructure(this IServiceCollection services)
         {
-            services.AddScoped<IAccountRepository, AccountRepository>();
+            services.AddScoped<IAccountRepositories, AccountRepositories>();
             return services;
         }
     }
