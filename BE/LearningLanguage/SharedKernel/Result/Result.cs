@@ -3,21 +3,21 @@
     public class Result
     {
         public bool IsSuccess { get; set; }
-        public string Message { get; set; }
-        protected Result(bool isSuccess, string message)
+        public Error Error { get; set; }
+        protected Result(bool isSuccess, Error error)
         {
             IsSuccess = isSuccess;
-            Message = message;
+            Error = error;
         }
 
         public static Result Success(string message = "")
         {
-            return new Result(true, message);
+            return new Result(true, Error.None);
         }
 
-        public static Result Failure(string message)
+        public static Result Failure(Error error)
         {
-            return new Result(false, message);
+            return new Result(false, error);
         }
     }
 }
