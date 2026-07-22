@@ -9,6 +9,7 @@ namespace User.Infractructure
         public static IServiceCollection AddUserInfrastructure(this IServiceCollection services)
         {
             services.AddScoped<IUserRepositories, UserRepositories>();
+            
             return services;
         }
     }

@@ -3,7 +3,7 @@
     public interface IPasswordHash
     {
         string Hash(string password);
-        Task<bool> VerifyPasswordHashAsync(string password);
+        bool VerifyPasswordHash(string password, string passwordHash);
 
     }
 }

@@ -3,6 +3,7 @@ using LanguageLearning.Persistence.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using User.Infractructure;
+using User.Application;
 
 var builder = WebApplication.CreateBuilder(args);
 var _context = new AppDbContext();
@@ -27,6 +28,7 @@ builder.Services.AddSwaggerGen();
 //Add Dependency Injection
 builder.Services.AddIdentityInfrastructure();
 builder.Services.AddUserInfrastructure();
+builder.Services.AddMediatR();
 
 var app = builder.Build();
 
