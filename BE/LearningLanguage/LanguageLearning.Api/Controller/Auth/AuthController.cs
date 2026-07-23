@@ -20,5 +20,6 @@ namespace LanguageLearning.Api.Controller.Auth
             var result = await _mediator.Send(command);
             return Ok(result);
         }
+
     }
 }

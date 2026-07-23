@@ -23,9 +23,7 @@ namespace User.Application.Features.Register
         public async Task<Result> Handle(RegisterCommand request, CancellationToken cancellationToken)
         {
             if (await _userRepository.IsEmailExistsAsync(request.Email))
-                return Result.Failure(new Error(
-                                    "User.EmailExists",
-                                    "Email already exists."));  
+                return Result.Failure(new Error("User.EmailExists","Email already exists."));  
             if (await _userRepository.IsPhoneExistsAsync(request.Phone))
                 return Result.Failure(new Error("User.Phone", "Phone already exists"));
             if (await _accountRepository.IsUserNameExistsAsync(request.UserName))
