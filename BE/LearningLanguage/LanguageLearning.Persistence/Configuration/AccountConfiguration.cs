@@ -13,11 +13,6 @@ namespace LanguageLearning.Persistence.Configuration
             builder.Property(a => a.UserName).IsRequired().HasMaxLength(100);
             builder.Property(a => a.HasPassword).IsRequired().HasMaxLength(100);
             builder.Property(a => a.UserID).IsRequired();
-
-            builder.HasOne<Account>()
-                .WithOne()
-                .HasForeignKey<Account>(a => a.UserID)
-                .OnDelete(DeleteBehavior.Cascade);
         }
     }
 }

@@ -43,9 +43,6 @@ namespace LanguageLearning.Persistence.Migrations
 
                     b.HasKey("AccountID");
 
-                    b.HasIndex("UserID")
-                        .IsUnique();
-
                     b.ToTable("Account", (string)null);
                 });
 
@@ -176,15 +173,6 @@ namespace LanguageLearning.Persistence.Migrations
                     b.HasKey("UserId");
 
                     b.ToTable("Users", (string)null);
-                });
-
-            modelBuilder.Entity("Identity.Domain.Entities.Account", b =>
-                {
-                    b.HasOne("Identity.Domain.Entities.Account", null)
-                        .WithOne()
-                        .HasForeignKey("Identity.Domain.Entities.Account", "UserID")
-                        .OnDelete(DeleteBehavior.Cascade)
-                        .IsRequired();
                 });
 
             modelBuilder.Entity("Identity.Domain.Entities.AccountRole", b =>
