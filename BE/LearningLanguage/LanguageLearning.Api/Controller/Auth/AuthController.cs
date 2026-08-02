@@ -4,7 +4,7 @@ using User.Application.Features.Register;
 
 namespace LanguageLearning.Api.Controller.Auth
 {
-    [Route("api/auth")]
+    [Route("auth")]
     [ApiController]
     public class AuthController : ControllerBase
     {
