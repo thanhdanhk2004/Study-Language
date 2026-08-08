@@ -4,9 +4,12 @@ import Image from "next/image";
 import { Search, Coins, Moon, Sun, Globe, Bell } from "lucide-react";
 import { useState, useEffect } from "react";
 import { useLanguage } from "../Context/LanguageContext";
+import LoginModal from "./LoginModal";
+import RegisterModal from "./RegisterModal";
 
 export default function Header() {
     const [isDarkMode, setIsDarkMode] = useState(false);
+    const [authModal, setAuthModal] = useState<"login" | "register" | null>(null);
     const { t, toggleLanguage } = useLanguage();
 
     useEffect(() => {
@@ -34,6 +37,18 @@ export default function Header() {
             // ignore
         }
     }, []);
+
+    useEffect(() => {
+        if (authModal) {
+            document.body.style.overflow = "hidden";
+        } else {
+            document.body.style.overflow = "";
+        }
+
+        return () => {
+            document.body.style.overflow = "";
+        };
+    }, [authModal]);
 
     const toggleTheme = () => {
         const next = !isDarkMode;
@@ -81,16 +96,7 @@ export default function Header() {
                 {/* Divider */}
                 <div className="h-6 w-px bg-gray-200 dark:bg-slate-700 hidden sm:block"></div>
 
-                {/* Coin / Credits Group */}
-                <div className="bg-amber-50 dark:bg-slate-800 px-3 sm:px-4 py-2 rounded-lg flex items-center gap-2 hover:bg-amber-100 dark:hover:bg-slate-700 transition-colors">
-                    <Coins size={18} className="text-amber-600 dark:text-amber-500 flex-shrink-0" />
-                    <span className="font-semibold text-gray-900 dark:text-white text-sm">0</span>
-                </div>
 
-
-
-                {/* Divider */}
-                <div className="h-6 w-px bg-gray-200 dark:bg-slate-700 hidden sm:block"></div>
 
                 {/* Settings Group */}
                 <div className="flex items-center gap-1 sm:gap-2">
@@ -118,6 +124,24 @@ export default function Header() {
                     </button>
                 </div>
 
+                {/* Auth Buttons */}
+                <div className="flex items-center gap-2">
+                    <button
+                        type="button"
+                        onClick={() => setAuthModal("login")}
+                        className="rounded-lg border border-gray-300 dark:border-slate-600 px-3 py-2 text-sm font-medium text-gray-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
+                    >
+                        Log in
+                    </button>
+                    <button
+                        type="button"
+                        onClick={() => setAuthModal("register")}
+                        className="rounded-lg bg-cyan-500 px-3 py-2 text-sm font-medium text-white hover:bg-cyan-600 transition-colors"
+                    >
+                        Register
+                    </button>
+                </div>
+
                 {/* Avatar */}
                 <div className="ml-1 sm:ml-2 w-10 h-10 rounded-full overflow-hidden cursor-pointer hover:ring-2 hover:ring-blue-500 transition-all flex-shrink-0">
                     <Image
@@ -129,6 +153,18 @@ export default function Header() {
                     />
                 </div>
             </div>
+
+            <LoginModal
+                isOpen={authModal === "login"}
+                onClose={() => setAuthModal(null)}
+                onSwitchToRegister={() => setAuthModal("register")}
+            />
+
+            <RegisterModal
+                isOpen={authModal === "register"}
+                onClose={() => setAuthModal(null)}
+                onSwitchToLogin={() => setAuthModal("login")}
+            />
         </div>
     );
 }

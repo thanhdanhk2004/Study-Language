@@ -13,21 +13,28 @@ namespace Identity.Infractructure.Repositories
             _context = context;
         }
 
+        //Register repository
         public async Task AddAccountRoleAsync(AccountRole accountRole)
         {
-             _context.AccountRoles.Add(accountRole);
+            _context.AccountRoles.Add(accountRole);
             await _context.SaveChangesAsync();
         }
 
         public async Task AddAsync(Account account)
         {
-             _context.Accounts.Add(account);
+            _context.Accounts.Add(account);
             await _context.SaveChangesAsync();
         }
 
         public async Task<bool> IsUserNameExistsAsync(string userName)
         {
             return await _context.Accounts.AnyAsync(u => u.UserName == userName);
+        }
+
+        //Login repository
+        public Task<bool> checkUserNameAndPassword(string userName, string password)
+        {
+            throw new NotImplementedException();
         }
     }
 }

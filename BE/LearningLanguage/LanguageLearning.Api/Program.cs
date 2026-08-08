@@ -2,8 +2,8 @@ using Identity.Infractructure;
 using LanguageLearning.Persistence.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
-using User.Infractructure;
 using User.Application;
+using User.Infractructure;
 
 var builder = WebApplication.CreateBuilder(args);
 var _context = new AppDbContext();
@@ -39,6 +39,13 @@ if (app.Environment.IsDevelopment())
     app.UseSwagger();
     app.UseSwaggerUI();
 }
+
+app.UseCors(builder =>
+{
+    builder.AllowAnyOrigin()
+    .AllowAnyHeader()
+    .AllowAnyMethod();
+});
 
 app.UseHttpsRedirection();
 

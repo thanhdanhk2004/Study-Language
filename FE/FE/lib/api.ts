@@ -2,7 +2,10 @@ import axios from "axios"
 import { Cookies } from "react-cookie"
 
 
-const API_BASE_URL = process.env.API_BACKEND_URL
+const API_BASE_URL = process.env.NEXT_PUBLIC_API_BACKEND_URL
+
+
+
 const cookies = new Cookies()
 
 export const endpoints = {

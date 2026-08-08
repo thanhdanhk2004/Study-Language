@@ -24,25 +24,18 @@ namespace User.Application.Features.Register
         {
             if (await _userRepository.IsEmailExistsAsync(request.Email))
                 return Result.Failure(new Error("User.EmailExists", "Email already exists."));
-            if (await _userRepository.IsPhoneExistsAsync(request.Phone))
-                return Result.Failure(new Error("User.Phone", "Phone already exists"));
             if (await _accountRepository.IsUserNameExistsAsync(request.UserName))
                 return Result.Failure(new Error("User.UserName", "UserName already exists"));
             Users user = new Users
             {
-                UserId = new Guid(),
-                FirstName = request.FirstName,
-                LastName = request.LastName,
+                FullName = request.FullName,
                 Avatar = request.Avatar,
-                Phone = request.Phone,
                 Email = request.Email,
-                Sex = request.Sex,
             };
             await _userRepository.AddAsync(user);
 
             Account account = new Account
             {
-                AccountID = new Guid(),
                 UserName = request.UserName,
                 HasPassword = _hashPassword.Hash(request.Password),
                 UserID = user.UserId

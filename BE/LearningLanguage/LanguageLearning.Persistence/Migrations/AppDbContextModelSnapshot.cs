@@ -24,17 +24,19 @@ namespace LanguageLearning.Persistence.Migrations
 
             modelBuilder.Entity("Identity.Domain.Entities.Account", b =>
                 {
-                    b.Property<Guid>("AccountID")
+                    b.Property<int>("AccountID")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("AccountID"));
 
                     b.Property<string>("HasPassword")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
-                    b.Property<Guid>("UserID")
-                        .HasColumnType("uuid");
+                    b.Property<int>("UserID")
+                        .HasColumnType("integer");
 
                     b.Property<string>("UserName")
                         .IsRequired()
@@ -48,8 +50,8 @@ namespace LanguageLearning.Persistence.Migrations
 
             modelBuilder.Entity("Identity.Domain.Entities.AccountRole", b =>
                 {
-                    b.Property<Guid>("AccountID")
-                        .HasColumnType("uuid");
+                    b.Property<int>("AccountID")
+                        .HasColumnType("integer");
 
                     b.Property<int>("RoleID")
                         .HasColumnType("integer");
@@ -100,8 +102,8 @@ namespace LanguageLearning.Persistence.Migrations
                         .ValueGeneratedOnAdd()
                         .HasColumnType("uuid");
 
-                    b.Property<Guid>("AccountID")
-                        .HasColumnType("uuid");
+                    b.Property<int>("AccountID")
+                        .HasColumnType("integer");
 
                     b.Property<DateTime>("Expires")
                         .HasColumnType("timestamp with time zone");
@@ -137,9 +139,11 @@ namespace LanguageLearning.Persistence.Migrations
 
             modelBuilder.Entity("User.Domain.Entities.Users", b =>
                 {
-                    b.Property<Guid>("UserId")
+                    b.Property<int>("UserId")
                         .ValueGeneratedOnAdd()
-                        .HasColumnType("uuid");
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("UserId"));
 
                     b.Property<string>("Avatar")
                         .HasColumnType("text");
@@ -149,26 +153,10 @@ namespace LanguageLearning.Persistence.Migrations
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
-                    b.Property<string>("FirstName")
+                    b.Property<string>("FullName")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
-
-                    b.Property<string>("LastName")
-                        .IsRequired()
-                        .HasMaxLength(100)
-                        .HasColumnType("character varying(100)");
-
-                    b.Property<string>("Phone")
-                        .IsRequired()
-                        .HasMaxLength(15)
-                        .HasColumnType("character varying(15)");
-
-                    b.Property<string>("Sex")
-                        .IsRequired()
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("text")
-                        .HasDefaultValue("Male");
 
                     b.HasKey("UserId");
 

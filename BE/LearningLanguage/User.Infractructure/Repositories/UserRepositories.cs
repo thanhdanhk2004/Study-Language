@@ -23,9 +23,5 @@ namespace User.Infractructure.Repositories
             return await _context.Users.AnyAsync(u => u.Email == email);
         }
 
-        public async Task<bool> IsPhoneExistsAsync(string phone)
-        {
-            return await _context.Users.AnyAsync(u => u.Phone == phone);
-        }
     }
 }

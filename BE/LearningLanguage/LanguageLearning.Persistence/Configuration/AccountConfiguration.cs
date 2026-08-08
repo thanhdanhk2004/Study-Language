@@ -10,6 +10,7 @@ namespace LanguageLearning.Persistence.Configuration
         {
             builder.ToTable("Account");
             builder.HasKey(a => a.AccountID);
+            builder.Property(a => a.AccountID).ValueGeneratedOnAdd();
             builder.Property(a => a.UserName).IsRequired().HasMaxLength(100);
             builder.Property(a => a.HasPassword).IsRequired().HasMaxLength(100);
             builder.Property(a => a.UserID).IsRequired();

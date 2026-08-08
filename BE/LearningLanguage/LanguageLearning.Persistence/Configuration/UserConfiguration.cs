@@ -10,11 +10,9 @@ namespace LanguageLearning.Persistence.Configuration
         {
             builder.ToTable("Users");
             builder.HasKey(u => u.UserId);
-            builder.Property(u => u.FirstName).IsRequired().HasMaxLength(100);
-            builder.Property(u => u.LastName).IsRequired().HasMaxLength(100);
+            builder.Property(u => u.UserId).ValueGeneratedOnAdd();
+            builder.Property(u => u.FullName).IsRequired().HasMaxLength(100);
             builder.Property(u => u.Email).IsRequired().HasMaxLength(100);
-            builder.Property(u => u.Phone).IsRequired().HasMaxLength(15);
-            builder.Property(u => u.Sex).IsRequired().HasDefaultValue("Male");
 
         }
     }

@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace LanguageLearning.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class CreateDb : Migration
+    public partial class replaceGuidtoint : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
@@ -16,20 +16,15 @@ namespace LanguageLearning.Persistence.Migrations
                 name: "Account",
                 columns: table => new
                 {
-                    AccountID = table.Column<Guid>(type: "uuid", nullable: false),
+                    AccountID = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
                     UserName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     HasPassword = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    UserID = table.Column<Guid>(type: "uuid", nullable: false)
+                    UserID = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
                     table.PrimaryKey("PK_Account", x => x.AccountID);
-                    table.ForeignKey(
-                        name: "FK_Account_Account_UserID",
-                        column: x => x.UserID,
-                        principalTable: "Account",
-                        principalColumn: "AccountID",
-                        onDelete: ReferentialAction.Cascade);
                 });
 
             migrationBuilder.CreateTable(
@@ -62,12 +57,12 @@ namespace LanguageLearning.Persistence.Migrations
                 name: "Users",
                 columns: table => new
                 {
-                    UserId = table.Column<Guid>(type: "uuid", nullable: false),
-                    FirstName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    LastName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
+                    UserId = table.Column<int>(type: "integer", nullable: false)
+                        .Annotation("Npgsql:ValueGenerationStrategy", NpgsqlValueGenerationStrategy.IdentityByDefaultColumn),
+                    FullName = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
                     Email = table.Column<string>(type: "character varying(100)", maxLength: 100, nullable: false),
-                    Phone = table.Column<string>(type: "character varying(15)", maxLength: 15, nullable: false),
-                    Avatar = table.Column<string>(type: "text", nullable: true)
+                    Avatar = table.Column<string>(type: "text", nullable: true),
+                    Sex = table.Column<string>(type: "text", nullable: false, defaultValue: "Male")
                 },
                 constraints: table =>
                 {
@@ -81,7 +76,7 @@ namespace LanguageLearning.Persistence.Migrations
                     RefreshTokenID = table.Column<Guid>(type: "uuid", nullable: false),
                     Token = table.Column<string>(type: "text", nullable: false),
                     Expires = table.Column<DateTime>(type: "timestamp with time zone", nullable: false),
-                    AccountID = table.Column<Guid>(type: "uuid", nullable: false)
+                    AccountID = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
                 {
@@ -98,7 +93,7 @@ namespace LanguageLearning.Persistence.Migrations
                 name: "AccountRole",
                 columns: table => new
                 {
-                    AccountID = table.Column<Guid>(type: "uuid", nullable: false),
+                    AccountID = table.Column<int>(type: "integer", nullable: false),
                     RoleID = table.Column<int>(type: "integer", nullable: false)
                 },
                 constraints: table =>
@@ -141,12 +136,6 @@ namespace LanguageLearning.Persistence.Migrations
                         principalColumn: "Id",
                         onDelete: ReferentialAction.Cascade);
                 });
-
-            migrationBuilder.CreateIndex(
-                name: "IX_Account_UserID",
-                table: "Account",
-                column: "UserID",
-                unique: true);
 
             migrationBuilder.CreateIndex(
                 name: "IX_AccountRole_RoleID",

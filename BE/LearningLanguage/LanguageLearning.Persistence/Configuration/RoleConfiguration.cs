@@ -10,6 +10,7 @@ namespace Identity.Infractructure.Configuration
         {
             builder.ToTable("Role");
             builder.HasKey(r => r.Id);
+            builder.Property(r => r.Id).ValueGeneratedOnAdd();
             builder.Property(r => r.Name)
                 .IsRequired()
                 .HasMaxLength(100);

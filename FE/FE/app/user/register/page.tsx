@@ -2,26 +2,32 @@
 
 import { useRouter } from "next/navigation";
 import { useState, type ChangeEvent, type FormEvent, type MouseEvent } from "react";
+import axios from "axios";
 import { authApis, endpoints } from "../../../lib/api";
 import { useLanguage } from "../../Context/LanguageContext";
+import { uploadImageToCloudinary } from "../../../lib/cloudinary";
 
 export default function Register() {
     const { t } = useLanguage();
     const router = useRouter();
     const [formData, setFormData] = useState({
-        firstName: "",
-        lastName: "",
+        fullname: "",
         username: "",
         email: "",
-        phone: "",
-        gender: "male",
         password: "",
-        confirmPassword: "",
     });
     const [avatarFile, setAvatarFile] = useState<File | null>(null);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
+
+    type RegisterApiResponse = {
+        isSuccess: boolean;
+        error?: {
+            code?: string;
+            message?: string;
+        };
+    };
 
     function handleChange(event: ChangeEvent<HTMLInputElement | HTMLSelectElement>) {
         const { name, value } = event.target;
@@ -34,71 +40,80 @@ export default function Register() {
     }
 
     function validate() {
-        const { firstName, lastName, username, email, phone, gender, password, confirmPassword } = formData;
+        const { fullname, username, email, password } = formData;
 
-        if (!firstName.trim() || !lastName.trim() || !username.trim()) {
-            return "Please enter your full name and username.";
+        if (!username.trim()) {
+            return "Please enter username.";
         }
 
         if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
             return "Please enter a valid email address.";
         }
-
-        if (!phone.trim()) {
-            return "Please enter your phone number.";
-        }
-
-        if (!gender) {
-            return "Please select your gender.";
-        }
-
         if (password.length < 6) {
             return "Password must be at least 6 characters long.";
         }
-
-        if (password !== confirmPassword) {
-            return "Password confirmation does not match.";
-        }
-
         return "";
     }
 
-    async function handleSubmit(event: FormEvent<HTMLFormElement> | MouseEvent<HTMLButtonElement>) {
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
         event.preventDefault();
+
         setError("");
         setSuccess("");
 
+        // Validate trước
         const validationMessage = validate();
+
         if (validationMessage) {
             setError(validationMessage);
             return;
         }
 
+        // Chỉ tới đây mới loading
         setIsLoading(true);
 
         try {
             const api = authApis();
+
             const payload: Record<string, unknown> = {
-                firstName: formData.firstName.trim(),
-                lastName: formData.lastName.trim(),
+                fullname: formData.fullname.trim(),
                 username: formData.username.trim(),
                 email: formData.email.trim(),
-                phone: formData.phone.trim(),
-                gender: formData.gender,
                 password: formData.password,
             };
 
             if (avatarFile) {
-                payload.avatar = avatarFile;
+                const avatarUrl = await uploadImageToCloudinary(avatarFile);
+                payload.avatar = avatarUrl;
             }
 
-            await api.post(endpoints.register, payload);
+            const response = await api.post<RegisterApiResponse>(endpoints.register, payload);
+            const responseData = response.data;
 
-            setSuccess("Registration successful. You can log in now.");
-            setTimeout(() => router.push("/user/login"), 800);
-        } catch (err) {
+            if (responseData?.isSuccess) {
+                setSuccess("Registration successful. Redirecting to login...");
+                setTimeout(() => {
+                    router.push("/user/login");
+                }, 1000);
+                return;
+            }
+
+            setError(responseData?.error?.message ?? "Registration failed. Please try again.");
+        }
+        catch (err) {
+            if (axios.isAxiosError<RegisterApiResponse>(err)) {
+                setError(
+                    err.response?.data?.error?.message
+                    ?? err.message
+                    ?? "Registration failed. Please try again."
+                );
+
+                return;
+            }
+
             setError(err instanceof Error ? err.message : "Registration failed. Please try again.");
-        } finally {
+        }
+        finally {
             setIsLoading(false);
         }
     }
@@ -106,13 +121,35 @@ export default function Register() {
     return (
         <section className="bg-gray-50 dark:bg-gray-900 min-h-screen">
             {isLoading ? (
-                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/20 backdrop-blur-sm">
-                    <div className="inline-flex items-center gap-3 rounded-2xl bg-white px-5 py-4 shadow-xl shadow-slate-900/10 dark:bg-slate-800 dark:shadow-black/20">
-                        <svg className="h-6 w-6 animate-spin text-sky-600" viewBox="0 0 24 24" aria-hidden="true">
-                            <circle className="opacity-25" cx="12" cy="12" r="10" stroke="currentColor" strokeWidth="4" fill="none" />
-                            <path className="opacity-75" fill="currentColor" d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z" />
+                <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/40 backdrop-blur-sm">
+                    <div className="flex flex-col items-center rounded-xl bg-white px-8 py-6 shadow-xl">
+                        <svg
+                            className="h-10 w-10 animate-spin text-cyan-500"
+                            viewBox="0 0 24 24"
+                        >
+                            <circle
+                                cx="12"
+                                cy="12"
+                                r="10"
+                                stroke="currentColor"
+                                strokeWidth="4"
+                                fill="none"
+                                className="opacity-25"
+                            />
+                            <path
+                                fill="currentColor"
+                                d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                                className="opacity-75"
+                            />
                         </svg>
-                        <span className="text-sm font-medium text-slate-900 dark:text-white">Processing your registration...</span>
+
+                        <p className="mt-4 text-sm font-medium">
+                            Creating your account...
+                        </p>
+
+                        <p className="mt-1 text-xs text-gray-500">
+                            Please wait a moment.
+                        </p>
                     </div>
                 </div>
             ) : null}
@@ -122,46 +159,27 @@ export default function Register() {
                         <h1 className="text-center text-xl font-bold leading-tight tracking-tight text-gray-900 md:text-2xl dark:text-white">
                             Create an account
                         </h1>
-                        <form className="space-y-3 md:space-y-4" noValidate onSubmit={(event) => handleSubmit(event)}>
-                            <div className="flex flex-row justify-between">
-                                <div>
-                                    <label
-                                        htmlFor="firstName"
-                                        className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                    >
-                                        First name
-                                    </label>
-                                    <input
-                                        type="text"
-                                        name="firstName"
-                                        id="firstName"
-                                        value={formData.firstName}
-                                        onChange={handleChange}
-                                        required
-                                        className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                        placeholder="John Doe"
-                                    />
-                                </div>
-                                <div>
-                                    <label
-                                        htmlFor="lastName"
-                                        className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                    >
-                                        Last name
-                                    </label>
-                                    <input
-                                        type="text"
-                                        name="lastName"
-                                        id="lastName"
-                                        value={formData.lastName}
-                                        onChange={handleChange}
-                                        required
-                                        className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                        placeholder="John Doe"
-                                    />
-                                </div>
-                            </div>
+                        <form className="space-y-3 md:space-y-4" noValidate onSubmit={handleSubmit}>
 
+                            <div>
+                                <label
+                                    htmlFor="fullname"
+                                    className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
+                                >
+                                    Full Name
+                                </label>
+                                <input
+                                    type="text"
+                                    name="fullname"
+                                    id="fullname"
+                                    value={formData.fullname}
+                                    onChange={handleChange}
+                                    required
+                                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
+                                    placeholder="Nguyen Van A"
+                                    disabled={isLoading}
+                                />
+                            </div>
                             <div>
                                 <label
                                     htmlFor="email"
@@ -178,46 +196,11 @@ export default function Register() {
                                     required
                                     className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                     placeholder="name@company.com"
+                                    disabled={isLoading}
                                 />
                             </div>
-                            <div>
-                                <label
-                                    htmlFor="phone"
-                                    className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                >
-                                    Phone number
-                                </label>
-                                <input
-                                    type="tel"
-                                    name="phone"
-                                    id="phone"
-                                    value={formData.phone}
-                                    onChange={handleChange}
-                                    required
-                                    placeholder="0123456789"
-                                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                />
-                            </div>
-                            <div>
-                                <label
-                                    htmlFor="gender"
-                                    className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                >
-                                    Gender
-                                </label>
-                                <select
-                                    name="gender"
-                                    id="gender"
-                                    value={formData.gender}
-                                    onChange={handleChange}
-                                    required
-                                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                >
 
-                                    <option value="male">Male</option>
-                                    <option value="female">Female</option>
-                                </select>
-                            </div>
+
                             <div>
                                 <label
                                     htmlFor="username"
@@ -232,6 +215,7 @@ export default function Register() {
                                     value={formData.username}
                                     onChange={handleChange}
                                     required
+                                    disabled={isLoading}
                                     className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                     placeholder="John Doe"
                                 />
@@ -250,28 +234,12 @@ export default function Register() {
                                     value={formData.password}
                                     onChange={handleChange}
                                     required
+                                    disabled={isLoading}
                                     placeholder="••••••••"
                                     className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
                                 />
                             </div>
-                            <div>
-                                <label
-                                    htmlFor="confirm-password"
-                                    className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
-                                >
-                                    Confirm password
-                                </label>
-                                <input
-                                    type="password"
-                                    name="confirmPassword"
-                                    id="confirm-password"
-                                    value={formData.confirmPassword}
-                                    onChange={handleChange}
-                                    required
-                                    placeholder="••••••••"
-                                    className="bg-gray-50 border border-gray-300 text-gray-900 text-sm rounded-lg focus:ring-primary-600 focus:border-primary-600 block w-full p-2.5 dark:bg-gray-700 dark:border-gray-600 dark:placeholder-gray-400 dark:text-white dark:focus:ring-blue-500 dark:focus:border-blue-500"
-                                />
-                            </div>
+
                             <div>
                                 <label
                                     htmlFor="avatar"
@@ -285,34 +253,11 @@ export default function Register() {
                                     id="avatar"
                                     accept="image/*"
                                     onChange={handleAvatarChange}
+                                    disabled={isLoading}
                                     className="block w-full text-sm text-gray-500 file:mr-4 file:py-2 file:px-4 file:rounded-full file:border-0 file:text-sm file:font-semibold file:bg-sky-50 file:text-sky-700 hover:file:bg-sky-100 dark:text-gray-300"
                                 />
                             </div>
-                            <div className="flex items-start">
-                                <div className="flex items-center h-5">
-                                    <input
-                                        id="terms"
-                                        aria-describedby="terms"
-                                        type="checkbox"
-                                        className="w-4 h-4 border border-gray-300 rounded bg-gray-50 focus:ring-3 focus:ring-primary-300 dark:bg-gray-700 dark:border-gray-600 dark:focus:ring-primary-600 dark:ring-offset-gray-800"
 
-                                    />
-                                </div>
-                                <div className="ml-3 text-sm">
-                                    <label
-                                        htmlFor="terms"
-                                        className="font-light text-gray-500 dark:text-gray-300"
-                                    >
-                                        I agree to the{" "}
-                                        <a
-                                            className="font-medium text-primary-600 hover:underline dark:text-primary-500"
-                                            href="#"
-                                        >
-                                            Terms and Conditions
-                                        </a>
-                                    </label>
-                                </div>
-                            </div>
                             {error ? (
                                 <p className="rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600">
                                     {error}
@@ -324,12 +269,40 @@ export default function Register() {
                                 </p>
                             ) : null}
                             <button
-                                type="button"
-                                onClick={(event) => handleSubmit(event)}
+                                type="submit"
                                 disabled={isLoading}
-                                className="mb-4 w-full text-white bg-cyan-500 hover:bg-cyan-600 focus:ring-4 focus:outline-none focus:ring-primary-300 font-medium rounded-lg text-sm px-5 py-2.5 text-center dark:bg-primary-600 dark:hover:bg-primary-700 dark:focus:ring-primary-800 disabled:cursor-not-allowed disabled:opacity-70"
+                                className={`mb-4 w-full rounded-lg py-2.5 text-white ${isLoading
+                                    ? "cursor-not-allowed bg-gray-400"
+                                    : "bg-cyan-500 hover:bg-cyan-600"
+                                    }`}
                             >
-                                {isLoading ? "Processing..." : "Create account"}
+                                {isLoading ? (
+                                    <span className="flex items-center justify-center gap-2">
+                                        <svg
+                                            className="h-5 w-5 animate-spin"
+                                            viewBox="0 0 24 24"
+                                        >
+                                            <circle
+                                                cx="12"
+                                                cy="12"
+                                                r="10"
+                                                stroke="currentColor"
+                                                strokeWidth="4"
+                                                fill="none"
+                                                className="opacity-25"
+                                            />
+                                            <path
+                                                fill="currentColor"
+                                                d="M4 12a8 8 0 018-8v4a4 4 0 00-4 4H4z"
+                                                className="opacity-75"
+                                            />
+                                        </svg>
+
+                                        Creating account...
+                                    </span>
+                                ) : (
+                                    "Create account"
+                                )}
                             </button>
                             <div className="mt-4 flex items-center">
                                 <div className="flex-grow border-t border-gray-300" />

@@ -10,6 +10,7 @@ namespace Identity.Infractructure.Configuration
         {
             builder.ToTable("Permission");
             builder.HasKey(p => p.PermissionID);
+            builder.Property(p => p.PermissionID).ValueGeneratedOnAdd();
             builder.Property(p => p.Name).IsRequired().HasMaxLength(100);
         }
     }
