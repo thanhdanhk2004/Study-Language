@@ -9,6 +9,11 @@
             Code = code;
             Message = message;
         }
+        public Error(string message)
+        {
+            Code = string.Empty;
+            Message = message;
+        }
         public static readonly Error None = new(string.Empty, string.Empty);
     }
 }

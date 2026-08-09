@@ -32,9 +32,9 @@ namespace Identity.Infractructure.Repositories
         }
 
         //Login repository
-        public Task<bool> checkUserNameAndPassword(string userName, string password)
+        public async Task<Account> checkAccount(string userName, string hashPassword)
         {
-            throw new NotImplementedException();
+            return await _context.Accounts.FirstOrDefaultAsync(u => u.UserName == userName && u.HasPassword == hashPassword);
         }
     }
 }

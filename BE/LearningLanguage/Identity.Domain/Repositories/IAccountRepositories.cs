@@ -10,7 +10,7 @@ namespace Identity.Domain.Repositories
         Task AddAccountRoleAsync(AccountRole accountRole);
 
         //Login
-        Task<bool> checkUserNameAndPassword(string userName, string password);
+        Task<Account> checkAccount(string userName, string hashPassword);
 
     }
 }

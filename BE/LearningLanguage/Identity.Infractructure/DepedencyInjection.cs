@@ -11,6 +11,7 @@ namespace Identity.Infractructure
         {
             services.AddScoped<IAccountRepositories, AccountRepositories>();
             services.AddScoped<IPasswordHash, PasswordHashService>();
+            services.AddScoped<IRefreshToken, RefreshToken>();
             return services;
         }
     }

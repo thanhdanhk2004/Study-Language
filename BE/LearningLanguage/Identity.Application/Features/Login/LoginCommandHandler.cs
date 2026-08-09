@@ -13,9 +13,15 @@ namespace User.Application.Features.Login
             _accountRepository = accountRepositories;
         }
 
-        public Task<ResultBase<LoginResponse>> Handle(LoginCommand request, CancellationToken cancellationToken)
+        public async Task<ResultBase<LoginResponse>> Handle(LoginCommand request, CancellationToken cancellationToken)
         {
-            throw new NotImplementedException();
+            var account = _accountRepository.checkAccount(request.UserName, request.Password);
+            if (account == null)
+            {
+                return ResultBase<LoginResponse>.Failure(new Error("Invalid username or password"));
+            }
+
+
         }
     }
 }
