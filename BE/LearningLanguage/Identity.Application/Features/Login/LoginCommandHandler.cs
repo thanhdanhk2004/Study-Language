@@ -12,17 +12,21 @@ namespace User.Application.Features.Login
         private readonly IRefreshToken _refreshToken;
         private readonly IRefreshTokenRepositories _refreshTokenRepositories;
         private readonly IRoleRepositories _roleRepositories;
-        public LoginCommandHandler(IAccountRepositories accountRepositories, IJwtService jwtService, IRefreshToken refreshToken, IRefreshTokenRepositories refreshTokenRepositories, IRoleRepositories roleRepositories)
+        private readonly IPasswordHash _passwordHash;
+
+        public LoginCommandHandler(IAccountRepositories accountRepositories, IJwtService jwtService, IRefreshToken refreshToken, IRefreshTokenRepositories refreshTokenRepositories, IRoleRepositories roleRepositories, IPasswordHash passwordHash)
         {
             _accountRepository = accountRepositories;
             _jwtService = jwtService;
             _refreshToken = refreshToken;
             _refreshTokenRepositories = refreshTokenRepositories;
             _roleRepositories = roleRepositories;
+            _passwordHash = passwordHash;
         }
 
         public async Task<ResultBase<LoginResponse>> Handle(LoginCommand request, CancellationToken cancellationToken)
         {
+            //request.Password = _passwordHash.Hash(request.Password);
             var account = await _accountRepository.checkAccount(request.UserName, request.Password);
             if (account == null)
             {

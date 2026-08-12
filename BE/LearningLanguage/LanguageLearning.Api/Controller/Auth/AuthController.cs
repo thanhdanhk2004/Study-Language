@@ -1,5 +1,6 @@
 ﻿using MediatR;
 using Microsoft.AspNetCore.Mvc;
+using User.Application.Features.Login;
 using User.Application.Features.Register;
 
 namespace LanguageLearning.Api.Controller.Auth
@@ -21,5 +22,11 @@ namespace LanguageLearning.Api.Controller.Auth
             return Ok(result);
         }
 
+        [HttpPost("login")]
+        public async Task<IActionResult> Login([FromBody] LoginCommand command)
+        {
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
     }
 }

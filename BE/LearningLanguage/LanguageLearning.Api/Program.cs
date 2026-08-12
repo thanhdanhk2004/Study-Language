@@ -1,8 +1,11 @@
+using Identity.Domain.Entities;
 using Identity.Infractructure;
 using LanguageLearning.Persistence.Persistence;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using User.Application;
+using User.Application.Features.Login;
+using User.Application.Features.Register;
 using User.Infractructure;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -28,7 +31,15 @@ builder.Services.AddSwaggerGen();
 //Add Dependency Injection
 builder.Services.AddIdentityInfrastructure();
 builder.Services.AddUserInfrastructure();
-builder.Services.AddMediatR();
+builder.Services.AddMediatR(cfg =>
+{
+    cfg.RegisterServicesFromAssembly(typeof(LoginCommand).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(RegisterCommand).Assembly);
+});
+
+
+//Read config JWT 
+builder.Services.Configure<JwtSettings>(builder.Configuration.GetSection("Jwt"));
 
 var app = builder.Build();
 

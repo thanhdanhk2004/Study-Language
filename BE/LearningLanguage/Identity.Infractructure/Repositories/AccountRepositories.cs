@@ -1,7 +1,9 @@
 ﻿using Identity.Domain.Entities;
 using Identity.Domain.Repositories;
+using Isopoh.Cryptography.Argon2;
 using LanguageLearning.Persistence.Persistence;
 using Microsoft.EntityFrameworkCore;
+
 
 namespace Identity.Infractructure.Repositories
 {
@@ -32,9 +34,17 @@ namespace Identity.Infractructure.Repositories
         }
 
         //Login repository
-        public async Task<Account> checkAccount(string userName, string hashPassword)
+        public async Task<Account> checkAccount(string userName, string password)
         {
-            return await _context.Accounts.FirstOrDefaultAsync(u => u.UserName == userName && u.HasPassword == hashPassword);
+            var account = await _context.Accounts.FirstOrDefaultAsync(u => u.UserName.ToLower() == userName.ToLower());
+            if (account == null)
+            {
+                return null;
+            }
+            bool isPasswordValid = Argon2.Verify(account.HasPassword, password);
+            if (!isPasswordValid)
+                return null;
+            return account;
         }
     }
 }
