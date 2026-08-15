@@ -1,5 +1,7 @@
+"use client";
+
 import { Cookies } from "react-cookie";
-import { createContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
 import { jwtDecode, type JwtPayload } from "jwt-decode";
 
 type AuthContextType = {
@@ -26,6 +28,8 @@ const defaultAuthContext: AuthContextType = {
 };
 
 export const AuthContext = createContext<AuthContextType>(defaultAuthContext);
+
+export const useAuth = () => useContext(AuthContext);
 
 export const AuthProvider = ({ children }: AuthProviderProps) => {
     const cookies = new Cookies();

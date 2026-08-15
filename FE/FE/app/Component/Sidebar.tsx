@@ -143,7 +143,7 @@ export default function Sidebar() {
             {!collapsed && (
               <div className="flex items-center gap-2">
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center font-bold text-white shadow-md">
-                  T
+                  D
                 </div>
                 <span className="font-bold text-lg text-gray-900">{t.sidebar.toolBrand}</span>
               </div>

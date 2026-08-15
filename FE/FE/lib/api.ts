@@ -10,6 +10,7 @@ const cookies = new Cookies()
 
 export const endpoints = {
     'register': `${API_BASE_URL}/auth/register`,
+    'login': `${API_BASE_URL}/auth/login`
 }
 
 export const authApis = () => {

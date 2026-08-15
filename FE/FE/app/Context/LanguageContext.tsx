@@ -20,6 +20,7 @@ type TranslationValue = {
         languageTitle: string;
         languageLabel: string;
         avatarAlt: string;
+        logOut: string;
     };
     auth: {
         login: {
@@ -94,6 +95,7 @@ const translations: Record<Language, TranslationValue> = {
             languageTitle: "Đổi ngôn ngữ",
             languageLabel: "EN",
             avatarAlt: "Ảnh hồ sơ",
+            logOut: "Đăng xuất",
         },
         auth: {
             login: {
@@ -124,7 +126,7 @@ const translations: Record<Language, TranslationValue> = {
             subtitle: "Bắt đầu hành trình học ngôn ngữ của bạn và đổi ngôn ngữ để trải nghiệm toàn bộ nền tảng theo cách bạn muốn.",
         },
         sidebar: {
-            toolBrand: "LearnLang",
+            toolBrand: "Học Ngôn Ngữ",
             collapse: "Thu gọn",
             expand: "Mở rộng",
             dashboard: "Bảng điều khiển",
@@ -166,6 +168,7 @@ const translations: Record<Language, TranslationValue> = {
             languageTitle: "Change language",
             languageLabel: "VN",
             avatarAlt: "Profile picture",
+            logOut: "Log out",
         },
         auth: {
             login: {
@@ -196,7 +199,7 @@ const translations: Record<Language, TranslationValue> = {
             subtitle: "Start your language-learning journey and switch languages anytime to explore the platform in the way that suits you best.",
         },
         sidebar: {
-            toolBrand: "LearnLang",
+            toolBrand: "Learn Language",
             collapse: "Collapse",
             expand: "Expand",
             dashboard: "Dashboard",

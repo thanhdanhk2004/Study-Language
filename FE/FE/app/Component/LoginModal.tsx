@@ -1,8 +1,13 @@
 "use client";
 
 import Image from "next/image";
+import axios from "axios";
 import { X } from "lucide-react";
+import { useRouter } from "next/navigation";
+import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { createPortal } from "react-dom";
+import { useAuth } from "../Context/AuthContext";
+import { authApis, endpoints } from "../../lib/api";
 
 type LoginModalProps = {
     isOpen: boolean;
@@ -10,7 +15,85 @@ type LoginModalProps = {
     onSwitchToRegister: () => void;
 };
 
+type LoginApiResponse = {
+    value: {
+        accessToken: string;
+        refreshToken: string;
+    } | null;
+    isSuccess: boolean;
+    error?: {
+        code?: string;
+        message?: string;
+    };
+};
+
 export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: LoginModalProps) {
+    const router = useRouter();
+    const { login } = useAuth();
+    const [formData, setFormData] = useState({
+        username: "",
+        password: "",
+    });
+    const [isLoading, setIsLoading] = useState(false);
+    const [error, setError] = useState("");
+
+    useEffect(() => {
+        if (!isOpen) {
+            setError("");
+            setIsLoading(false);
+            setFormData({ username: "", password: "" });
+        }
+    }, [isOpen]);
+
+    function handleChange(event: ChangeEvent<HTMLInputElement>) {
+        const { name, value } = event.target;
+        setFormData((prev) => ({ ...prev, [name]: value }));
+    }
+
+    async function handleSubmit(event: FormEvent<HTMLFormElement>) {
+        event.preventDefault();
+        setError("");
+
+        if (!formData.username.trim() || !formData.password) {
+            setError("Please enter username and password.");
+            return;
+        }
+
+        setIsLoading(true);
+
+        try {
+            const api = authApis();
+            const response = await api.post<LoginApiResponse>(endpoints.login, {
+                username: formData.username.trim(),
+                password: formData.password,
+            });
+
+            const responseData = response.data;
+
+            if (responseData?.isSuccess && responseData.value?.accessToken) {
+                login(responseData.value.accessToken);
+                onClose();
+                router.push("/");
+                return;
+            }
+
+            setError(responseData?.error?.message ?? "Login failed. Please try again.");
+        } catch (err) {
+            if (axios.isAxiosError<LoginApiResponse>(err)) {
+                setError(
+                    err.response?.data?.error?.message
+                    ?? err.message
+                    ?? "Login failed. Please try again."
+                );
+                return;
+            }
+
+            setError(err instanceof Error ? err.message : "Login failed. Please try again.");
+        } finally {
+            setIsLoading(false);
+        }
+    }
+
     if (!isOpen || typeof document === "undefined") {
         return null;
     }
@@ -60,20 +143,23 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
                     </div>
 
                     <div className="space-y-4 md:space-y-6">
-                        <form className="space-y-4 md:space-y-6" action="#">
+                        <form className="space-y-4 md:space-y-6" noValidate onSubmit={handleSubmit}>
                             <div className="mx-auto w-full max-w-[90%]">
                                 <label
-                                    htmlFor="email"
+                                    htmlFor="username"
                                     className="block mb-2 text-sm font-medium text-gray-900 dark:text-white"
                                 >
-                                    Email
+                                    Username
                                 </label>
                                 <input
-                                    type="email"
-                                    name="email"
-                                    id="email"
+                                    type="text"
+                                    name="username"
+                                    id="username"
+                                    value={formData.username}
+                                    onChange={handleChange}
                                     className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 dark:border-gray-600 dark:bg-gray-700 dark:placeholder-gray-400 dark:text-white dark:focus:ring-cyan-500 dark:focus:border-cyan-500"
-                                    placeholder="name@company.com"
+                                    placeholder="Enter your username"
+                                    disabled={isLoading}
                                 />
                             </div>
                             <div className="mx-auto w-full max-w-[90%]">
@@ -87,16 +173,25 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
                                     type="password"
                                     name="password"
                                     id="password"
+                                    value={formData.password}
+                                    onChange={handleChange}
                                     placeholder="••••••••"
                                     className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 dark:border-gray-600 dark:bg-gray-700 dark:placeholder-gray-400 dark:text-white dark:focus:ring-cyan-500 dark:focus:border-cyan-500"
+                                    disabled={isLoading}
                                 />
                             </div>
+                            {error ? (
+                                <p className="mx-auto w-full max-w-[90%] rounded-lg border border-red-200 bg-red-50 px-3 py-2 text-sm text-red-600">
+                                    {error}
+                                </p>
+                            ) : null}
                             <div className="mx-auto w-full max-w-[90%]">
                                 <button
                                     type="submit"
+                                    disabled={isLoading}
                                     className="w-full rounded-xl bg-cyan-500 py-3 font-semibold text-white shadow-md transition-all duration-200 hover:bg-cyan-600"
                                 >
-                                    Sign in
+                                    {isLoading ? "Signing in..." : "Sign in"}
                                 </button>
                             </div>
 
@@ -159,6 +254,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
                     </div>
                 </div>
             </div>
+
         </div>,
         document.body
     );
