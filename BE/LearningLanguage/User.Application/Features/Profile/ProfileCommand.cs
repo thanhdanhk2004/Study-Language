@@ -3,7 +3,7 @@ using SharedKernel.Result;
 
 namespace User.Application.Features.Profile
 {
-    public class GetProfileCommand : IRequest<ResultBase<GetProfileResponse>>
+    public class ProfileCommand : IRequest<ResultBase<ProfileResponse>>
     {
         public int UserId { get; set; }
     }

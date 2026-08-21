@@ -3,7 +3,7 @@
 import Image from "next/image";
 import { useState, type ChangeEvent, type FormEvent } from "react";
 import axios from "axios";
-import { X } from "lucide-react";
+import { Eye, EyeOff, X } from "lucide-react";
 import { createPortal } from "react-dom";
 import { authApis, endpoints } from "../../lib/api";
 import { uploadImageToCloudinary } from "../../lib/cloudinary";
@@ -29,6 +29,7 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
         email: "",
         password: "",
     });
+    const [showPassword, setShowPassword] = useState(false);
     const [isLoading, setIsLoading] = useState(false);
     const [error, setError] = useState("");
     const [success, setSuccess] = useState("");
@@ -250,17 +251,29 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
                                 <label htmlFor="password" className="mb-2 block text-sm font-medium text-gray-900 dark:text-white">
                                     Password
                                 </label>
-                                <input
-                                    type="password"
-                                    name="password"
-                                    id="password"
-                                    value={formData.password}
-                                    onChange={handleChange}
-                                    required
-                                    disabled={isLoading}
-                                    placeholder="••••••••"
-                                    className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 dark:border-gray-600 dark:bg-gray-700 dark:placeholder-gray-400 dark:text-white dark:focus:ring-cyan-500 dark:focus:border-cyan-500"
-                                />
+                                <div className="relative">
+                                    <input
+                                        type={showPassword ? "text" : "password"}
+                                        name="password"
+                                        id="password"
+                                        value={formData.password}
+                                        onChange={handleChange}
+                                        required
+                                        disabled={isLoading}
+                                        placeholder="••••••••"
+                                        className="block w-full rounded-lg border border-gray-300 bg-gray-50 p-2.5 pr-10 text-sm text-gray-900 focus:outline-none focus:ring-2 focus:ring-cyan-500 focus:border-cyan-500 dark:border-gray-600 dark:bg-gray-700 dark:placeholder-gray-400 dark:text-white dark:focus:ring-cyan-500 dark:focus:border-cyan-500"
+                                    />
+                                    <button
+                                        type="button"
+                                        onClick={() => setShowPassword((prev) => !prev)}
+                                        aria-label={showPassword ? "Hide password" : "Show password"}
+                                        className="absolute inset-y-0 right-3 flex items-center text-gray-500 transition hover:text-gray-700 dark:text-slate-300 dark:hover:text-white"
+                                        tabIndex={-1}
+                                        disabled={isLoading}
+                                    >
+                                        {showPassword ? <EyeOff size={18} /> : <Eye size={18} />}
+                                    </button>
+                                </div>
                             </div>
 
 
