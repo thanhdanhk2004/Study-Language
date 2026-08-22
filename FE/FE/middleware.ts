@@ -1,7 +1,7 @@
 import { NextResponse } from "next/server";
 import type { NextRequest } from "next/server";
 
-const PUBLIC_PATHS = ["/user/login", "/user/register", "/"];
+const PUBLIC_PATHS = ["/"];
 const PUBLIC_FILE = /\.(.*)$/;
 
 export function middleware(request: NextRequest) {
@@ -21,10 +21,10 @@ export function middleware(request: NextRequest) {
     return NextResponse.next();
   }
 
-  const authCookie = request.cookies.get("auth");
+  const authCookie = request.cookies.get("access_token");
   if (!authCookie) {
     const loginUrl = url.clone();
-    loginUrl.pathname = "/user/login";
+    loginUrl.pathname = "/";
     loginUrl.searchParams.set("from", pathname);
     return NextResponse.redirect(loginUrl);
   }

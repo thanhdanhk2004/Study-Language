@@ -2,16 +2,16 @@
 using SharedKernel.Result;
 using User.Domain.Repositories;
 
-namespace User.Application.Features.Profile
+namespace User.Application.Features.Profile.Get
 {
-    public class ProfileCommandHandler : IRequestHandler<ProfileCommand, ResultBase<ProfileResponse>>
+    public class ProfileCommandHandler : IRequestHandler<GetProfileCommand, ResultBase<ProfileResponse>>
     {
         private readonly IProfileRepositories _profileRepositories;
         public ProfileCommandHandler(IProfileRepositories profileRepositories)
         {
             _profileRepositories = profileRepositories;
         }
-        public async Task<ResultBase<ProfileResponse>> Handle(ProfileCommand request, CancellationToken cancellationToken)
+        public async Task<ResultBase<ProfileResponse>> Handle(GetProfileCommand request, CancellationToken cancellationToken)
         {
             try
             {
@@ -22,7 +22,6 @@ namespace User.Application.Features.Profile
                     profileResponse.FullName = profile.FullName;
                     profileResponse.Email = profile.Email;
                     profileResponse.Avatar = profile.Avatar;
-                    profileResponse.UserName = await _profileRepositories.getUserNameAsync(request.UserId);
                 }
                 return ResultBase<ProfileResponse>.Success(profileResponse);
             }

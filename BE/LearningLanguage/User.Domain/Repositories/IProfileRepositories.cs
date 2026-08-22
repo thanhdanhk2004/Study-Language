@@ -6,5 +6,6 @@ namespace User.Domain.Repositories
     {
         Task<Users> getProfileUser(int userId);
         Task<string> getUserNameAsync(int userId);
+        Task<bool> updateProfileUserAsync(Users user);
     }
 }

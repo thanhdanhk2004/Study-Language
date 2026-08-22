@@ -263,18 +263,7 @@ export default function Sidebar() {
             })}
           </nav>
 
-          {/* FOOTER */}
-          <div className="border-t border-slate-800 px-3 py-4">
-            <div className="flex items-center gap-3 px-2 py-2">
-              <div className="w-8 h-8 rounded-full bg-gradient-to-br from-blue-400 to-purple-500 flex-shrink-0" />
-              {!collapsed && (
-                <div className="min-w-0 flex-1">
-                  <p className="text-xs font-medium truncate">{t.sidebar.user}</p>
-                  <p className="text-xs text-slate-400 truncate">{t.sidebar.userEmail}</p>
-                </div>
-              )}
-            </div>
-          </div>
+
         </div>
       </div>
 

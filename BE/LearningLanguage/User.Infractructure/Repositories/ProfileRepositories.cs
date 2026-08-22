@@ -43,5 +43,23 @@ namespace User.Infractructure.Repositories
                 throw new Exception(ex.Message);
             }
         }
+
+        public async Task<bool> updateProfileUserAsync(Users user)
+        {
+            try
+            {
+                if (user == null)
+                {
+                    throw new ArgumentNullException(nameof(user), "User cannot be null.");
+                }
+
+                _context.Users.Update(user);
+                return await _context.SaveChangesAsync() > 0;
+            }
+            catch (Exception ex)
+            {
+                throw new Exception(ex.Message);
+            }
+        }
     }
 }

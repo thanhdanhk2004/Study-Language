@@ -20,7 +20,10 @@ type TranslationValue = {
         languageTitle: string;
         languageLabel: string;
         avatarAlt: string;
+        myProfile: string;
         logOut: string;
+        login: string;
+        register: string;
     };
     auth: {
         login: {
@@ -83,6 +86,20 @@ type TranslationValue = {
             archived: string;
         };
     };
+    profile: {
+        fullName: string;
+        email: string;
+        changeAvatar: string;
+        editField: string;
+        saveField: string;
+        cancelEdit: string;
+        notProvided: string;
+        loadError: string;
+        avatarUpdateError: string;
+        updateError: string;
+        emptyFieldError: string;
+        invalidEmailError: string;
+    };
 };
 
 const translations: Record<Language, TranslationValue> = {
@@ -95,7 +112,10 @@ const translations: Record<Language, TranslationValue> = {
             languageTitle: "Đổi ngôn ngữ",
             languageLabel: "EN",
             avatarAlt: "Ảnh hồ sơ",
+            myProfile: "Thông tin cá nhân",
             logOut: "Đăng xuất",
+            login: "Đăng nhập",
+            register: "Đăng ký",
         },
         auth: {
             login: {
@@ -158,6 +178,20 @@ const translations: Record<Language, TranslationValue> = {
                 archived: "Đã lưu trữ",
             },
         },
+        profile: {
+            fullName: "Họ và tên",
+            email: "Email",
+            changeAvatar: "Đổi ảnh đại diện",
+            editField: "Chỉnh sửa",
+            saveField: "Lưu",
+            cancelEdit: "Hủy",
+            notProvided: "Chưa cập nhật",
+            loadError: "Không thể tải hồ sơ.",
+            avatarUpdateError: "Cập nhật ảnh đại diện thất bại.",
+            updateError: "Cập nhật hồ sơ thất bại.",
+            emptyFieldError: "Trường này không được để trống.",
+            invalidEmailError: "Vui lòng nhập email hợp lệ.",
+        },
     },
     en: {
         header: {
@@ -168,7 +202,10 @@ const translations: Record<Language, TranslationValue> = {
             languageTitle: "Change language",
             languageLabel: "VN",
             avatarAlt: "Profile picture",
+            myProfile: "My profile",
             logOut: "Log out",
+            login: "Log in",
+            register: "Register",
         },
         auth: {
             login: {
@@ -230,6 +267,20 @@ const translations: Record<Language, TranslationValue> = {
                 activeProjects: "Current Courses",
                 archived: "Archived",
             },
+        },
+        profile: {
+            fullName: "Full Name",
+            email: "Email",
+            changeAvatar: "Change avatar",
+            editField: "Edit",
+            saveField: "Save",
+            cancelEdit: "Cancel",
+            notProvided: "Not provided",
+            loadError: "Failed to load profile.",
+            avatarUpdateError: "Failed to update avatar.",
+            updateError: "Failed to update profile.",
+            emptyFieldError: "This field cannot be empty.",
+            invalidEmailError: "Please enter a valid email address.",
         },
     },
 };

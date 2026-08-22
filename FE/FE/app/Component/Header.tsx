@@ -108,6 +108,7 @@ export default function Header() {
 
     const handleProfileClick = () => {
         setIsUserMenuOpen(false);
+        router.push("/user/profile");
     };
 
     return (
@@ -193,14 +194,14 @@ export default function Header() {
                                         onClick={handleProfileClick}
                                         className="w-full px-4 py-2.5 text-left text-sm font-medium text-gray-700 transition-colors hover:bg-gray-100 dark:text-slate-200 dark:hover:bg-slate-800"
                                     >
-                                        Thong tin ca nhan
+                                        {t.header.myProfile}
                                     </button>
                                     <button
                                         type="button"
                                         onClick={handleLogout}
                                         className="w-full px-4 py-2.5 text-left text-sm font-medium text-red-600 transition-colors hover:bg-red-50 dark:text-red-400 dark:hover:bg-red-950/40"
                                     >
-                                        Dang xuat
+                                        {t.header.logOut}
                                     </button>
                                 </div>
                             ) : null}
@@ -214,14 +215,14 @@ export default function Header() {
                         onClick={() => setAuthModal("login")}
                         className="rounded-lg border border-gray-300 dark:border-slate-600 px-3 py-2 text-sm font-medium text-gray-700 dark:text-slate-200 hover:bg-gray-100 dark:hover:bg-slate-800 transition-colors"
                     >
-                        Log in
+                        {t.header.login}
                     </button>
                     <button
                         type="button"
                         onClick={() => setAuthModal("register")}
                         className="rounded-lg bg-cyan-500 px-3 py-2 text-sm font-medium text-white hover:bg-cyan-600 transition-colors"
                     >
-                        Register
+                        {t.header.register}
                     </button>
                 </div>
             )}
