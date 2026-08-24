@@ -1,7 +1,9 @@
 "use client";
 
 import { useState } from "react";
+import { useRouter } from "next/navigation";
 import { useLanguage } from "../Context/LanguageContext";
+import { startPageLoading } from "./PageProgressBar";
 import {
   Menu,
   X,
@@ -31,6 +33,7 @@ type SidebarNavItem = {
 };
 
 export default function Sidebar() {
+  const router = useRouter();
   const [openSidebar, setOpenSidebar] = useState(false);
   const [collapsed, setCollapsed] = useState(false);
   const [openMenus, setOpenMenus] = useState<any>({
@@ -141,7 +144,13 @@ export default function Sidebar() {
           {/* HEADER */}
           <div className="flex justify-between items-center px-4 py-6 border-b border-indigo-200 bg-white/40 backdrop-blur-sm">
             {!collapsed && (
-              <div className="flex items-center gap-2">
+              <div
+                className="flex items-center gap-2 cursor-pointer"
+                onClick={() => {
+                  startPageLoading();
+                  router.push("/");
+                }}
+              >
                 <div className="w-8 h-8 rounded-lg bg-gradient-to-br from-indigo-600 to-blue-600 flex items-center justify-center font-bold text-white shadow-md">
                   D
                 </div>

@@ -6,17 +6,56 @@ import { useRouter } from "next/navigation";
 import { useState, useEffect, useRef } from "react";
 import { useLanguage } from "../Context/LanguageContext";
 import { useAuth } from "../Context/AuthContext";
+import { authApis, endpoints } from "../../lib/api";
+import { startPageLoading } from "./PageProgressBar";
 import LoginModal from "./LoginModal";
 import RegisterModal from "./RegisterModal";
+
+type ProfileApiResponse = {
+    isSuccess: boolean;
+    value?: {
+        fullName?: string;
+        email?: string;
+        avatar?: string;
+    };
+};
+
+function isValidImageSrc(src: string): boolean {
+    return /^https?:\/\//i.test(src) || src.startsWith("/");
+}
 
 export default function Header() {
     const router = useRouter();
     const [isDarkMode, setIsDarkMode] = useState(false);
     const [authModal, setAuthModal] = useState<"login" | "register" | null>(null);
     const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
+    const [avatarUrl, setAvatarUrl] = useState("/avatar.png");
     const userMenuRef = useRef<HTMLDivElement | null>(null);
     const { t, toggleLanguage } = useLanguage();
     const { isLogin, logout } = useAuth();
+
+    useEffect(() => {
+        if (!isLogin) {
+            setAvatarUrl("/avatar.png");
+            return;
+        }
+
+        async function fetchAvatar() {
+            try {
+                const api = authApis();
+                const response = await api.get<ProfileApiResponse>(endpoints.getProfile);
+                const avatar = response.data?.value?.avatar;
+
+                if (avatar && isValidImageSrc(avatar)) {
+                    setAvatarUrl(avatar);
+                }
+            } catch (e) {
+                // ignore, keep default avatar
+            }
+        }
+
+        fetchAvatar();
+    }, [isLogin]);
 
     useEffect(() => {
         if (typeof window === "undefined") return;
@@ -103,11 +142,13 @@ export default function Header() {
     const handleLogout = () => {
         setIsUserMenuOpen(false);
         logout();
+        startPageLoading();
         router.push("/");
     };
 
     const handleProfileClick = () => {
         setIsUserMenuOpen(false);
+        startPageLoading();
         router.push("/user/profile");
     };
 
@@ -177,7 +218,7 @@ export default function Header() {
                             >
                                 <div className="w-10 h-10 rounded-full overflow-hidden cursor-pointer hover:ring-2 hover:ring-blue-500 transition-all flex-shrink-0">
                                     <Image
-                                        src="/avatar.png"
+                                        src={avatarUrl}
                                         alt={t.header.avatarAlt}
                                         width={40}
                                         height={40}

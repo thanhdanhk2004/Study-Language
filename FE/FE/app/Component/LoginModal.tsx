@@ -8,6 +8,7 @@ import { useEffect, useState, type ChangeEvent, type FormEvent } from "react";
 import { createPortal } from "react-dom";
 import { useAuth } from "../Context/AuthContext";
 import { authApis, endpoints } from "../../lib/api";
+import { startPageLoading } from "./PageProgressBar";
 
 type LoginModalProps = {
     isOpen: boolean;
@@ -74,6 +75,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
             if (responseData?.isSuccess && responseData.value?.accessToken) {
                 login(responseData.value.accessToken);
                 onClose();
+                startPageLoading();
                 router.push("/");
                 return;
             }

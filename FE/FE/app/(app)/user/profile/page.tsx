@@ -16,7 +16,11 @@ type ProfileData = {
 
 type ProfileApiResponse = {
     isSuccess: boolean;
-    data?: Partial<ProfileData>;
+    value?: {
+        fullName?: string;
+        email?: string;
+        avatar?: string;
+    };
     error?: {
         code?: string;
         message?: string;
@@ -24,6 +28,10 @@ type ProfileApiResponse = {
 };
 
 type FieldKey = "fullname" | "email";
+
+function isValidImageSrc(src: string): boolean {
+    return /^https?:\/\//i.test(src) || src.startsWith("/");
+}
 
 export default function Profile() {
     const { t } = useLanguage();
@@ -44,11 +52,12 @@ export default function Profile() {
             try {
                 const api = authApis();
                 const response = await api.get<ProfileApiResponse>(endpoints.getProfile);
-                const data = response.data?.data;
+                const data = response.data?.value;
+                console.log("Profile data fetched:", data);
 
                 if (data) {
                     setProfile({
-                        fullname: data.fullname ?? "",
+                        fullname: data.fullName ?? "",
                         email: data.email ?? "",
                         avatar: data.avatar ?? "",
                     });
@@ -137,7 +146,8 @@ export default function Profile() {
 
         try {
             const api = authApis();
-            const response = await api.patch<ProfileApiResponse>(endpoints.updateProfile, { [editingField]: value });
+            const payloadKey = editingField === "fullname" ? "fullName" : editingField;
+            const response = await api.patch<ProfileApiResponse>(endpoints.updateProfile, { [payloadKey]: value });
 
             if (response.data?.isSuccess) {
                 setProfile((prev) => ({ ...prev, [editingField]: value }));
@@ -173,7 +183,7 @@ export default function Profile() {
                 <div className="flex flex-col items-center">
                     <div className="relative h-28 w-28">
                         <div className="relative h-28 w-28 overflow-hidden rounded-full bg-indigo-100">
-                            {profile.avatar ? (
+                            {profile.avatar && isValidImageSrc(profile.avatar) ? (
                                 <Image
                                     src={profile.avatar}
                                     alt="Avatar"
@@ -206,8 +216,7 @@ export default function Profile() {
                         />
                     </div>
 
-                    <h1 className="mt-4 text-lg font-semibold text-gray-900">{profile.fullname || t.profile.notProvided}</h1>
-                    <p className="text-sm text-gray-600">{profile.email || t.profile.notProvided}</p>
+
                 </div>
 
                 {error ? (
