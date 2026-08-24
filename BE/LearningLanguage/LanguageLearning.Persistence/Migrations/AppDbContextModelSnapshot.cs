@@ -108,6 +108,11 @@ namespace LanguageLearning.Persistence.Migrations
                     b.Property<DateTime>("Expires")
                         .HasColumnType("timestamp with time zone");
 
+                    b.Property<DateTime>("RevokeToken")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValue(new DateTime(2026, 9, 23, 21, 1, 58, 571, DateTimeKind.Local).AddTicks(6282));
+
                     b.Property<string>("Token")
                         .IsRequired()
                         .HasColumnType("text");

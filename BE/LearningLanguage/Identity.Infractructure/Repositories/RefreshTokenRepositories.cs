@@ -1,9 +1,7 @@
 ﻿using Identity.Domain.Entities;
 using Identity.Domain.Repositories;
 using LanguageLearning.Persistence.Persistence;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using Microsoft.EntityFrameworkCore;
 
 namespace Identity.Infractructure.Repositories
 {
@@ -19,5 +17,19 @@ namespace Identity.Infractructure.Repositories
             _context.RefreshTokens.Add(refreshToken);
             await _context.SaveChangesAsync();
         }
+
+        public async Task<RefreshToken> GetAsync(string refreshToken)
+        {
+            return await _context.RefreshTokens.FirstOrDefaultAsync(rt => rt.Token == refreshToken);
+        }
+
+        public async Task<bool> updateRevokeAsync(RefreshToken refreshToken)
+        {
+            refreshToken.RevokeToken = DateTime.UtcNow;
+            _context.RefreshTokens.Update(refreshToken);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
     }
 }

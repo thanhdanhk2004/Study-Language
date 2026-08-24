@@ -7,5 +7,6 @@
         public DateTime Expires { get; set; }
         public int AccountID { get; set; }
         public Account Account { get; set; }
+        public DateTime RevokeToken { get; set; }
     }
 }
