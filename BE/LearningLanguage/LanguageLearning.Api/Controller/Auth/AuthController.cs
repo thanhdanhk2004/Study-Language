@@ -26,6 +26,17 @@ namespace LanguageLearning.Api.Controller.Auth
         public async Task<IActionResult> Login([FromBody] LoginCommand command)
         {
             var result = await _mediator.Send(command);
+
+            if (result.IsSuccess)
+            {
+                Response.Cookies.Append("refreshToken", result.Value.RefreshToken, new CookieOptions
+                {
+                    HttpOnly = true,
+                    Secure = true,
+                    SameSite = SameSiteMode.Strict,
+                    Expires = DateTime.UtcNow.AddDays(30)
+                });
+            }
             return Ok(result);
         }
     }
