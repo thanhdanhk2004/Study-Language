@@ -40,7 +40,7 @@ namespace User.Application.Features.Login
                     RefreshTokenID = Guid.NewGuid(),
                     Token = _refreshToken.GenerateRefeshToken(),
                     AccountID = account.AccountID,
-                    Expires = DateTime.UtcNow.AddDays(7)
+                    Expires = DateTime.UtcNow.AddDays(30),
                 };
 
                 await _refreshTokenRepositories.AddAsync(refreshToken);

@@ -34,14 +34,14 @@ namespace Identity.Application.Features.RefreshToken
             if (refreshToken == null)
             {
                 return ResultBase<LoginResponse>.Failure(
-                   new Error("Invalid refresh token."));
+                   new Error("Invalid RefreshToken."));
             }
 
             // 3. Check expiration
             if (refreshToken.Expires <= DateTime.UtcNow)
             {
                 return ResultBase<LoginResponse>.Failure(
-                    new Error("Refresh token has expired."));
+                    new Error("RefreshToken expired"));
             }
 
             // 4. Get user
@@ -64,7 +64,7 @@ namespace Identity.Application.Features.RefreshToken
                 RefreshTokenID = Guid.NewGuid(),
                 Token = _refreshToken.GenerateRefeshToken(),
                 AccountID = refreshToken.AccountID,
-                Expires = DateTime.UtcNow.AddDays(7)
+                Expires = DateTime.UtcNow.AddDays(30)
             };
 
             // 7. Revoke old refresh token
