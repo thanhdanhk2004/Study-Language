@@ -13,5 +13,7 @@ namespace Flashcard.Domain.Entities
         public DateTime UpdatedDate { get; set; }
         public int LanguageID { get; set; }
         public List<Flashcard> Flashcards { get; set; }
+        public int UserId { get; set; }
+
     }
 }
