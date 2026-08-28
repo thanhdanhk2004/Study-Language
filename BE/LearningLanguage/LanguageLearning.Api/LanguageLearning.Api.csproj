@@ -27,6 +27,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\Flashcard.Infractructure\Flashcard.Infractructure.csproj" />
     <ProjectReference Include="..\Identity.Infractructure\Identity.Infractructure.csproj" />
     <ProjectReference Include="..\LanguageLearning.Persistence\LanguageLearning.Persistence.csproj" />
     <ProjectReference Include="..\User.Application\User.Application.csproj" />

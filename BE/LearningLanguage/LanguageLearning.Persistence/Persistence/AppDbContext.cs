@@ -1,7 +1,9 @@
-﻿using Identity.Domain.Entities;
+﻿using Flashcard.Domain.Entities;
+using Identity.Domain.Entities;
 using Identity.Infractructure.Configuration;
 using LanguageLearning.Persistence.Configuration;
 using Microsoft.EntityFrameworkCore;
+using SharedKernel.Entities;
 using User.Domain.Entities;
 
 namespace LanguageLearning.Persistence.Persistence
@@ -18,6 +20,9 @@ namespace LanguageLearning.Persistence.Persistence
         public virtual DbSet<Permission> Permissions { get; set; }
         public virtual DbSet<PermissionRole> PermissionRoles { get; set; }
         public virtual DbSet<AccountRole> AccountRoles { get; set; }
+        public virtual DbSet<Language> Languages { get; set; }
+        public virtual DbSet<FlashcardSet> FlashcardSets { get; set; }
+        public virtual DbSet<Flashcard.Domain.Entities.Flashcard> Flashcards { get; set; }
 
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
@@ -28,7 +33,9 @@ namespace LanguageLearning.Persistence.Persistence
             modelBuilder.ApplyConfiguration(new PermissionConfiguration());
             modelBuilder.ApplyConfiguration(new RolePermissionConfiguration());
             modelBuilder.ApplyConfiguration(new RefreshTokenConfiguration());
-
+            modelBuilder.ApplyConfiguration(new LanguageConfiguration());
+            modelBuilder.ApplyConfiguration(new FlashcardSetConfiguration());
+            modelBuilder.ApplyConfiguration(new FlashcardConfiguration());
         }
 
     }

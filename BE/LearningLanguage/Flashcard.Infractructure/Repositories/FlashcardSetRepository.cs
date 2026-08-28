@@ -1,0 +1,74 @@
+﻿using Flashcard.Domain.Entities;
+using Flashcard.Domain.IRepositories;
+using LanguageLearning.Persistence.Persistence;
+using Microsoft.EntityFrameworkCore;
+using System;
+using System.Collections.Generic;
+using System.Text;
+
+namespace Flashcard.Infractructure.Repositories
+{
+    public class FlashcardSetRepository : IFlashcardsetRepository
+    {
+        private readonly AppDbContext _context;
+        public FlashcardSetRepository(AppDbContext context)
+        {
+            _context = context;
+        }
+        public async Task<bool> CreateFlashcardSetAsync(FlashcardSet flashcardSet)
+        {
+            if(flashcardSet == null)
+            {
+                throw new ArgumentNullException(nameof(flashcardSet));
+            }
+            _context.FlashcardSets.Add(flashcardSet);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<bool> DeleteFlashcardSetAsync(int flashcardSetId)
+        {
+            if(flashcardSetId <= 0)
+            {
+                throw new ArgumentException("Flashcard set ID must be greater than zero.", nameof(flashcardSetId));
+            }
+            var flashcardSet = await _context.FlashcardSets.FirstOrDefaultAsync(f => f.FlashcardSetId == flashcardSetId);
+            if(flashcardSet == null)
+            {
+                throw new ArgumentNullException(nameof(flashcardSet));
+            }
+            _context.FlashcardSets.Remove(flashcardSet);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+
+        public async Task<List<FlashcardSet>> GetAllFlashcardSetsAsync(int userId)
+        {
+            if(userId <= 0)
+            {
+                throw new ArgumentException("User ID must be greater than zero.", nameof(userId));
+            }
+            var listFlashcardsets = await _context.FlashcardSets.Where(f => f.UserId == userId).ToListAsync();
+            return listFlashcardsets;
+        }
+
+        public async Task<FlashcardSet> GetFlashcardSetAsync(int flashcardSetId)
+        {
+            if(flashcardSetId <= 0)
+            {
+                throw new ArgumentException("Flashcard set ID must be greater than zero.", nameof(flashcardSetId));
+            }
+            var flashcardSet = await _context.FlashcardSets.FirstOrDefaultAsync(f => f.FlashcardSetId == flashcardSetId);
+            return flashcardSet;
+        }
+
+        public async Task<bool> UpdateFlashcardSetAsync(FlashcardSet flashcardSet)
+        {
+            if (flashcardSet == null)
+                return false;
+            _context.FlashcardSets.Update(flashcardSet);
+            await _context.SaveChangesAsync();
+            return true;
+        }
+    }
+}

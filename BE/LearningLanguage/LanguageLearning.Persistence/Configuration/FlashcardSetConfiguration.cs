@@ -14,8 +14,8 @@ namespace LanguageLearning.Persistence.Configuration
             builder.HasKey(f => f.FlashcardSetId);
             builder.Property(f => f.FlashcardSetName).IsRequired().HasMaxLength(100);
             builder.Property(f => f.FlashcardSetDescription).IsRequired();
-            builder.Property(f => f.CreatedDate).HasDefaultValue(DateTime.Now);
-            builder.Property(f => f.UpdatedDate).HasDefaultValue(DateTime.Now);
+            builder.Property(f => f.CreatedDate).HasDefaultValueSql("NOW()");
+            builder.Property(f => f.UpdatedDate).HasDefaultValueSql("NOW()");       
             builder.Property(f => f.UserId).IsRequired();
             builder.Property(f => f.LanguageID).IsRequired();
         }

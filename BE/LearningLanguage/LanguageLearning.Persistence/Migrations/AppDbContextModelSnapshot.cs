@@ -22,6 +22,81 @@ namespace LanguageLearning.Persistence.Migrations
 
             NpgsqlModelBuilderExtensions.UseIdentityByDefaultColumns(modelBuilder);
 
+            modelBuilder.Entity("Flashcard.Domain.Entities.Flashcard", b =>
+                {
+                    b.Property<int>("FlashcardId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("FlashcardId"));
+
+                    b.Property<string>("Example")
+                        .HasColumnType("text");
+
+                    b.Property<int>("FlashcardSetId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Image")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.Property<string>("Mean")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Vobcabulary")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("transcription")
+                        .HasMaxLength(255)
+                        .HasColumnType("character varying(255)");
+
+                    b.HasKey("FlashcardId");
+
+                    b.HasIndex("FlashcardSetId");
+
+                    b.ToTable("Flashcard", (string)null);
+                });
+
+            modelBuilder.Entity("Flashcard.Domain.Entities.FlashcardSet", b =>
+                {
+                    b.Property<int>("FlashcardSetId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("FlashcardSetId"));
+
+                    b.Property<DateTime>("CreatedDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<string>("FlashcardSetDescription")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("FlashcardSetName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int>("LanguageID")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("UpdatedDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("FlashcardSetId");
+
+                    b.ToTable("FlashcardSet", (string)null);
+                });
+
             modelBuilder.Entity("Identity.Domain.Entities.Account", b =>
                 {
                     b.Property<int>("AccountID")
@@ -108,11 +183,6 @@ namespace LanguageLearning.Persistence.Migrations
                     b.Property<DateTime>("Expires")
                         .HasColumnType("timestamp with time zone");
 
-                    b.Property<DateTime>("RevokeToken")
-                        .ValueGeneratedOnAdd()
-                        .HasColumnType("timestamp with time zone")
-                        .HasDefaultValue(new DateTime(2026, 9, 23, 21, 1, 58, 571, DateTimeKind.Local).AddTicks(6282));
-
                     b.Property<string>("Token")
                         .IsRequired()
                         .HasColumnType("text");
@@ -142,6 +212,24 @@ namespace LanguageLearning.Persistence.Migrations
                     b.ToTable("Role", (string)null);
                 });
 
+            modelBuilder.Entity("SharedKernel.Entities.Language", b =>
+                {
+                    b.Property<int>("LanguageID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("LanguageID"));
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("LanguageID");
+
+                    b.ToTable("Language", (string)null);
+                });
+
             modelBuilder.Entity("User.Domain.Entities.Users", b =>
                 {
                     b.Property<int>("UserId")
@@ -166,6 +254,17 @@ namespace LanguageLearning.Persistence.Migrations
                     b.HasKey("UserId");
 
                     b.ToTable("Users", (string)null);
+                });
+
+            modelBuilder.Entity("Flashcard.Domain.Entities.Flashcard", b =>
+                {
+                    b.HasOne("Flashcard.Domain.Entities.FlashcardSet", "FlashcardSet")
+                        .WithMany("Flashcards")
+                        .HasForeignKey("FlashcardSetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("FlashcardSet");
                 });
 
             modelBuilder.Entity("Identity.Domain.Entities.AccountRole", b =>
@@ -215,6 +314,11 @@ namespace LanguageLearning.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Account");
+                });
+
+            modelBuilder.Entity("Flashcard.Domain.Entities.FlashcardSet", b =>
+                {
+                    b.Navigation("Flashcards");
                 });
 
             modelBuilder.Entity("Identity.Domain.Entities.Account", b =>

@@ -1,3 +1,4 @@
+using Identity.Application.Features.RefreshToken;
 using Identity.Domain.Entities;
 using Identity.Infractructure;
 using LanguageLearning.Persistence.Persistence;
@@ -10,6 +11,7 @@ using User.Application;
 using User.Application.Features.Login;
 using User.Application.Features.Register;
 using User.Infractructure;
+using Flashcard.Infractructure;
 
 var builder = WebApplication.CreateBuilder(args);
 var _context = new AppDbContext();
@@ -34,10 +36,13 @@ builder.Services.AddSwaggerGen();
 //Add Dependency Injection
 builder.Services.AddIdentityInfrastructure();
 builder.Services.AddUserInfrastructure();
+builder.Services.AddFlashcardInfrastructure();
 builder.Services.AddMediatR(cfg =>
 {
     cfg.RegisterServicesFromAssembly(typeof(LoginCommand).Assembly);
     cfg.RegisterServicesFromAssembly(typeof(RegisterCommand).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(RefreshTokenCommand).Assembly);
+
 });
 
 

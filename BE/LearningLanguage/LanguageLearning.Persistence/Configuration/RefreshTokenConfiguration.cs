@@ -12,6 +12,7 @@ namespace Identity.Infractructure.Configuration
             builder.HasKey(rt => rt.RefreshTokenID);
             builder.Property(rt => rt.Token).IsRequired();
             builder.Property(rt => rt.Expires).IsRequired();
+ 
 
             builder.HasOne(rt => rt.Account)
                    .WithMany(a => a.RefreshTokens)

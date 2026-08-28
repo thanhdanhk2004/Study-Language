@@ -7,7 +7,15 @@
   </PropertyGroup>
 
   <ItemGroup>
-    <Folder Include="Features\" />
+    <Folder Include="Features\FlashcardSet\Create\" />
+    <Folder Include="Features\FlashcardSet\Delete\" />
+    <Folder Include="Features\FlashcardSet\GetList\" />
+    <Folder Include="Features\FlashcardSet\Update\" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <ProjectReference Include="..\Flashcard.Domain\Flashcard.Domain.csproj" />
+    <ProjectReference Include="..\SharedKernel\SharedKernel.csproj" />
   </ItemGroup>
 
 </Project>
