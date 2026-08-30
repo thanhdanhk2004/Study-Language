@@ -1,11 +1,20 @@
 'use client';
 
-import { useLanguage } from "../Context/LanguageContext";
+import DashboardHome from "../Component/DashboardHome";
+import LoginModal from "../Component/LoginModal";
+import { useAuth } from "../Context/AuthContext";
 
 export default function Home() {
-  const { t } = useLanguage();
+  const { isAuthReady, isLogin } = useAuth();
 
   return (
-    <></>
+    <>
+      <DashboardHome />
+      <LoginModal
+        isOpen={isAuthReady && !isLogin}
+        onClose={() => undefined}
+        onSwitchToRegister={() => undefined}
+      />
+    </>
   );
 }

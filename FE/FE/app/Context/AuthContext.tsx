@@ -1,11 +1,12 @@
 "use client";
 
 import { Cookies } from "react-cookie";
-import { createContext, useContext, useEffect, useState, type ReactNode } from "react";
+import { createContext, startTransition, useContext, useEffect, useState, type ReactNode } from "react";
 import { jwtDecode, type JwtPayload } from "jwt-decode";
 
 type AuthContextType = {
     isLogin: boolean;
+    isAuthReady: boolean;
     role: string;
     login: (token: string) => void;
     logout: () => void;
@@ -22,6 +23,7 @@ type JwtRolePayload = JwtPayload & {
 
 const defaultAuthContext: AuthContextType = {
     isLogin: false,
+    isAuthReady: false,
     role: "",
     login: () => undefined,
     logout: () => undefined,
@@ -32,8 +34,8 @@ export const AuthContext = createContext<AuthContextType>(defaultAuthContext);
 export const useAuth = () => useContext(AuthContext);
 
 export const AuthProvider = ({ children }: AuthProviderProps) => {
-    const cookies = new Cookies();
     const [isLogin, setIsLogin] = useState(false);
+    const [isAuthReady, setIsAuthReady] = useState(false);
     const [role, setRole] = useState("");
 
     const getRoleFromToken = (token: string) => {
@@ -46,27 +48,35 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     };
 
     useEffect(() => {
+        const cookies = new Cookies();
         const token = cookies.get<string>("access_token");
-        if (token) {
-            setIsLogin(true);
-            setRole(getRoleFromToken(token));
-        }
+
+        startTransition(() => {
+            if (token) {
+                setIsLogin(true);
+                setRole(getRoleFromToken(token));
+            }
+
+            setIsAuthReady(true);
+        });
     }, []);
 
     const login = (token: string) => {
+        const cookies = new Cookies();
         cookies.set("access_token", token, { path: "/" });
         setIsLogin(true);
         setRole(getRoleFromToken(token));
     };
 
     const logout = () => {
+        const cookies = new Cookies();
         cookies.remove("access_token", { path: "/" });
         setIsLogin(false);
         setRole("");
     };
 
     return (
-        <AuthContext.Provider value={{ isLogin, role, login, logout }}>
+        <AuthContext.Provider value={{ isLogin, isAuthReady, role, login, logout }}>
             {children}
         </AuthContext.Provider>
     );
