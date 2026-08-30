@@ -7,7 +7,7 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace LanguageLearning.Persistence.Migrations
 {
     /// <inheritdoc />
-    public partial class Createdatabase : Migration
+    public partial class newversion : Migration
     {
         /// <inheritdoc />
         protected override void Up(MigrationBuilder migrationBuilder)
