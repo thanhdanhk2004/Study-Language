@@ -46,5 +46,10 @@ namespace Identity.Infractructure.Repositories
                 return null;
             return account;
         }
+
+        public async Task<int> getUserIdAsync(int accountID)
+        {
+            return await _context.Accounts.Where(a => a.AccountID == accountID).Select(a => a.UserID).FirstOrDefaultAsync();
+        }
     }
 }

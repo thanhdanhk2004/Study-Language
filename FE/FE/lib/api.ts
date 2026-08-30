@@ -1,4 +1,4 @@
-import axios from "axios"
+import axios, { AxiosError, type AxiosInstance, type InternalAxiosRequestConfig } from "axios"
 import { Cookies } from "react-cookie"
 
 
@@ -11,17 +11,119 @@ const cookies = new Cookies()
 export const endpoints = {
     'register': `${API_BASE_URL}/auth/register`,
     'login': `${API_BASE_URL}/auth/login`,
+    'refreshToken': `${API_BASE_URL}/auth/refresh-token`,
+    'logout': `${API_BASE_URL}/auth/logout`,
     'getProfile': `${API_BASE_URL}/profile`,
     'updateProfile': `${API_BASE_URL}/profile`,
 }
 
-export const authApis = () => {
-    return axios.create({
+// Backend keeps the refresh token in an HttpOnly cookie; it only ever returns the access token in the body.
+type RefreshTokenResponse = {
+    isSuccess: boolean;
+    value: {
+        accessToken: string;
+    } | null;
+}
+
+type RetryableRequestConfig = InternalAxiosRequestConfig & { _retry?: boolean };
+
+function clearSessionAndRedirect() {
+    cookies.remove('access_token', { path: '/' });
+    if (typeof window !== 'undefined') {
+        window.location.href = '/';
+    }
+}
+
+let axiosInstance: AxiosInstance | null = null;
+
+// Queues requests that hit 401 while a refresh is already in-flight, so we only call refresh-token once.
+let isRefreshing = false;
+let pendingRequests: Array<(token: string | null) => void> = [];
+
+function subscribeTokenRefresh(callback: (token: string | null) => void) {
+    pendingRequests.push(callback);
+}
+
+function onTokenRefreshed(token: string | null) {
+    pendingRequests.forEach((callback) => callback(token));
+    pendingRequests = [];
+}
+
+export const authApis = (): AxiosInstance => {
+    if (axiosInstance) {
+        return axiosInstance;
+    }
+
+    const instance = axios.create({
         baseURL: API_BASE_URL,
+        // Needed so the browser attaches/receives the HttpOnly refreshToken cookie.
+        withCredentials: true,
         headers: {
             'Content-Type': 'application/json',
-            'Authorization': `Bearer ${cookies.get('access_token')}`
+        },
+    });
+
+    instance.interceptors.request.use((config) => {
+        const token = cookies.get('access_token');
+        if (token) {
+            config.headers.set('Authorization', `Bearer ${token}`);
         }
-    })
+        return config;
+    });
+
+    instance.interceptors.response.use(
+        (response) => response,
+        async (error: AxiosError) => {
+            const originalRequest = error.config as RetryableRequestConfig | undefined;
+
+            if (error.response?.status !== 401 || !originalRequest || originalRequest._retry) {
+                return Promise.reject(error);
+            }
+
+            if (isRefreshing) {
+                return new Promise((resolve, reject) => {
+                    subscribeTokenRefresh((token) => {
+                        if (!token) {
+                            reject(error);
+                            return;
+                        }
+                        originalRequest.headers.set('Authorization', `Bearer ${token}`);
+                        resolve(instance(originalRequest));
+                    });
+                });
+            }
+
+            originalRequest._retry = true;
+            isRefreshing = true;
+
+            try {
+                // No body needed: the browser sends the HttpOnly refreshToken cookie automatically.
+                const { data } = await axios.post<RefreshTokenResponse>(
+                    endpoints.refreshToken,
+                    {},
+                    { withCredentials: true }
+                );
+
+                if (!data?.isSuccess || !data.value?.accessToken) {
+                    throw new Error('Refresh token failed');
+                }
+
+                cookies.set('access_token', data.value.accessToken, { path: '/' });
+
+                onTokenRefreshed(data.value.accessToken);
+                originalRequest.headers.set('Authorization', `Bearer ${data.value.accessToken}`);
+                return instance(originalRequest);
+            } catch (refreshError) {
+                onTokenRefreshed(null);
+                clearSessionAndRedirect();
+                return Promise.reject(refreshError);
+            } finally {
+                isRefreshing = false;
+            }
+        }
+    );
+
+    axiosInstance = instance;
+    return instance;
 }
 

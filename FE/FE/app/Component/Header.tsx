@@ -139,8 +139,14 @@ export default function Header() {
         }
     };
 
-    const handleLogout = () => {
+    const handleLogout = async () => {
         setIsUserMenuOpen(false);
+        try {
+            const api = authApis();
+            await api.post(endpoints.logout);
+        } catch (e) {
+            // ignore, still clear local session below
+        }
         logout();
         startPageLoading();
         router.push("/");

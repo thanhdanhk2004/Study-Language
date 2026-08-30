@@ -19,7 +19,6 @@ type LoginModalProps = {
 type LoginApiResponse = {
     value: {
         accessToken: string;
-        refreshToken: string;
     } | null;
     isSuccess: boolean;
     error?: {

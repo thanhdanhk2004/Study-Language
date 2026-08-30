@@ -25,7 +25,7 @@ namespace Identity.Infractructure.Repositories
 
         public async Task<bool> updateRevokeAsync(RefreshToken refreshToken)
         {
-            refreshToken.RevokeToken = DateTime.UtcNow;
+            refreshToken.Expires = DateTime.UtcNow;
             _context.RefreshTokens.Update(refreshToken);
             await _context.SaveChangesAsync();
             return true;

@@ -12,5 +12,8 @@ namespace Identity.Domain.Repositories
         //Login
         Task<Account> checkAccount(string userName, string hashPassword);
 
+        //RefreshToken
+        Task<int> getUserIdAsync(int accountID);
+
     }
 }

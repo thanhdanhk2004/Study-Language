@@ -12,7 +12,6 @@ namespace Identity.Infractructure.Configuration
             builder.HasKey(rt => rt.RefreshTokenID);
             builder.Property(rt => rt.Token).IsRequired();
             builder.Property(rt => rt.Expires).IsRequired();
-            builder.Property(rt => rt.RevokeToken).HasDefaultValue(DateTime.Now + TimeSpan.FromDays(30));
 
             builder.HasOne(rt => rt.Account)
                    .WithMany(a => a.RefreshTokens)
