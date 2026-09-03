@@ -103,7 +103,7 @@ export default function LoginModal({ isOpen, onClose, onSwitchToRegister }: Logi
     return createPortal(
         <div
             className="fixed inset-0 z-50 flex items-center justify-center bg-black/50 px-4"
-            onClick={onClose}
+            onClick={(event) => event.stopPropagation()}
         >
             <div
                 className="w-full max-w-4xl max-h-[95vh] min-h-[82vh] overflow-hidden rounded-2xl bg-white shadow-2xl dark:bg-slate-900 flex flex-col lg:flex-row"

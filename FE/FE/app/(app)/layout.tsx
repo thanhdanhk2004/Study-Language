@@ -1,6 +1,5 @@
 import Header from "../Component/Header";
-import Sidebar from "../Component/Sidebar";
-import Footer from "../Component/Footer";
+import AppShell from "../Component/AppShell";
 
 export default function AppLayout({
   children,
@@ -10,13 +9,7 @@ export default function AppLayout({
   return (
     <div className="min-h-full flex flex-col">
       <Header />
-      <div className="flex flex-1 pt-[72px]">
-        <Sidebar />
-        <main className="min-w-0 flex-1 lg:ml-64">{children}</main>
-      </div>
-      <div className="lg:ml-64">
-        <Footer />
-      </div>
+      <AppShell>{children}</AppShell>
     </div>
   );
 }

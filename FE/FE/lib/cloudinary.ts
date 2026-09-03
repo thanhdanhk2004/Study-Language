@@ -30,5 +30,6 @@ export async function uploadImageToCloudinary(file: File) {
 
     const data = await response.json();
 
+    console.log("Uploaded image URL:", data.secure_url);
     return data.secure_url;
 }

@@ -197,13 +197,13 @@ export default function RegisterModal({ isOpen, onClose, onSwitchToLogin }: Regi
                     <div className="max-h-[calc(90vh-72px)] overflow-y-auto pr-1">
                         <form className="space-y-3" noValidate onSubmit={handleSubmit}>
                             <div className="mx-auto w-full max-w-[90%]">
-                                <label htmlFor="fullname" className="mb-2 block text-sm font-medium text-gray-900 dark:text-white">
+                                <label htmlFor="fullName" className="mb-2 block text-sm font-medium text-gray-900 dark:text-white">
                                     Full Name
                                 </label>
                                 <input
                                     type="text"
-                                    name="fullname"
-                                    id="fullname"
+                                    name="fullName"
+                                    id="fullName"
                                     value={formData.fullName}
                                     onChange={handleChange}
                                     required

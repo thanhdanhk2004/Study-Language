@@ -29,7 +29,19 @@ export default function RootLayout({
     <html
       lang="en"
       className={`${geistSans.variable} ${geistMono.variable} h-full antialiased`}
+      suppressHydrationWarning
     >
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `try {
+              const theme = localStorage.getItem("theme");
+              const prefersDark = window.matchMedia("(prefers-color-scheme: dark)").matches;
+              document.documentElement.classList.toggle("dark", theme === "dark" || (!theme && prefersDark));
+            } catch {}`,
+          }}
+        />
+      </head>
       <body className="min-h-full bg-white text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors">
         <PageProgressBar />
         <AuthProvider>

@@ -8,8 +8,10 @@ type AuthContextType = {
     isLogin: boolean;
     isAuthReady: boolean;
     role: string;
+    avatarUrl: string;
     login: (token: string) => void;
     logout: () => void;
+    setAvatarUrl: (avatarUrl: string) => void;
 };
 
 type AuthProviderProps = {
@@ -25,8 +27,10 @@ const defaultAuthContext: AuthContextType = {
     isLogin: false,
     isAuthReady: false,
     role: "",
+    avatarUrl: "/avatar.png",
     login: () => undefined,
     logout: () => undefined,
+    setAvatarUrl: () => undefined,
 };
 
 export const AuthContext = createContext<AuthContextType>(defaultAuthContext);
@@ -37,6 +41,7 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
     const [isLogin, setIsLogin] = useState(false);
     const [isAuthReady, setIsAuthReady] = useState(false);
     const [role, setRole] = useState("");
+    const [avatarUrl, setAvatarUrl] = useState("/avatar.png");
 
     const getRoleFromToken = (token: string) => {
         try {
@@ -73,10 +78,11 @@ export const AuthProvider = ({ children }: AuthProviderProps) => {
         cookies.remove("access_token", { path: "/" });
         setIsLogin(false);
         setRole("");
+        setAvatarUrl("/avatar.png");
     };
 
     return (
-        <AuthContext.Provider value={{ isLogin, isAuthReady, role, login, logout }}>
+        <AuthContext.Provider value={{ isLogin, isAuthReady, role, avatarUrl, login, logout, setAvatarUrl }}>
             {children}
         </AuthContext.Provider>
     );

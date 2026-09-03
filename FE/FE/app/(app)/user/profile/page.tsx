@@ -7,6 +7,7 @@ import { useEffect, useRef, useState, type ChangeEvent } from "react";
 import { authApis, endpoints } from "../../../../lib/api";
 import { uploadImageToCloudinary } from "../../../../lib/cloudinary";
 import { useLanguage } from "../../../Context/LanguageContext";
+import { useAuth } from "../../../Context/AuthContext";
 
 type ProfileData = {
     fullname: string;
@@ -35,6 +36,7 @@ function isValidImageSrc(src: string): boolean {
 
 export default function Profile() {
     const { t } = useLanguage();
+    const { setAvatarUrl } = useAuth();
     const [profile, setProfile] = useState<ProfileData>({ fullname: "", email: "", avatar: "" });
     const [isLoading, setIsLoading] = useState(true);
     const [isUploadingAvatar, setIsUploadingAvatar] = useState(false);
@@ -96,6 +98,7 @@ export default function Profile() {
 
             if (response.data?.isSuccess) {
                 setProfile((prev) => ({ ...prev, avatar: avatarUrl }));
+                setAvatarUrl(avatarUrl);
                 return;
             }
 

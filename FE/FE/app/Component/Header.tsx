@@ -29,10 +29,15 @@ export default function Header() {
     const [isDarkMode, setIsDarkMode] = useState(false);
     const [authModal, setAuthModal] = useState<"login" | "register" | null>(null);
     const [isUserMenuOpen, setIsUserMenuOpen] = useState(false);
-    const [avatarUrl, setAvatarUrl] = useState("/avatar.png");
     const userMenuRef = useRef<HTMLDivElement | null>(null);
     const { t, toggleLanguage } = useLanguage();
-    const { isLogin, logout } = useAuth();
+    const { isLogin, isAuthReady, logout, avatarUrl, setAvatarUrl } = useAuth();
+
+    useEffect(() => {
+        if (isAuthReady && !isLogin && authModal === null) {
+            setAuthModal("login");
+        }
+    }, [isAuthReady, isLogin, authModal]);
 
     useEffect(() => {
         if (!isLogin) {
