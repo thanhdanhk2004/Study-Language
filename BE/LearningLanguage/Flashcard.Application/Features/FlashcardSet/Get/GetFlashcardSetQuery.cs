@@ -7,7 +7,7 @@ using Flashcard.Domain.Entities;
 
 namespace Flashcard.Application.Features.FlashcardSet.Get
 {
-    public class GetFlashcardSetQuery:IRequest<ResultBase<Flashcard.Domain.Entities.FlashcardSet>>
+    public class GetFlashcardSetQuery:IRequest<ResultBase<GetFlashcardSetResponse>>
     {
         public int FlashcardSetId { get; set; }
     }

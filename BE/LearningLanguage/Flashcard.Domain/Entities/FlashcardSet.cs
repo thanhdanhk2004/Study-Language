@@ -1,4 +1,5 @@
-﻿using System;
+﻿using Flashcard.Domain.Enums;
+using System;
 using System.Collections.Generic;
 using System.Text;
 
@@ -14,6 +15,7 @@ namespace Flashcard.Domain.Entities
         public int LanguageID { get; set; }
         public List<Flashcard> Flashcards { get; set; }
         public int UserId { get; set; }
+        public StatusFlashcard StatusFlashcard { get; set; }
 
     }
 }

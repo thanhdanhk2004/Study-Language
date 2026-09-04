@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Flashcard.Application.Features.FlashcardSet.Get
 {
-    public class GetFlashcardSetHandler : IRequestHandler<GetFlashcardSetQuery, ResultBase<Flashcard.Domain.Entities.FlashcardSet>>
+    public class GetFlashcardSetHandler : IRequestHandler<GetFlashcardSetQuery, ResultBase<GetFlashcardSetResponse>>
     {
         private readonly IFlashcardsetRepository _flashcardSetRepository;
         public GetFlashcardSetHandler(IFlashcardsetRepository flashcardSetRepository)
@@ -15,18 +15,24 @@ namespace Flashcard.Application.Features.FlashcardSet.Get
             _flashcardSetRepository = flashcardSetRepository;
         }
 
-        public async Task<ResultBase<Domain.Entities.FlashcardSet>> Handle(GetFlashcardSetQuery request, CancellationToken cancellationToken)
+        public async Task<ResultBase<GetFlashcardSetResponse>> Handle(GetFlashcardSetQuery request, CancellationToken cancellationToken)
         {
             try
             {
                 if (request.FlashcardSetId <= 0)
-                    return ResultBase<Domain.Entities.FlashcardSet>.Failure(new Error("Invalid FlashcardSetId"));
+                    return ResultBase<GetFlashcardSetResponse>.Failure(new Error("Invalid FlashcardSetId"));
                 var flashcardSet = await _flashcardSetRepository.GetFlashcardSetAsync(request.FlashcardSetId);
-                return ResultBase<Domain.Entities.FlashcardSet>.Success(flashcardSet);
+                var response = new GetFlashcardSetResponse
+                {
+                    FlashcardSetId = flashcardSet.FlashcardSetId,
+                    FlashcardSetName = flashcardSet.FlashcardSetName,
+                    FlashcardSetDescription = flashcardSet.FlashcardSetDescription
+                };
+                return ResultBase<GetFlashcardSetResponse>.Success(response);
             }
             catch(Exception ex)
             {
-                return ResultBase<Domain.Entities.FlashcardSet>.Failure(new Error("FlashcardSetQueryHandler.Handle", ex.Message));
+                return ResultBase<GetFlashcardSetResponse>.Failure(new Error("FlashcardSetQueryHandler.Handle", ex.Message));
             }
         }
     }

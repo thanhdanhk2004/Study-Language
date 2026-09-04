@@ -4,6 +4,7 @@ using System.Collections.Generic;
 using System.Text;
 using Flashcard.Domain.Entities;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
+using Flashcard.Domain.Enums;
 
 namespace LanguageLearning.Persistence.Configuration
 {
@@ -17,6 +18,7 @@ namespace LanguageLearning.Persistence.Configuration
             builder.Property(f => f.Mean).IsRequired();
             builder.Property(f => f.Image).HasMaxLength(255);
             builder.Property(f => f.transcription).HasMaxLength(255);
+            builder.Property(f => f.StatusFlashcard).HasDefaultValue(StatusFlashcard.Draft);
 
             builder.HasOne(f => f.FlashcardSet)
                    .WithMany(fs => fs.Flashcards)

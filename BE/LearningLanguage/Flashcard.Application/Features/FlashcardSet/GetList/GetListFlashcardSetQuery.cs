@@ -6,7 +6,7 @@ using System.Text;
 
 namespace Flashcard.Application.Features.FlashcardSet.GetList
 {
-    public class GetListFlashcardSetQuery : IRequest<ResultBase<List<Flashcard.Domain.Entities.FlashcardSet>>>
+    public class GetListFlashcardSetQuery : IRequest<ResultBase<List<GetListFlashcardSetResponse>>>
     {
         public int UserID { get; set; }
     }

@@ -44,6 +44,11 @@ namespace LanguageLearning.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
+                    b.Property<int>("StatusFlashcard")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
+
                     b.Property<string>("Vobcabulary")
                         .IsRequired()
                         .HasColumnType("text");
@@ -83,6 +88,11 @@ namespace LanguageLearning.Persistence.Migrations
 
                     b.Property<int>("LanguageID")
                         .HasColumnType("integer");
+
+                    b.Property<int>("StatusFlashcard")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
 
                     b.Property<DateTime>("UpdatedDate")
                         .ValueGeneratedOnAdd()

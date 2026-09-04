@@ -12,8 +12,8 @@ using Npgsql.EntityFrameworkCore.PostgreSQL.Metadata;
 namespace LanguageLearning.Persistence.Migrations
 {
     [DbContext(typeof(AppDbContext))]
-    [Migration("20260830160847_new version")]
-    partial class newversion
+    [Migration("20260904003013_add field status for flashcard and flashcardset table")]
+    partial class addfieldstatusforflashcardandflashcardsettable
     {
         /// <inheritdoc />
         protected override void BuildTargetModel(ModelBuilder modelBuilder)
@@ -46,6 +46,11 @@ namespace LanguageLearning.Persistence.Migrations
                     b.Property<string>("Mean")
                         .IsRequired()
                         .HasColumnType("text");
+
+                    b.Property<int>("StatusFlashcard")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
 
                     b.Property<string>("Vobcabulary")
                         .IsRequired()
@@ -86,6 +91,11 @@ namespace LanguageLearning.Persistence.Migrations
 
                     b.Property<int>("LanguageID")
                         .HasColumnType("integer");
+
+                    b.Property<int>("StatusFlashcard")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer")
+                        .HasDefaultValue(0);
 
                     b.Property<DateTime>("UpdatedDate")
                         .ValueGeneratedOnAdd()

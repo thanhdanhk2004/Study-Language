@@ -1,4 +1,5 @@
 ﻿using Flashcard.Domain.Entities;
+using Flashcard.Domain.Enums;
 using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
@@ -18,6 +19,7 @@ namespace LanguageLearning.Persistence.Configuration
             builder.Property(f => f.UpdatedDate).HasDefaultValueSql("NOW()");       
             builder.Property(f => f.UserId).IsRequired();
             builder.Property(f => f.LanguageID).IsRequired();
+            builder.Property(f => f.StatusFlashcard).HasDefaultValue(StatusFlashcard.Draft);
         }
     }
 }
