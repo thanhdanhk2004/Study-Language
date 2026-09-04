@@ -7,7 +7,7 @@ using System.Text;
 
 namespace Flashcard.Application.Features.FlashcardSet.GetList
 {
-    public class GetListFlashcardSetHandler : IRequestHandler<GetListFlashcardSetQuery, ResultBase<List<Flashcard.Domain.Entities.FlashcardSet>>>
+    public class GetListFlashcardSetHandler : IRequestHandler<GetListFlashcardSetQuery, ResultBase<List<GetListFlashcardSetResponse>>>
     {
         private readonly IFlashcardsetRepository _flashcardSetRepository;
         public GetListFlashcardSetHandler(IFlashcardsetRepository flashcardSetRepository)
@@ -15,18 +15,24 @@ namespace Flashcard.Application.Features.FlashcardSet.GetList
             _flashcardSetRepository = flashcardSetRepository;
         }
 
-        public async Task<ResultBase<List<Domain.Entities.FlashcardSet>>> Handle(GetListFlashcardSetQuery request, CancellationToken cancellationToken)
+        async Task<ResultBase<List<GetListFlashcardSetResponse>>> IRequestHandler<GetListFlashcardSetQuery, ResultBase<List<GetListFlashcardSetResponse>>>.Handle(GetListFlashcardSetQuery request, CancellationToken cancellationToken)
         {
             try
             {
                 if (request.UserID <= 0)
-                    return ResultBase<List<Domain.Entities.FlashcardSet>>.Failure(new Error("Invalid UserID"));
+                    return ResultBase<List<GetListFlashcardSetResponse>>.Failure(new Error("Invalid UserID"));
                 var flashcardSets = await _flashcardSetRepository.GetAllFlashcardSetsAsync(request.UserID);
-                return ResultBase<List<Domain.Entities.FlashcardSet>>.Success(flashcardSets);
+                var response = flashcardSets.Select(f => new GetListFlashcardSetResponse
+                {
+                    FlashcardSetId = f.FlashcardSetId,
+                    FlashcardSetName = f.FlashcardSetName,
+                    FlashcardSetDescription = f.FlashcardSetDescription
+                }).ToList();
+                return ResultBase<List<GetListFlashcardSetResponse>>.Success(response);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
-                return ResultBase<List<Domain.Entities.FlashcardSet>>.Failure(new Error("GetListFlashcardSetHandler.Handle", ex.Message));
+                return ResultBase<List<GetListFlashcardSetResponse>>.Failure(new Error("GetListFlashcardSetHandler.Handle", ex.Message));
             }
         }
     }

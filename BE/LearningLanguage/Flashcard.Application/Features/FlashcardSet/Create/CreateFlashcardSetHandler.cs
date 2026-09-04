@@ -18,9 +18,19 @@ namespace Flashcard.Application.Features.FlashcardSet.Create
             _flashcardSetRepository = flashcardSetRepository;
         }
 
-        public Task<Result> Handle(CreateFlashcarSetCommand request, CancellationToken cancellationToken)
+        public async Task<Result> Handle(CreateFlashcarSetCommand request, CancellationToken cancellationToken)
         {
-            var flashcardSet = new FlashcardSet(request);
+            var flashcardSet = new Flashcard.Domain.Entities.FlashcardSet
+            {
+                FlashcardSetName = request.Name,
+                FlashcardSetDescription = request.Description,
+                LanguageID = request.Language,
+                UserId = request.UserId,
+            };
+            var result = await _flashcardSetRepository.CreateFlashcardSetAsync(flashcardSet);
+            return result
+                    ? Result.Success()
+                    : Result.Failure(new Error("Failed to create flashcard set."));
         }
     }
 }
