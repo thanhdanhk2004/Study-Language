@@ -58,33 +58,10 @@ type TranslationValue = {
         collapse: string;
         expand: string;
         dashboard: string;
-        users: string;
-        account: string;
-        projects: string;
-        calendar: string;
-        docs: string;
-        user: string;
-        userEmail: string;
-        usersSubmenu: {
-            management: string;
-            groups: string;
-            allUsers: string;
-            activeUsers: string;
-            inactiveUsers: string;
-            viewGroups: string;
-            createGroup: string;
-            managePermissions: string;
-        };
-        accountSubmenu: {
-            profile: string;
-            security: string;
-            billing: string;
-        };
-        projectSubmenu: {
-            allProjects: string;
-            activeProjects: string;
-            archived: string;
-        };
+        flashcard: string;
+        listening: string;
+        test: string;
+        speaking: string;
     };
     profile: {
         fullName: string;
@@ -99,6 +76,86 @@ type TranslationValue = {
         updateError: string;
         emptyFieldError: string;
         invalidEmailError: string;
+    };
+    dashboard: {
+        welcome: string;
+        welcomeSubtitle: string;
+        createButton: string;
+        totalFlashcards: string;
+        viewLibrary: string;
+        learningStreak: string;
+        lastStudied: string;
+        masteryLevel: string;
+        totalPoints: string;
+        viewRewards: string;
+        recentActivity: string;
+        quickActions: string;
+        uploadContent: string;
+        myLibrary: string;
+        playGames: string;
+        learningPaths: string;
+        dueForReview: string;
+        viewAll: string;
+        overdue: string;
+        dueToday: string;
+        dueSoon: string;
+        activity1Title: string;
+        activity1Meta: string;
+        activity2Title: string;
+        activity2Meta: string;
+        activity3Title: string;
+        activity3Meta: string;
+        activity4Title: string;
+        activity4Meta: string;
+        activity5Title: string;
+        activity5Meta: string;
+        review1Question: string;
+        review1Category: string;
+        review2Question: string;
+        review2Category: string;
+        review3Question: string;
+        review3Category: string;
+    };
+    flashcardModal: {
+        title: string;
+        nameLabel: string;
+        namePlaceholder: string;
+        nameRequiredError: string;
+        descriptionLabel: string;
+        descriptionPlaceholder: string;
+        languageLabel: string;
+        languagePlaceholder: string;
+        languageRequiredError: string;
+        createError: string;
+        cancelButton: string;
+        createButton: string;
+    };
+    flashcardWords: {
+        title: string;
+        subtitle: string;
+        addCard: string;
+        importFromExcel: string;
+        bulkAdd: string;
+        reorder: string;
+        settings: string;
+        frontLabel: string;
+        backLabel: string;
+        exampleLabel: string;
+        frontPlaceholder: string;
+        backPlaceholder: string;
+        examplePlaceholder: string;
+        cardsCountLabel: string;
+        reorderTip: string;
+        previewTitle: string;
+        flipCard: string;
+        exampleSectionLabel: string;
+        tipsTitle: string;
+        tipsBody: string;
+        back: string;
+        saveAndContinue: string;
+        deleteCard: string;
+        addImage: string;
+        emptyPreview: string;
     };
 };
 
@@ -150,33 +207,10 @@ const translations: Record<Language, TranslationValue> = {
             collapse: "Thu gọn",
             expand: "Mở rộng",
             dashboard: "Bảng điều khiển",
-            users: "Học viên",
-            account: "Tài khoản",
-            projects: "Khóa học",
-            calendar: "Lịch học",
-            docs: "Tài liệu",
-            user: "Người dùng",
-            userEmail: "user@example.com",
-            usersSubmenu: {
-                management: "Quản lý học viên",
-                groups: "Nhóm học tập",
-                allUsers: "Tất cả học viên",
-                activeUsers: "Học viên đang học",
-                inactiveUsers: "Học viên tạm nghỉ",
-                viewGroups: "Xem nhóm",
-                createGroup: "Tạo nhóm mới",
-                managePermissions: "Quản lý quyền truy cập",
-            },
-            accountSubmenu: {
-                profile: "Hồ sơ cá nhân",
-                security: "Bảo mật",
-                billing: "Gói học phí",
-            },
-            projectSubmenu: {
-                allProjects: "Tất cả khóa học",
-                activeProjects: "Khóa học đang học",
-                archived: "Đã lưu trữ",
-            },
+            flashcard: "Flashcard",
+            listening: "Nghe",
+            test: "Bài kiểm tra",
+            speaking: "Nói",
         },
         profile: {
             fullName: "Họ và tên",
@@ -191,6 +225,86 @@ const translations: Record<Language, TranslationValue> = {
             updateError: "Cập nhật hồ sơ thất bại.",
             emptyFieldError: "Trường này không được để trống.",
             invalidEmailError: "Vui lòng nhập email hợp lệ.",
+        },
+        dashboard: {
+            welcome: "Chào mừng trở lại",
+            welcomeSubtitle: "Cố gắng hôm nay, tốt hơn ngày mai.",
+            createButton: "Tạo bộ thẻ mới",
+            totalFlashcards: "Tổng số thẻ ghi nhớ",
+            viewLibrary: "Xem thư viện",
+            learningStreak: "Chuỗi ngày học",
+            lastStudied: "Học lần cuối: Hôm nay",
+            masteryLevel: "Mức độ thành thạo",
+            totalPoints: "Tổng điểm",
+            viewRewards: "Xem phần thưởng",
+            recentActivity: "Hoạt động gần đây",
+            quickActions: "Thao tác nhanh",
+            uploadContent: "Tải nội dung lên",
+            myLibrary: "Thư viện của tôi",
+            playGames: "Chơi trò chơi",
+            learningPaths: "Lộ trình học",
+            dueForReview: "Cần ôn tập",
+            viewAll: "Xem tất cả",
+            overdue: "Quá hạn",
+            dueToday: "Đến hạn hôm nay",
+            dueSoon: "Sắp đến hạn",
+            activity1Title: "Đã học 15 thẻ ghi nhớ Tâm lý học",
+            activity1Meta: "2 giờ trước · 8 thẻ",
+            activity2Title: 'Đã tạo bộ thẻ mới "Động từ tiếng Tây Ban Nha"',
+            activity2Meta: "Hôm qua · 24 thẻ",
+            activity3Title: 'Đã hoàn thành "Tuần 1" tiếng Tây Ban Nha cơ bản',
+            activity3Meta: "Hôm qua",
+            activity4Title: 'Đạt thành tích "Chuỗi 7 ngày"',
+            activity4Meta: "3 ngày trước · 50 điểm",
+            activity5Title: 'Đã chơi trò chơi "Đua thẻ ghi nhớ"',
+            activity5Meta: "4 ngày trước · 8 câu trả lời đúng",
+            review1Question: "Điều kiện hóa cổ điển là gì?",
+            review1Category: "Nền tảng Tâm lý học",
+            review2Question: "¿Cómo estás?",
+            review2Category: "Tiếng Tây Ban Nha cơ bản",
+            review3Question: "Thủ đô của Pháp là gì?",
+            review3Category: "Địa lý thế giới",
+        },
+        flashcardModal: {
+            title: "Tạo bộ thẻ ghi nhớ mới",
+            nameLabel: "Tên",
+            namePlaceholder: "Nhập tên bộ thẻ ghi nhớ...",
+            nameRequiredError: "Tên bộ thẻ ghi nhớ là bắt buộc.",
+            descriptionLabel: "Mô tả",
+            descriptionPlaceholder: "Nhập mô tả cho bộ thẻ ghi nhớ này...",
+            languageLabel: "Ngôn ngữ",
+            languagePlaceholder: "Chọn ngôn ngữ",
+            languageRequiredError: "Vui lòng chọn ngôn ngữ.",
+            createError: "Không thể tạo bộ flashcard. Vui lòng thử lại.",
+            cancelButton: "Hủy",
+            createButton: "Tạo",
+        },
+        flashcardWords: {
+            title: "Thêm từ vào bộ thẻ ghi nhớ",
+            subtitle: "Thêm từ và nghĩa của chúng. Bạn có thể chỉnh sửa sau.",
+            addCard: "Thêm thẻ",
+            importFromExcel: "Nhập từ Excel",
+            bulkAdd: "Thêm hàng loạt",
+            reorder: "Sắp xếp lại",
+            settings: "Cài đặt",
+            frontLabel: "Từ/Cụm từ (Mặt trước)",
+            backLabel: "Nghĩa (Mặt sau)",
+            exampleLabel: "Câu ví dụ",
+            frontPlaceholder: "Nhập từ hoặc cụm từ...",
+            backPlaceholder: "Nhập nghĩa...",
+            examplePlaceholder: "Nhập câu ví dụ...",
+            cardsCountLabel: "{count} thẻ",
+            reorderTip: "Mẹo: Kéo thả để sắp xếp lại thứ tự thẻ",
+            previewTitle: "Xem trước",
+            flipCard: "Lật thẻ",
+            exampleSectionLabel: "Ví dụ",
+            tipsTitle: "Mẹo",
+            tipsBody: "Bạn có thể kéo thả để sắp xếp lại thẻ và giờ đây có thể thêm ví dụ cụ thể.",
+            back: "Quay lại",
+            saveAndContinue: "Lưu & Tiếp tục",
+            deleteCard: "Xóa thẻ",
+            addImage: "Thêm hình ảnh",
+            emptyPreview: "Nhập nội dung để xem trước thẻ.",
         },
     },
     en: {
@@ -240,33 +354,10 @@ const translations: Record<Language, TranslationValue> = {
             collapse: "Collapse",
             expand: "Expand",
             dashboard: "Dashboard",
-            users: "Learners",
-            account: "Account",
-            projects: "Courses",
-            calendar: "Study calendar",
-            docs: "Resources",
-            user: "User",
-            userEmail: "user@example.com",
-            usersSubmenu: {
-                management: "Learner Management",
-                groups: "Study Groups",
-                allUsers: "All Learners",
-                activeUsers: "Active Learners",
-                inactiveUsers: "Paused Learners",
-                viewGroups: "View Groups",
-                createGroup: "Create New Group",
-                managePermissions: "Manage Access",
-            },
-            accountSubmenu: {
-                profile: "Profile",
-                security: "Security",
-                billing: "Subscription",
-            },
-            projectSubmenu: {
-                allProjects: "All Courses",
-                activeProjects: "Current Courses",
-                archived: "Archived",
-            },
+            flashcard: "Flashcard",
+            listening: "Listening",
+            test: "Test",
+            speaking: "Speaking",
         },
         profile: {
             fullName: "Full Name",
@@ -281,6 +372,86 @@ const translations: Record<Language, TranslationValue> = {
             updateError: "Failed to update profile.",
             emptyFieldError: "This field cannot be empty.",
             invalidEmailError: "Please enter a valid email address.",
+        },
+        dashboard: {
+            welcome: "Welcome back",
+            welcomeSubtitle: "Work hard today, be better tomorrow.",
+            createButton: "Create New Flashcards",
+            totalFlashcards: "Total Flashcards",
+            viewLibrary: "View Library",
+            learningStreak: "Learning Streak",
+            lastStudied: "Last studied: Today",
+            masteryLevel: "Mastery Level",
+            totalPoints: "Total Points",
+            viewRewards: "View Rewards",
+            recentActivity: "Recent Activity",
+            quickActions: "Quick Actions",
+            uploadContent: "Upload Content",
+            myLibrary: "My Library",
+            playGames: "Play Games",
+            learningPaths: "Learning Paths",
+            dueForReview: "Due For Review",
+            viewAll: "View all",
+            overdue: "Overdue",
+            dueToday: "Due today",
+            dueSoon: "Due soon",
+            activity1Title: "Studied 15 Psychology flashcards",
+            activity1Meta: "2 hours ago · 8 cards",
+            activity2Title: 'Created a new flashcard set "Spanish Verbs"',
+            activity2Meta: "Yesterday · 24 cards",
+            activity3Title: 'Completed "Week 1" of Spanish basics',
+            activity3Meta: "Yesterday",
+            activity4Title: 'Earned achievement "7-Day Streak"',
+            activity4Meta: "3 days ago · 50 points",
+            activity5Title: 'Played "Flashcard Race" game',
+            activity5Meta: "4 days ago · 8 correct answers",
+            review1Question: "What is classical conditioning?",
+            review1Category: "Psychology fundamentals",
+            review2Question: "¿Cómo estás?",
+            review2Category: "Spanish basics",
+            review3Question: "What is the capital of France?",
+            review3Category: "World geography",
+        },
+        flashcardModal: {
+            title: "Create New Flashcard Set",
+            nameLabel: "Name",
+            namePlaceholder: "Enter flashcard set name...",
+            nameRequiredError: "Flashcard set name is required.",
+            descriptionLabel: "Description",
+            descriptionPlaceholder: "Enter a description for this flashcard set...",
+            languageLabel: "Language",
+            languagePlaceholder: "Select a language",
+            languageRequiredError: "Please select a language.",
+            createError: "Unable to create the flashcard set. Please try again.",
+            cancelButton: "Cancel",
+            createButton: "Create",
+        },
+        flashcardWords: {
+            title: "Add Words to Your Flashcard Set",
+            subtitle: "Add words and their meanings. You can edit them later.",
+            addCard: "Add Card",
+            importFromExcel: "Import from Excel",
+            bulkAdd: "Bulk Add",
+            reorder: "Reorder",
+            settings: "Settings",
+            frontLabel: "Word/Term (Front)",
+            backLabel: "Meaning (Back)",
+            exampleLabel: "Example Sentence",
+            frontPlaceholder: "Enter a word or phrase...",
+            backPlaceholder: "Enter the meaning...",
+            examplePlaceholder: "Enter an example sentence...",
+            cardsCountLabel: "{count} cards",
+            reorderTip: "Tip: Drag and drop to reorder cards",
+            previewTitle: "Preview",
+            flipCard: "Flip Card",
+            exampleSectionLabel: "Example",
+            tipsTitle: "Tips",
+            tipsBody: "You can drag and drop to reorder cards and you can now add specific examples.",
+            back: "Back",
+            saveAndContinue: "Save & Continue",
+            deleteCard: "Delete card",
+            addImage: "Add image",
+            emptyPreview: "Enter card content to see a preview.",
         },
     },
 };

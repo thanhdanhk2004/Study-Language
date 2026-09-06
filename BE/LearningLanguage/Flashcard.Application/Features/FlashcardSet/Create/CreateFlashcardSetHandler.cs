@@ -1,11 +1,6 @@
-﻿using Flashcard.Domain.Entities;
-using Flashcard.Domain.IRepositories;
+﻿using Flashcard.Domain.IRepositories;
 using MediatR;
 using SharedKernel.Result;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using Flashcard.Domain.Entities;
 
 
 namespace Flashcard.Application.Features.FlashcardSet.Create
@@ -25,7 +20,7 @@ namespace Flashcard.Application.Features.FlashcardSet.Create
                 FlashcardSetName = request.Name,
                 FlashcardSetDescription = request.Description,
                 LanguageID = request.Language,
-                UserId = request.UserId,
+                UserId = request.UserID,
             };
             var result = await _flashcardSetRepository.CreateFlashcardSetAsync(flashcardSet);
             return result

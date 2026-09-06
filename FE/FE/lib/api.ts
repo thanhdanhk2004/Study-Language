@@ -15,6 +15,9 @@ export const endpoints = {
     'logout': `${API_BASE_URL}/auth/logout`,
     'getProfile': `${API_BASE_URL}/profile`,
     'updateProfile': `${API_BASE_URL}/profile`,
+    'createFlashcardSet': `${API_BASE_URL}/flashcard-set`,
+    'getFlashcardSets': `${API_BASE_URL}/flashcard-set`,
+    'getLanguages': `${API_BASE_URL}/language`
 }
 
 // Backend keeps the refresh token in an HttpOnly cookie; it only ever returns the access token in the body.

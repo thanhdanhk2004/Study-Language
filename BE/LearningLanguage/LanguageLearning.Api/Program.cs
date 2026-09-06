@@ -1,6 +1,17 @@
+using Flashcard.Application.Features.Flashcards.Create;
+using Flashcard.Application.Features.Flashcards.Delete;
+using Flashcard.Application.Features.Flashcards.GetList;
+using Flashcard.Application.Features.Flashcards.Update;
+using Flashcard.Application.Features.FlashcardSet.Create;
+using Flashcard.Application.Features.FlashcardSet.Delete;
+using Flashcard.Application.Features.FlashcardSet.Get;
+using Flashcard.Application.Features.FlashcardSet.GetList;
+using Flashcard.Application.Features.FlashcardSet.Update;
+using Flashcard.Infractructure;
 using Identity.Application.Features.RefreshToken;
 using Identity.Domain.Entities;
 using Identity.Infractructure;
+using LanguageLearning.Persistence;
 using LanguageLearning.Persistence.Persistence;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
@@ -11,7 +22,6 @@ using User.Application;
 using User.Application.Features.Login;
 using User.Application.Features.Register;
 using User.Infractructure;
-using Flashcard.Infractructure;
 
 var builder = WebApplication.CreateBuilder(args);
 var _context = new AppDbContext();
@@ -37,12 +47,21 @@ builder.Services.AddSwaggerGen();
 builder.Services.AddIdentityInfrastructure();
 builder.Services.AddUserInfrastructure();
 builder.Services.AddFlashcardInfrastructure();
+builder.Services.AddLanguageDependency();
 builder.Services.AddMediatR(cfg =>
 {
     cfg.RegisterServicesFromAssembly(typeof(LoginCommand).Assembly);
     cfg.RegisterServicesFromAssembly(typeof(RegisterCommand).Assembly);
     cfg.RegisterServicesFromAssembly(typeof(RefreshTokenCommand).Assembly);
-
+    cfg.RegisterServicesFromAssembly(typeof(CreateFlashcarSetCommand).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(DeleteFlashcardSetCommand).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(GetFlashcardSetQuery).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(GetListFlashcardSetQuery).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(UpdateFlashcardSetCommand).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(CreateFlashcardCommand).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(DeleteFlashcardCommand).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(GetListFlashcardCommand).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(UpdateFlashcardCommand).Assembly);
 });
 
 

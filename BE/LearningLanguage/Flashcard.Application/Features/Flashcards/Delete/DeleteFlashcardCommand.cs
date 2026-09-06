@@ -1,10 +1,6 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Flashcard.Application.Features.Flashcards.Delete
+﻿namespace Flashcard.Application.Features.Flashcards.Delete
 {
-    internal class DeleteFlashcardCommand
+    public class DeleteFlashcardCommand
     {
     }
 }
