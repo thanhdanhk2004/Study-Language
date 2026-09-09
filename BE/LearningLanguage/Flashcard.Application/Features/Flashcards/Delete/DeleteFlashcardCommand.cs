@@ -1,6 +1,13 @@
-﻿namespace Flashcard.Application.Features.Flashcards.Delete
+﻿using MediatR;
+using SharedKernel.Result;
+
+namespace Flashcard.Application.Features.Flashcards.Delete
 {
-    public class DeleteFlashcardCommand
+    public class DeleteFlashcardCommand:IRequest<Result>
     {
+        public int FlashcardId
+        {
+            get; set;
+        }
     }
 }

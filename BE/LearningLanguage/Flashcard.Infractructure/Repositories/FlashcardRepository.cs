@@ -42,6 +42,15 @@ namespace Flashcard.Infractructure.Repositories
             return listFlashcards;
         }
 
+        public async Task<Domain.Entities.Flashcard> GetFlashcardAsync(int flashcardId)
+        {
+            if(flashcardId <= 0) {
+                throw new ArgumentException("Flashcard ID must be greater than zero.", nameof(flashcardId));
+            }
+            var flashcard = await _context.Flashcards.FirstOrDefaultAsync(f => f.FlashcardId == flashcardId);
+            return flashcard;
+        }
+
         public async Task<bool> UpdateFlashcardAsync(Domain.Entities.Flashcard flashcard)
         {
             if(flashcard == null) throw new ArgumentNullException(nameof(flashcard));

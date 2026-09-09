@@ -1,6 +1,13 @@
-﻿namespace Flashcard.Application.Features.Flashcards.GetList
+﻿using MediatR;
+using SharedKernel.Result;
+
+namespace Flashcard.Application.Features.Flashcards.GetList
 {
-    public class GetListFlashcardCommand
+    public class GetListFlashcardCommand:IRequest<ResultBase<List<GetListResponseCommand>>>
     {
+        public int flashcardSetId
+        {
+            get; set;
+        }
     }
 }

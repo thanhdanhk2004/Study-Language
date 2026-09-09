@@ -1,5 +1,8 @@
 ﻿using Flashcard.Application.Features.FlashcardSet.Create;
+using Flashcard.Application.Features.FlashcardSet.Delete;
+using Flashcard.Application.Features.FlashcardSet.Get;
 using Flashcard.Application.Features.FlashcardSet.GetList;
+using Flashcard.Application.Features.FlashcardSet.Update;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -30,7 +33,9 @@ namespace LanguageLearning.Api.Controller
         }
 
         [HttpGet]
-        public async Task<IActionResult> GetFlashcardSets()
+        [Authorize]
+        [Route("/flashcard-sets")]
+        public async Task<IActionResult> GetListFlashcardSets()
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null)
@@ -43,6 +48,49 @@ namespace LanguageLearning.Api.Controller
             return Ok(result);
         }
 
+        [HttpGet]
+        [Authorize]
+        [Route("/flashcard-set/{flashcardSetId}")]
+        public async Task<IActionResult> GetFlashcardSet(int flashcardSetId)
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userId == null)
+                return Unauthorized();
+            var queryList = new GetFlashcardSetQuery
+            {
+                FlashcardSetId = flashcardSetId,
+            };
+            var result = await _meidatR.Send(queryList);
+            return Ok(result);
+        }
 
+        [HttpPost]
+        [Authorize]
+        [Route("/flashcard-set/{flashcardSetId}")]
+        public async Task<IActionResult> UpdateFlashcardSet(int flashcardSetId, [FromBody] UpdateFlashcardSetCommand command)
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userId == null)
+                return Unauthorized();
+            command.FlashcardSetId = flashcardSetId;
+            var result = await _meidatR.Send(command);
+            return Ok(result);
+        }
+
+        [HttpDelete]
+        [Authorize]
+        [Route("/flashcard-set/{flashcardSetId}")]
+        public async Task<IActionResult> DeleteFlashcardSet(int flashcardSetId)
+            {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userId == null)
+                return Unauthorized();
+            var command = new DeleteFlashcardSetCommand
+            {
+                FlashcardSetId = flashcardSetId
+            };
+            var result = await _meidatR.Send(command);
+            return Ok(result);
+        }
     }
 }

@@ -11,5 +11,6 @@ namespace Flashcard.Domain.IRepositories
         Task<bool> CreateFlashcardAsync(Flashcard.Domain.Entities.Flashcard flashcard);
         Task<bool> UpdateFlashcardAsync(Flashcard.Domain.Entities.Flashcard flashcard);
         Task<bool> DeleteFlashcardAsync(int flashcardId);
+        Task<Flashcard.Domain.Entities.Flashcard> GetFlashcardAsync(int flashcardId);
     }
 }

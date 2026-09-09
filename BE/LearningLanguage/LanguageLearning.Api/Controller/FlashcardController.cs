@@ -1,0 +1,91 @@
+﻿using Flashcard.Application.Features.Flashcards.Create;
+using Flashcard.Application.Features.Flashcards.Delete;
+using Flashcard.Application.Features.Flashcards.Get;
+using Flashcard.Application.Features.Flashcards.GetList;
+using Flashcard.Application.Features.Flashcards.Update;
+using MediatR;
+using Microsoft.AspNetCore.Authorization;
+using Microsoft.AspNetCore.Http;
+using Microsoft.AspNetCore.Mvc;
+using System.Security.Claims;
+
+namespace LanguageLearning.Api.Controller
+{
+    [ApiController]
+    public class FlashcardController : ControllerBase
+    {
+        private readonly IMediator _mediator;
+        public FlashcardController(IMediator mediator)
+        {
+            _mediator = mediator;
+        }
+
+        [HttpGet]
+        [Route("api/flashcard/{flashcardId}")]
+        [Authorize]
+        public async Task<IActionResult> GetFlashcard(int flashcardId)
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+
+            var query = new GetFlashcardQuery();
+            query.FlashcardId = flashcardId;
+            var result = await _mediator.Send(query);
+            return Ok(result);
+        }
+
+        [HttpGet]
+        [Route("api/flashcards/{flashcardSetId}")]
+        public async Task<IActionResult> GetFlashcardsBySet(int flashcardSetId)
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+            var query = new GetListFlashcardCommand();
+            query.flashcardSetId = flashcardSetId;
+            var result = await _mediator.Send(query);
+            return Ok(result);
+        }
+
+        [HttpPost]
+        [Route("api/flashcard")]
+        public async Task<IActionResult> CreateFlashcard([FromBody] CreateFlashcardCommand command)
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+
+        [HttpDelete]
+        [Route("api/flashcard/{flashcardId}")]
+        public async Task<IActionResult> DeleteFlashcard(int flashcardId)
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+            var command = new DeleteFlashcardCommand();
+            command.FlashcardId = flashcardId;
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+
+        [HttpPut]
+        [Route("api/flashcard")]
+        public async Task<IActionResult> UpdateFlashcard([FromBody] UpdateFlashcardCommand command)
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+    }
+}
