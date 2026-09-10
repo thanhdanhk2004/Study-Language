@@ -42,6 +42,7 @@ export default function AddFlashcardWords() {
     const [cards, setCards] = useState<FlashcardWord[]>([createEmptyCard()]);
     const [activeId, setActiveId] = useState(cards[0].id);
     const [isFlipped, setIsFlipped] = useState(false);
+    const [visibleExampleIds, setVisibleExampleIds] = useState<Set<string>>(new Set());
 
     useEffect(() => {
         try {
@@ -65,6 +66,10 @@ export default function AddFlashcardWords() {
         const newCard = createEmptyCard();
         setCards((prev) => [...prev, newCard]);
         setActiveId(newCard.id);
+    }
+
+    function showExampleField(id: string) {
+        setVisibleExampleIds((prev) => new Set(prev).add(id));
     }
 
     function handleRemoveCard(id: string) {
@@ -95,7 +100,7 @@ export default function AddFlashcardWords() {
 
     return (
         <div className="min-h-full bg-[#f7f8fc] px-4 py-6 text-slate-900 sm:px-6 lg:px-10 dark:bg-slate-950 dark:text-slate-100">
-            <div className="mx-auto max-w-6xl">
+            <div className="mx-auto max-w-7xl">
                 <div>
                     <h1 className="text-xl font-bold tracking-normal">
 
@@ -121,15 +126,15 @@ export default function AddFlashcardWords() {
 
                 </div>
 
-                <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,2.1fr)_minmax(260px,0.9fr)]">
-                    <div className="space-y-3">
+                <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,2.3fr)_minmax(300px,1fr)]">
+                    <div className="space-y-4">
                         {cards.map((card, index) => {
                             const isActive = card.id === activeId;
                             return (
                                 <article
                                     key={card.id}
                                     onFocus={() => setActiveId(card.id)}
-                                    className={`rounded-lg border p-4 transition-colors ${isActive
+                                    className={`rounded-xl border p-5 transition-colors ${isActive
                                         ? "border-indigo-200 bg-indigo-50/60 dark:border-indigo-500/40 dark:bg-indigo-500/10"
                                         : "border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900"
                                         }`}
@@ -145,28 +150,43 @@ export default function AddFlashcardWords() {
                                             )}
                                         </span>
 
-                                        <div className="grid min-w-0 flex-1 gap-3 sm:grid-cols-3">
-                                            <FieldInput
-                                                label={isActive ? t.flashcardWords.frontLabel : undefined}
-                                                value={card.front}
-                                                placeholder={t.flashcardWords.frontPlaceholder}
-                                                onFocus={() => setActiveId(card.id)}
-                                                onChange={(value) => updateCard(card.id, "front", value)}
-                                            />
-                                            <FieldInput
-                                                label={isActive ? t.flashcardWords.backLabel : undefined}
-                                                value={card.back}
-                                                placeholder={t.flashcardWords.backPlaceholder}
-                                                onFocus={() => setActiveId(card.id)}
-                                                onChange={(value) => updateCard(card.id, "back", value)}
-                                            />
-                                            <FieldInput
-                                                label={isActive ? t.flashcardWords.exampleLabel : undefined}
-                                                value={card.example}
-                                                placeholder={t.flashcardWords.examplePlaceholder}
-                                                onFocus={() => setActiveId(card.id)}
-                                                onChange={(value) => updateCard(card.id, "example", value)}
-                                            />
+                                        <div className="grid min-w-0 flex-1 gap-4">
+                                            <div className="grid gap-4 sm:grid-cols-2">
+                                                <FieldInput
+                                                    label={isActive ? t.flashcardWords.frontLabel : undefined}
+                                                    value={card.front}
+                                                    placeholder={t.flashcardWords.frontPlaceholder}
+                                                    onFocus={() => setActiveId(card.id)}
+                                                    onChange={(value) => updateCard(card.id, "front", value)}
+                                                />
+                                                <FieldInput
+                                                    label={isActive ? t.flashcardWords.backLabel : undefined}
+                                                    value={card.back}
+                                                    placeholder={t.flashcardWords.backPlaceholder}
+                                                    onFocus={() => setActiveId(card.id)}
+                                                    onChange={(value) => updateCard(card.id, "back", value)}
+                                                />
+                                            </div>
+                                            {visibleExampleIds.has(card.id) ? (
+                                                <FieldTextarea
+                                                    label={isActive ? t.flashcardWords.exampleLabel : undefined}
+                                                    value={card.example}
+                                                    placeholder={t.flashcardWords.examplePlaceholder}
+                                                    onFocus={() => setActiveId(card.id)}
+                                                    onChange={(value) => updateCard(card.id, "example", value)}
+                                                />
+                                            ) : (
+                                                <button
+                                                    type="button"
+                                                    onClick={() => {
+                                                        setActiveId(card.id);
+                                                        showExampleField(card.id);
+                                                    }}
+                                                    className="inline-flex w-fit items-center gap-1.5 rounded-md border border-dashed border-slate-300 px-3 py-2 text-xs font-semibold text-slate-500 hover:border-blue-400 hover:text-blue-600 dark:border-slate-600 dark:text-slate-400 dark:hover:border-blue-500 dark:hover:text-blue-400"
+                                                >
+                                                    <Plus size={14} />{t.flashcardWords.addExampleButton}
+                                                </button>
+                                            )}
                                         </div>
 
                                         <div className="flex shrink-0 items-center gap-1">
@@ -300,14 +320,42 @@ function FieldInput({
 }) {
     return (
         <div className="min-w-0">
-            {label ? <label className="mb-1 block text-xs font-semibold text-slate-500 dark:text-slate-400">{label}</label> : null}
+            {label ? <label className="mb-1.5 block text-xs font-semibold text-slate-500 dark:text-slate-400">{label}</label> : null}
             <input
                 type="text"
                 value={value}
                 placeholder={placeholder}
                 onFocus={onFocus}
                 onChange={(event) => onChange(event.target.value)}
-                className="block w-full rounded-md border border-slate-200 bg-white p-2 text-sm text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+                className="block w-full rounded-md border border-slate-200 bg-white p-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
+            />
+        </div>
+    );
+}
+
+function FieldTextarea({
+    label,
+    value,
+    placeholder,
+    onChange,
+    onFocus,
+}: {
+    label?: string;
+    value: string;
+    placeholder: string;
+    onChange: (value: string) => void;
+    onFocus: () => void;
+}) {
+    return (
+        <div className="min-w-0">
+            {label ? <label className="mb-1.5 block text-xs font-semibold text-slate-500 dark:text-slate-400">{label}</label> : null}
+            <textarea
+                value={value}
+                placeholder={placeholder}
+                onFocus={onFocus}
+                onChange={(event) => onChange(event.target.value)}
+                rows={2}
+                className="block w-full resize-y rounded-md border border-slate-200 bg-white p-3 text-base text-slate-900 focus:outline-none focus:ring-2 focus:ring-blue-500 dark:border-slate-700 dark:bg-slate-900 dark:text-white"
             />
         </div>
     );

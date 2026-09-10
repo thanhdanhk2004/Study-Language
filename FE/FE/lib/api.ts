@@ -16,7 +16,7 @@ export const endpoints = {
     'getProfile': `${API_BASE_URL}/profile`,
     'updateProfile': `${API_BASE_URL}/profile`,
     'createFlashcardSet': `${API_BASE_URL}/flashcard-set`,
-    'getFlashcardSets': `${API_BASE_URL}/flashcard-set`,
+    'getFlashcardSets': `${API_BASE_URL}/flashcard-sets`,
     'getLanguages': `${API_BASE_URL}/language`
 }
 

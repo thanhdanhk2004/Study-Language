@@ -4,16 +4,22 @@ import {
     Flame,
     Gamepad2,
     GraduationCap,
+    Headphones,
+    Languages,
+    Layers3,
     LibraryBig,
+    Mic2,
     Plus,
+    Sparkles,
     Trophy,
     Upload,
     type LucideIcon,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "../Context/LanguageContext";
 import CreateFlashcardModal from "./CreateFlashcardModal";
+import Pagination from "./Pagination";
 import { useAuth } from "../Context/AuthContext";
 import { authApis, endpoints } from "../../lib/api";
 
@@ -23,21 +29,41 @@ type ProfileApiResponse = {
     };
 };
 
+type FlashcardSet = {
+    flashcardSetID?: number;
+    id?: number;
+    flashcardSetName?: string;
+    flashcardSetDescription?: string;
+    cardsCount?: number;
+    totalCards?: number;
+    wordCount?: number;
+};
+
+const FLASHCARD_SETS_PAGE_SIZE = 7;
+
+const SET_ICONS: Array<{ icon: LucideIcon; iconClass: string }> = [
+    { icon: Layers3, iconClass: "bg-blue-600" },
+    { icon: BookOpen, iconClass: "bg-emerald-600" },
+    { icon: Languages, iconClass: "bg-violet-600" },
+    { icon: Headphones, iconClass: "bg-amber-500" },
+    { icon: Mic2, iconClass: "bg-rose-600" },
+    { icon: Sparkles, iconClass: "bg-cyan-600" },
+];
+
 export default function DashboardHome() {
     const { t } = useLanguage();
     const router = useRouter();
     const [isCreateModalOpen, setIsCreateModalOpen] = useState(false);
     const { isLogin } = useAuth();
     const [fullname, setFullname] = useState<string | undefined>(undefined);
-    const [flashcardSets, setFlashcardSets] = useState<Array<any>>([]);
+    const [flashcardSets, setFlashcardSets] = useState<FlashcardSet[]>([]);
+    const [currentPage, setCurrentPage] = useState(1);
 
-    const activities = [
-        { icon: BookOpen, iconClass: "bg-blue-600", title: t.dashboard.activity1Title, meta: t.dashboard.activity1Meta },
-        { icon: Plus, iconClass: "bg-emerald-600", title: t.dashboard.activity2Title, meta: t.dashboard.activity2Meta },
-        { icon: GraduationCap, iconClass: "bg-violet-600", title: t.dashboard.activity3Title, meta: t.dashboard.activity3Meta },
-        { icon: Trophy, iconClass: "bg-amber-500", title: t.dashboard.activity4Title, meta: t.dashboard.activity4Meta },
-        { icon: Gamepad2, iconClass: "bg-rose-600", title: t.dashboard.activity5Title, meta: t.dashboard.activity5Meta },
-    ];
+    const totalPages = Math.max(1, Math.ceil(flashcardSets.length / FLASHCARD_SETS_PAGE_SIZE));
+    const paginatedSets = useMemo(() => {
+        const start = (currentPage - 1) * FLASHCARD_SETS_PAGE_SIZE;
+        return flashcardSets.slice(start, start + FLASHCARD_SETS_PAGE_SIZE);
+    }, [flashcardSets, currentPage]);
 
     const reviews = [
         { question: t.dashboard.review1Question, category: t.dashboard.review1Category, status: t.dashboard.overdue, statusClass: "bg-rose-100 text-rose-700" },
@@ -63,7 +89,8 @@ export default function DashboardHome() {
                     const api = authApis();
                     const response = await api.get(endpoints.getFlashcardSets);
                     setFlashcardSets(response.data?.value || []);
-                    console.log(response.data?.value || []); // handle the response as needed
+                    console.log("response.data?.value || []", response.data?.value);
+                    setCurrentPage(1);
                 } catch (e) {
                     // ignore errors
                 }
@@ -88,10 +115,10 @@ export default function DashboardHome() {
                     isOpen={isCreateModalOpen}
                     onClose={() => setIsCreateModalOpen(false)}
                     onCreate={async (data) => {
-                        const response = await authApis().post(endpoints.createFlashcardSet, data);
+                        await authApis().post(endpoints.createFlashcardSet, data);
                         sessionStorage.setItem("pendingFlashcardSet", JSON.stringify(data));
-                        router.push("/flashcard-sets/new");
                     }}
+                    onSuccess={() => router.push("/flashcard-sets/new")}
                 />
 
                 <section className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -103,10 +130,44 @@ export default function DashboardHome() {
 
                 <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(290px,0.9fr)]">
                     <section className="rounded-lg border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
-                        <h2 className="text-base font-bold text-center">{t.dashboard.recentActivity}</h2>
-                        <div className="mt-3 divide-y divide-slate-100 dark:divide-slate-800">
-                            {activities.map(({ icon: Icon, iconClass, title, meta }) => <article key={title} className="flex gap-3 py-3 first:pt-1 last:pb-0"><span className={`flex h-6 w-6 shrink-0 items-center justify-center rounded-md text-white ${iconClass}`}><Icon size={14} /></span><div className="min-w-0"><h3 className="truncate text-sm font-medium">{title}</h3><p className="mt-0.5 text-xs text-slate-500 dark:text-slate-400">{meta}</p></div></article>)}
-                        </div>
+                        <h2 className="text-base font-bold text-center">{t.dashboard.flashcardSetsTitle}</h2>
+                        {paginatedSets.length > 0 ? (
+                            <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                                {paginatedSets.map((set, index) => {
+                                    const { icon: Icon, iconClass } = SET_ICONS[index % SET_ICONS.length];
+                                    const name = set.flashcardSetName || "Untitled set";
+                                    const cardsCount = set.cardsCount ?? set.totalCards ?? set.wordCount;
+                                    const meta = set.flashcardSetDescription || (cardsCount !== undefined ? t.dashboard.cardsCountLabel.replace("{count}", String(cardsCount)) : "");
+                                    return (
+                                        <article
+                                            key={set.flashcardSetID ?? set.id ?? `${name}-${index}`}
+                                            className="group flex cursor-pointer items-start gap-3 rounded-lg border border-slate-100 bg-white p-3 transition-colors hover:border-blue-200 hover:bg-blue-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/10"
+                                        >
+                                            <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-white transition-transform group-hover:scale-105 ${iconClass}`}>
+                                                <Icon size={18} />
+                                            </span>
+                                            <div className="min-w-0">
+                                                <h3 className="truncate text-sm font-medium">{name}</h3>
+                                                {meta ? <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{meta}</p> : null}
+                                            </div>
+                                        </article>
+                                    );
+                                })}
+                            </div>
+                        ) : (
+                            <p className="mt-3 text-center text-sm text-slate-500 dark:text-slate-400">{t.dashboard.noFlashcardSets}</p>
+                        )}
+
+                        {flashcardSets.length > FLASHCARD_SETS_PAGE_SIZE ? (
+                            <Pagination
+                                currentPage={currentPage}
+                                totalPages={totalPages}
+                                onPageChange={setCurrentPage}
+                                previousLabel={t.dashboard.paginationPrevious}
+                                nextLabel={t.dashboard.paginationNext}
+                                className="mt-4"
+                            />
+                        ) : null}
                     </section>
 
                     <div className="space-y-5">

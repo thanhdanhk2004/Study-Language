@@ -89,6 +89,11 @@ type TranslationValue = {
         totalPoints: string;
         viewRewards: string;
         recentActivity: string;
+        flashcardSetsTitle: string;
+        noFlashcardSets: string;
+        cardsCountLabel: string;
+        paginationPrevious: string;
+        paginationNext: string;
         quickActions: string;
         uploadContent: string;
         myLibrary: string;
@@ -127,6 +132,10 @@ type TranslationValue = {
         languagePlaceholder: string;
         languageRequiredError: string;
         createError: string;
+        createSuccess: string;
+        resultSuccessTitle: string;
+        resultErrorTitle: string;
+        continueNowButton: string;
         cancelButton: string;
         createButton: string;
     };
@@ -141,6 +150,7 @@ type TranslationValue = {
         frontLabel: string;
         backLabel: string;
         exampleLabel: string;
+        addExampleButton: string;
         frontPlaceholder: string;
         backPlaceholder: string;
         examplePlaceholder: string;
@@ -238,6 +248,11 @@ const translations: Record<Language, TranslationValue> = {
             totalPoints: "Tổng điểm",
             viewRewards: "Xem phần thưởng",
             recentActivity: "Hoạt động gần đây",
+            flashcardSetsTitle: "Bộ thẻ ghi nhớ của bạn",
+            noFlashcardSets: "Bạn chưa có bộ thẻ ghi nhớ nào. Hãy tạo bộ đầu tiên!",
+            cardsCountLabel: "{count} thẻ",
+            paginationPrevious: "Trước",
+            paginationNext: "Sau",
             quickActions: "Thao tác nhanh",
             uploadContent: "Tải nội dung lên",
             myLibrary: "Thư viện của tôi",
@@ -276,6 +291,10 @@ const translations: Record<Language, TranslationValue> = {
             languagePlaceholder: "Chọn ngôn ngữ",
             languageRequiredError: "Vui lòng chọn ngôn ngữ.",
             createError: "Không thể tạo bộ flashcard. Vui lòng thử lại.",
+            createSuccess: "Tạo bộ flashcard thành công!",
+            resultSuccessTitle: "Thành công!",
+            resultErrorTitle: "Thất bại",
+            continueNowButton: "Tiếp tục ngay",
             cancelButton: "Hủy",
             createButton: "Tạo",
         },
@@ -290,6 +309,7 @@ const translations: Record<Language, TranslationValue> = {
             frontLabel: "Từ/Cụm từ (Mặt trước)",
             backLabel: "Nghĩa (Mặt sau)",
             exampleLabel: "Câu ví dụ",
+            addExampleButton: "Thêm câu ví dụ",
             frontPlaceholder: "Nhập từ hoặc cụm từ...",
             backPlaceholder: "Nhập nghĩa...",
             examplePlaceholder: "Nhập câu ví dụ...",
@@ -385,6 +405,11 @@ const translations: Record<Language, TranslationValue> = {
             totalPoints: "Total Points",
             viewRewards: "View Rewards",
             recentActivity: "Recent Activity",
+            flashcardSetsTitle: "Your Flashcard Sets",
+            noFlashcardSets: "You don't have any flashcard sets yet. Create your first one!",
+            cardsCountLabel: "{count} cards",
+            paginationPrevious: "Previous",
+            paginationNext: "Next",
             quickActions: "Quick Actions",
             uploadContent: "Upload Content",
             myLibrary: "My Library",
@@ -423,6 +448,10 @@ const translations: Record<Language, TranslationValue> = {
             languagePlaceholder: "Select a language",
             languageRequiredError: "Please select a language.",
             createError: "Unable to create the flashcard set. Please try again.",
+            createSuccess: "Flashcard set created successfully!",
+            resultSuccessTitle: "Success!",
+            resultErrorTitle: "Something went wrong",
+            continueNowButton: "Continue now",
             cancelButton: "Cancel",
             createButton: "Create",
         },
@@ -437,6 +466,7 @@ const translations: Record<Language, TranslationValue> = {
             frontLabel: "Word/Term (Front)",
             backLabel: "Meaning (Back)",
             exampleLabel: "Example Sentence",
+            addExampleButton: "Add a example",
             frontPlaceholder: "Enter a word or phrase...",
             backPlaceholder: "Enter the meaning...",
             examplePlaceholder: "Enter an example sentence...",
