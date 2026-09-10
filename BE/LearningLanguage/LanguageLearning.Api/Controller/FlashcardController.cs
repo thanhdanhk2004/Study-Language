@@ -21,7 +21,7 @@ namespace LanguageLearning.Api.Controller
         }
 
         [HttpGet]
-        [Route("api/flashcard/{flashcardId}")]
+        [Route("/flashcard/{flashcardId}")]
         [Authorize]
         public async Task<IActionResult> GetFlashcard(int flashcardId)
         {
@@ -37,7 +37,8 @@ namespace LanguageLearning.Api.Controller
         }
 
         [HttpGet]
-        [Route("api/flashcards/{flashcardSetId}")]
+        [Route("/flashcards/{flashcardSetId}")]
+        [Authorize]
         public async Task<IActionResult> GetFlashcardsBySet(int flashcardSetId)
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -51,7 +52,8 @@ namespace LanguageLearning.Api.Controller
         }
 
         [HttpPost]
-        [Route("api/flashcard")]
+        [Route("/flashcard")]
+        [Authorize]
         public async Task<IActionResult> CreateFlashcard([FromBody] CreateFlashcardCommand command)
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -63,7 +65,8 @@ namespace LanguageLearning.Api.Controller
         }
 
         [HttpDelete]
-        [Route("api/flashcard/{flashcardId}")]
+        [Route("/flashcard/{flashcardId}")]
+        [Authorize]
         public async Task<IActionResult> DeleteFlashcard(int flashcardId)
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
@@ -77,7 +80,8 @@ namespace LanguageLearning.Api.Controller
         }
 
         [HttpPut]
-        [Route("api/flashcard")]
+        [Route("/flashcard")]
+        [Authorize]
         public async Task<IActionResult> UpdateFlashcard([FromBody] UpdateFlashcardCommand command)
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;

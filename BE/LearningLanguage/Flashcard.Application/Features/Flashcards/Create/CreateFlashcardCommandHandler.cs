@@ -24,8 +24,9 @@ namespace Flashcard.Application.Features.Flashcards.Create
                 Vobcabulary = request.Vobcabulary,
                 Mean = request.Meaning,
                 Example = request.Example,
-                transcription = request.Transcription,
+                Transcription = request.Transcription,
                 Image = request.Image,
+                FlashcardSetId = request.FlashcardSetId
             };
             bool result = await _flashcardRepository.CreateFlashcardAsync(flashcard);
             if(result == false)

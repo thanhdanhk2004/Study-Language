@@ -24,6 +24,13 @@ namespace Flashcard.Application.Features.Flashcards.Update
                     return (Result.Failure(new Error("UpdateFlashcardCommandHandler.Handle", "Request is null")));
                 }
                 var flashcard = await _flashcardRepository.GetFlashcardAsync(request.FlashcardId);
+                
+                flashcard.Vobcabulary = request.Vobcabulary;
+                flashcard.Mean = request.Meaning;
+                flashcard.Example = request.Example;
+                flashcard.Transcription = request.Transcription;
+                flashcard.Image = request.Image;
+                flashcard.UpdatedDate = DateTime.Now;
 
                 bool result = await _flashcardRepository.UpdateFlashcardAsync(flashcard);
 

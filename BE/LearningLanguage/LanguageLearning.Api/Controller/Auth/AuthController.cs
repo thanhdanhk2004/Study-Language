@@ -39,6 +39,11 @@ namespace LanguageLearning.Api.Controller.Auth
                     Expires = DateTime.UtcNow.AddDays(30)
                 });
             }
+
+            if (!result.IsSuccess)
+            {
+                return Ok(result);
+            }
             return Ok(new
             {
                 value = new

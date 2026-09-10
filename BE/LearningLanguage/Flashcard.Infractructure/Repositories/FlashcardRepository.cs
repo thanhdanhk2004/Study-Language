@@ -53,8 +53,20 @@ namespace Flashcard.Infractructure.Repositories
 
         public async Task<bool> UpdateFlashcardAsync(Domain.Entities.Flashcard flashcard)
         {
-            if(flashcard == null) throw new ArgumentNullException(nameof(flashcard));
-            _context.Flashcards.Update(flashcard);
+            if(flashcard == null) 
+                throw new ArgumentNullException(nameof(flashcard));
+
+            var flashcardExising = await _context.Flashcards.FirstOrDefaultAsync(f => f.FlashcardId == flashcard.FlashcardId);
+            if(flashcardExising == null)
+                throw new ArgumentNullException(nameof(flashcard));
+
+            flashcardExising.Vobcabulary = flashcard.Vobcabulary;
+            flashcardExising.Mean = flashcard.Mean;
+            flashcardExising.Example = flashcard.Example;
+            flashcardExising.Image = flashcard.Image;
+            flashcardExising.Transcription = flashcard.Transcription;
+            flashcardExising.UpdatedDate = DateTime.UtcNow;
+            _context.Flashcards.Update(flashcardExising);
             await _context.SaveChangesAsync();
             return true;
         }

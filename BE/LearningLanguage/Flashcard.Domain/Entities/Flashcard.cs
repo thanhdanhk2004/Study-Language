@@ -12,8 +12,10 @@ namespace Flashcard.Domain.Entities
         public string? Mean { get; set; }
         public string? Example { get; set; }
         public string? Image { get; set; }
-        public string? transcription { get; set; }
+        public string? Transcription { get; set; }
         public int FlashcardSetId { get; set; }
+        public DateTime CreatedDate { get; set; }
+        public DateTime UpdatedDate { get; set; }
         public FlashcardSet FlashcardSet { get; set; }
         public StatusFlashcard StatusFlashcard { get; set; }
     }

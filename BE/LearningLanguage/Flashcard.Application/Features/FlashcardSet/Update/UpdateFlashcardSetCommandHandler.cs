@@ -25,6 +25,7 @@ namespace Flashcard.Application.Features.FlashcardSet.Update
                     return Result.Failure(new Error("FlashcardSet not found"));
                 flashcardSet.FlashcardSetName = request.Name;
                 flashcardSet.FlashcardSetDescription = request.Description;
+                flashcardSet.UpdatedDate = DateTime.UtcNow;
                 await _flashcardSetRepository.UpdateFlashcardSetAsync(flashcardSet);
                 return Result.Success();
             }
