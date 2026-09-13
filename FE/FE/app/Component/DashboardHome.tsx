@@ -15,7 +15,7 @@ import {
     Upload,
     type LucideIcon,
 } from "lucide-react";
-import { useEffect, useMemo, useState } from "react";
+import { useEffect, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "../Context/LanguageContext";
 import CreateFlashcardModal from "./CreateFlashcardModal";
@@ -30,13 +30,21 @@ type ProfileApiResponse = {
 };
 
 type FlashcardSet = {
-    flashcardSetID?: number;
+    flashcardSetId?: number;
     id?: number;
     flashcardSetName?: string;
     flashcardSetDescription?: string;
     cardsCount?: number;
     totalCards?: number;
     wordCount?: number;
+};
+
+type FlashcardSetsApiResponse = {
+    value?: {
+        flashcardSets?: FlashcardSet[];
+        totalItem?: number;
+        totalFlashcards?: number;
+    };
 };
 
 const FLASHCARD_SETS_PAGE_SIZE = 10;
@@ -57,13 +65,10 @@ export default function DashboardHome() {
     const { isLogin } = useAuth();
     const [fullname, setFullname] = useState<string | undefined>(undefined);
     const [flashcardSets, setFlashcardSets] = useState<FlashcardSet[]>([]);
+    const [totalItems, setTotalItems] = useState(0);
     const [currentPage, setCurrentPage] = useState(1);
 
-    const totalPages = Math.max(1, Math.ceil(flashcardSets.length / FLASHCARD_SETS_PAGE_SIZE));
-    const paginatedSets = useMemo(() => {
-        const start = (currentPage - 1) * FLASHCARD_SETS_PAGE_SIZE;
-        return flashcardSets.slice(start, start + FLASHCARD_SETS_PAGE_SIZE);
-    }, [flashcardSets, currentPage]);
+    const totalPages = Math.max(1, Math.ceil(totalItems / FLASHCARD_SETS_PAGE_SIZE));
 
     const reviews = [
         { question: t.dashboard.review1Question, category: t.dashboard.review1Category, status: t.dashboard.overdue, statusClass: "bg-rose-100 text-rose-700" },
@@ -72,32 +77,45 @@ export default function DashboardHome() {
     ];
 
     useEffect(() => {
-        if (isLogin) {
-            const fetchProfile = async () => {
-                try {
-                    const api = authApis();
-                    const response = await api.get<ProfileApiResponse>(endpoints.getProfile);
-                    setFullname(response.data?.value?.fullName);
-                } catch (e) {
-                    // ignore, keep default avatar
-                }
-            };
-            fetchProfile();
-
-            const fetchFlashcardSets = async () => {
-                try {
-                    const api = authApis();
-                    const response = await api.get(endpoints.getFlashcardSets);
-                    setFlashcardSets(response.data?.value || []);
-                    console.log("response.data?.value || []", response.data?.value);
-                    setCurrentPage(1);
-                } catch (e) {
-                    // ignore errors
-                }
-            };
-            fetchFlashcardSets();
+        if (!isLogin) {
+            return;
         }
-    }, [isLogin])
+
+        const fetchProfile = async () => {
+            try {
+                const api = authApis();
+                const response = await api.get<ProfileApiResponse>(endpoints.getProfile);
+                setFullname(response.data?.value?.fullName);
+            } catch {
+                // ignore, keep default avatar
+            }
+        };
+        fetchProfile();
+    }, [isLogin]);
+
+    useEffect(() => {
+        if (!isLogin) {
+            return;
+        }
+
+        const fetchFlashcardSets = async () => {
+            try {
+                const response = await authApis().get<FlashcardSetsApiResponse>(endpoints.getFlashcardSets, {
+                    params: {
+                        page: currentPage,
+                        pageNumber: FLASHCARD_SETS_PAGE_SIZE,
+                    },
+                });
+                const value = response.data?.value;
+                setFlashcardSets(value?.flashcardSets ?? []);
+                setTotalItems(value?.totalItem ?? value?.totalFlashcards ?? 0);
+            } catch {
+                setFlashcardSets([]);
+                setTotalItems(0);
+            }
+        };
+        fetchFlashcardSets();
+    }, [currentPage, isLogin]);
 
 
     return (
@@ -131,16 +149,16 @@ export default function DashboardHome() {
                 <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(290px,0.9fr)]">
                     <section className="flex min-h-[30rem] flex-col rounded-lg border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="text-base font-bold text-center">{t.dashboard.flashcardSetsTitle}</h2>
-                        {paginatedSets.length > 0 ? (
+                        {flashcardSets.length > 0 ? (
                             <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                                {paginatedSets.map((set, index) => {
+                                {flashcardSets.map((set, index) => {
                                     const { icon: Icon, iconClass } = SET_ICONS[index % SET_ICONS.length];
                                     const name = set.flashcardSetName || "Untitled set";
                                     const cardsCount = set.cardsCount ?? set.totalCards ?? set.wordCount;
                                     const meta = set.flashcardSetDescription || (cardsCount !== undefined ? t.dashboard.cardsCountLabel.replace("{count}", String(cardsCount)) : "");
                                     return (
                                         <article
-                                            key={set.flashcardSetID ?? set.id ?? `${name}-${index}`}
+                                            key={set.flashcardSetId ?? set.id ?? `${name}-${index}`}
                                             className="group flex cursor-pointer items-start gap-3 rounded-lg border border-slate-100 bg-white p-3 transition-colors hover:border-blue-200 hover:bg-blue-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/10"
                                         >
                                             <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-white transition-transform group-hover:scale-105 ${iconClass}`}>
@@ -158,7 +176,7 @@ export default function DashboardHome() {
                             <p className="mt-3 text-center text-sm text-slate-500 dark:text-slate-400">{t.dashboard.noFlashcardSets}</p>
                         )}
 
-                        {flashcardSets.length > FLASHCARD_SETS_PAGE_SIZE ? (
+                        {totalPages > 1 ? (
                             <Pagination
                                 currentPage={currentPage}
                                 totalPages={totalPages}
