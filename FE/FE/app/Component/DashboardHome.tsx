@@ -39,7 +39,7 @@ type FlashcardSet = {
     wordCount?: number;
 };
 
-const FLASHCARD_SETS_PAGE_SIZE = 7;
+const FLASHCARD_SETS_PAGE_SIZE = 10;
 
 const SET_ICONS: Array<{ icon: LucideIcon; iconClass: string }> = [
     { icon: Layers3, iconClass: "bg-blue-600" },
@@ -129,7 +129,7 @@ export default function DashboardHome() {
                 </section>
 
                 <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(290px,0.9fr)]">
-                    <section className="rounded-lg border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
+                    <section className="flex min-h-[30rem] flex-col rounded-lg border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="text-base font-bold text-center">{t.dashboard.flashcardSetsTitle}</h2>
                         {paginatedSets.length > 0 ? (
                             <div className="mt-3 grid gap-3 sm:grid-cols-2">
@@ -165,7 +165,7 @@ export default function DashboardHome() {
                                 onPageChange={setCurrentPage}
                                 previousLabel={t.dashboard.paginationPrevious}
                                 nextLabel={t.dashboard.paginationNext}
-                                className="mt-4"
+                                className="mt-auto pt-4"
                             />
                         ) : null}
                     </section>

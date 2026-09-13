@@ -1,13 +1,10 @@
 ﻿using Flashcard.Domain.IRepositories;
 using MediatR;
 using SharedKernel.Result;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Flashcard.Application.Features.FlashcardSet.GetList
 {
-    public class GetListFlashcardSetHandler : IRequestHandler<GetListFlashcardSetQuery, ResultBase<List<GetListFlashcardSetResponse>>>
+    public class GetListFlashcardSetHandler : IRequestHandler<GetListFlashcardSetQuery, ResultBase<GetListFlashcardSetResponse>>
     {
         private readonly IFlashcardsetRepository _flashcardSetRepository;
         public GetListFlashcardSetHandler(IFlashcardsetRepository flashcardSetRepository)
@@ -15,24 +12,32 @@ namespace Flashcard.Application.Features.FlashcardSet.GetList
             _flashcardSetRepository = flashcardSetRepository;
         }
 
-        async Task<ResultBase<List<GetListFlashcardSetResponse>>> IRequestHandler<GetListFlashcardSetQuery, ResultBase<List<GetListFlashcardSetResponse>>>.Handle(GetListFlashcardSetQuery request, CancellationToken cancellationToken)
+        async Task<ResultBase<GetListFlashcardSetResponse>> IRequestHandler<GetListFlashcardSetQuery, ResultBase<GetListFlashcardSetResponse>>.Handle(GetListFlashcardSetQuery request, CancellationToken cancellationToken)
         {
             try
             {
                 if (request.UserID <= 0)
-                    return ResultBase<List<GetListFlashcardSetResponse>>.Failure(new Error("Invalid UserID"));
-                var flashcardSets = await _flashcardSetRepository.GetAllFlashcardSetsAsync(request.UserID);
-                var response = flashcardSets.Select(f => new GetListFlashcardSetResponse
+                    return ResultBase<GetListFlashcardSetResponse>.Failure(new Error("Invalid UserID"));
+                GetListFlashcardSetResponse result = new GetListFlashcardSetResponse();
+                var flashcardSets = await _flashcardSetRepository.GetListFlashcardSetsAsync(request.UserID, request.Page, request.PageSize);
+                var totalFlashcards = await _flashcardSetRepository.getCountFlashcardSetsUser(request.UserID);
+
+                if (totalFlashcards > 0)
                 {
-                    FlashcardSetId = f.FlashcardSetId,
-                    FlashcardSetName = f.FlashcardSetName,
-                    FlashcardSetDescription = f.FlashcardSetDescription
-                }).ToList();
-                return ResultBase<List<GetListFlashcardSetResponse>>.Success(response);
+                    result.TotalFlashcards = totalFlashcards;
+                    result.FlashcardSets = flashcardSets.Select(f => new GetListDTO
+                    {
+                        FlashcardSetId = f.FlashcardSetId,
+                        FlashcardSetName = f.FlashcardSetName,
+                        FlashcardSetDescription = f.FlashcardSetDescription,
+                    }).ToList();
+                }
+
+                return ResultBase<GetListFlashcardSetResponse>.Success(result);
             }
             catch (Exception ex)
             {
-                return ResultBase<List<GetListFlashcardSetResponse>>.Failure(new Error("GetListFlashcardSetHandler.Handle", ex.Message));
+                return ResultBase<GetListFlashcardSetResponse>.Failure(new Error("GetListFlashcardSetHandler.Handle", ex.Message));
             }
         }
     }

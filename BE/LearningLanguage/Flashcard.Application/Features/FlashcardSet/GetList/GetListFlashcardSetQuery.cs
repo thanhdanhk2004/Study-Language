@@ -1,13 +1,12 @@
 ﻿using MediatR;
 using SharedKernel.Result;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Flashcard.Application.Features.FlashcardSet.GetList
 {
-    public class GetListFlashcardSetQuery : IRequest<ResultBase<List<GetListFlashcardSetResponse>>>
+    public class GetListFlashcardSetQuery : IRequest<ResultBase<GetListFlashcardSetResponse>>
     {
         public int UserID { get; set; }
+        public int Page { get; set; } = 0;
+        public int PageSize { get; set; } = 10;
     }
 }

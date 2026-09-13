@@ -35,14 +35,16 @@ namespace LanguageLearning.Api.Controller
         [HttpGet]
         [Authorize]
         [Route("/flashcard-sets")]
-        public async Task<IActionResult> GetListFlashcardSets()
+        public async Task<IActionResult> GetListFlashcardSets([FromQuery] int page = 1, [FromQuery] int pageSize = 10)
         {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null)
                 return Unauthorized();
             var queryList = new GetListFlashcardSetQuery
             {
-                UserID = int.Parse(userId)
+                UserID = int.Parse(userId),
+                Page = page,
+                PageSize = pageSize
             };
             var result = await _meidatR.Send(queryList);
             return Ok(result);
@@ -81,7 +83,7 @@ namespace LanguageLearning.Api.Controller
         [Authorize]
         [Route("/flashcard-set/{flashcardSetId}")]
         public async Task<IActionResult> DeleteFlashcardSet(int flashcardSetId)
-            {
+        {
             var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
             if (userId == null)
                 return Unauthorized();

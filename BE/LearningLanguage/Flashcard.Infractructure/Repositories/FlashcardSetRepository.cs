@@ -2,9 +2,6 @@
 using Flashcard.Domain.IRepositories;
 using LanguageLearning.Persistence.Persistence;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Flashcard.Infractructure.Repositories
 {
@@ -17,7 +14,7 @@ namespace Flashcard.Infractructure.Repositories
         }
         public async Task<bool> CreateFlashcardSetAsync(FlashcardSet flashcardSet)
         {
-            if(flashcardSet == null)
+            if (flashcardSet == null)
             {
                 throw new ArgumentNullException(nameof(flashcardSet));
             }
@@ -28,12 +25,12 @@ namespace Flashcard.Infractructure.Repositories
 
         public async Task<bool> DeleteFlashcardSetAsync(int flashcardSetId)
         {
-            if(flashcardSetId <= 0)
+            if (flashcardSetId <= 0)
             {
                 throw new ArgumentException("Flashcard set ID must be greater than zero.", nameof(flashcardSetId));
             }
             var flashcardSet = await _context.FlashcardSets.FirstOrDefaultAsync(f => f.FlashcardSetId == flashcardSetId);
-            if(flashcardSet == null)
+            if (flashcardSet == null)
             {
                 throw new ArgumentNullException(nameof(flashcardSet));
             }
@@ -42,19 +39,32 @@ namespace Flashcard.Infractructure.Repositories
             return true;
         }
 
-        public async Task<List<FlashcardSet>> GetAllFlashcardSetsAsync(int userId)
+        public async Task<List<FlashcardSet>> GetListFlashcardSetsAsync(int userId, int pageNumber, int pageSize)
         {
-            if(userId <= 0)
+            if (userId <= 0)
             {
                 throw new ArgumentException("User ID must be greater than zero.", nameof(userId));
             }
-            var listFlashcardsets = await _context.FlashcardSets.Where(f => f.UserId == userId).ToListAsync();
+            var listFlashcardsets = await _context.FlashcardSets.Where(f => f.UserId == userId)
+                .Skip((pageNumber - 1) * pageSize)
+                .Take(pageSize)
+                .ToListAsync();
             return listFlashcardsets;
+        }
+
+        public async Task<int> getCountFlashcardSetsUser(int userId)
+        {
+            if (userId <= 0)
+            {
+                throw new ArgumentException("User ID must be greater than zero.", nameof(userId));
+            }
+            var count = await _context.FlashcardSets.CountAsync(f => f.UserId == userId);
+            return count;
         }
 
         public async Task<FlashcardSet> GetFlashcardSetAsync(int flashcardSetId)
         {
-            if(flashcardSetId <= 0)
+            if (flashcardSetId <= 0)
             {
                 throw new ArgumentException("Flashcard set ID must be greater than zero.", nameof(flashcardSetId));
             }
