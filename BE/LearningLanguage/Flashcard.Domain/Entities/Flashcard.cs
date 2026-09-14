@@ -18,5 +18,7 @@ namespace Flashcard.Domain.Entities
         public DateTime UpdatedDate { get; set; }
         public FlashcardSet FlashcardSet { get; set; }
         public StatusFlashcard StatusFlashcard { get; set; }
+        public FlashcardProgress UserFlashcardProgress { get; set; }
+
     }
 }

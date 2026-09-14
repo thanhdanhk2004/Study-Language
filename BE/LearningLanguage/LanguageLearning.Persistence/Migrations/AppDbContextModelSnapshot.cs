@@ -74,6 +74,35 @@ namespace LanguageLearning.Persistence.Migrations
                     b.ToTable("Flashcard", (string)null);
                 });
 
+            modelBuilder.Entity("Flashcard.Domain.Entities.FlashcardProgress", b =>
+                {
+                    b.Property<int>("UserFlashcardProgressId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("UserFlashcardProgressId"));
+
+                    b.Property<int>("FlashcardId")
+                        .HasColumnType("integer");
+
+                    b.Property<bool>("IsLearned")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.Property<bool>("IsStared")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(false);
+
+                    b.HasKey("UserFlashcardProgressId");
+
+                    b.HasIndex("FlashcardId")
+                        .IsUnique();
+
+                    b.ToTable("FlashcardProgress", (string)null);
+                });
+
             modelBuilder.Entity("Flashcard.Domain.Entities.FlashcardSet", b =>
                 {
                     b.Property<int>("FlashcardSetId")
@@ -287,6 +316,17 @@ namespace LanguageLearning.Persistence.Migrations
                     b.Navigation("FlashcardSet");
                 });
 
+            modelBuilder.Entity("Flashcard.Domain.Entities.FlashcardProgress", b =>
+                {
+                    b.HasOne("Flashcard.Domain.Entities.Flashcard", "Flashcard")
+                        .WithOne("UserFlashcardProgress")
+                        .HasForeignKey("Flashcard.Domain.Entities.FlashcardProgress", "FlashcardId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Flashcard");
+                });
+
             modelBuilder.Entity("Identity.Domain.Entities.AccountRole", b =>
                 {
                     b.HasOne("Identity.Domain.Entities.Account", "Account")
@@ -334,6 +374,12 @@ namespace LanguageLearning.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Account");
+                });
+
+            modelBuilder.Entity("Flashcard.Domain.Entities.Flashcard", b =>
+                {
+                    b.Navigation("UserFlashcardProgress")
+                        .IsRequired();
                 });
 
             modelBuilder.Entity("Flashcard.Domain.Entities.FlashcardSet", b =>

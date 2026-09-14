@@ -23,7 +23,7 @@ namespace LanguageLearning.Persistence.Persistence
         public virtual DbSet<Language> Languages { get; set; }
         public virtual DbSet<FlashcardSet> FlashcardSets { get; set; }
         public virtual DbSet<Flashcard.Domain.Entities.Flashcard> Flashcards { get; set; }
-
+        public virtual DbSet<FlashcardProgress> FlashcardProgresses { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfiguration(new UserConfiguration());
@@ -36,6 +36,7 @@ namespace LanguageLearning.Persistence.Persistence
             modelBuilder.ApplyConfiguration(new LanguageConfiguration());
             modelBuilder.ApplyConfiguration(new FlashcardSetConfiguration());
             modelBuilder.ApplyConfiguration(new FlashcardConfiguration());
+            modelBuilder.ApplyConfiguration(new FlashcardProgressConfiguration());
         }
 
     }
