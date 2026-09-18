@@ -72,7 +72,7 @@ namespace Flashcard.Infractructure.Repositories
                         LearnedFlashcards = g.Count(x => x.fp.IsLearned),
                         NotLearnedFlashcards = g.Count(x => !x.fp.IsLearned),
                         StartedFlashcards = g.Count(x => x.fp.IsStared),
-                    })
+                    }).AsNoTracking()
                     .ToListAsync();
 
                 if (listProgress.Any())
