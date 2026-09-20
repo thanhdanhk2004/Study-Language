@@ -1,7 +1,4 @@
 ﻿using Flashcard.Domain.Enums;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Flashcard.Domain.Entities
 {
@@ -12,7 +9,6 @@ namespace Flashcard.Domain.Entities
         public string? Mean { get; set; }
         public string? Example { get; set; }
         public string? Image { get; set; }
-        public string? Transcription { get; set; }
         public int FlashcardSetId { get; set; }
         public DateTime CreatedDate { get; set; }
         public DateTime UpdatedDate { get; set; }

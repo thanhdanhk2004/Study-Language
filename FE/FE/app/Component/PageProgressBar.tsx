@@ -5,10 +5,16 @@ import { Suspense, useEffect, useState } from "react";
 import { usePathname, useSearchParams } from "next/navigation";
 
 const NAV_START_EVENT = "nav-progress-start";
+const NAV_STOP_EVENT = "nav-progress-stop";
 
-// call this right before router.push/replace to show the loading overlay
+// call this right before router.push/replace, or before an async action, to show the loading overlay
 export function startPageLoading() {
     window.dispatchEvent(new Event(NAV_START_EVENT));
+}
+
+// call this once an async action (e.g. an API call) finishes to hide a manually started overlay
+export function stopPageLoading() {
+    window.dispatchEvent(new Event(NAV_STOP_EVENT));
 }
 
 function PageLoadingOverlay() {
@@ -23,11 +29,18 @@ function PageLoadingOverlay() {
             setVisible(true);
         }
 
+        function stop() {
+            setVisible(false);
+            setFadingOut(false);
+        }
+
         window.addEventListener(NAV_START_EVENT, start);
+        window.addEventListener(NAV_STOP_EVENT, stop);
         // browser back/forward navigation
         window.addEventListener("popstate", start);
         return () => {
             window.removeEventListener(NAV_START_EVENT, start);
+            window.removeEventListener(NAV_STOP_EVENT, stop);
             window.removeEventListener("popstate", start);
         };
     }, []);

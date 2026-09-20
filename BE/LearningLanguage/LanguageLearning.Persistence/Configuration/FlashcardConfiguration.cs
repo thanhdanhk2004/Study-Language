@@ -1,10 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using Flashcard.Domain.Entities;
-using Microsoft.EntityFrameworkCore.Metadata.Builders;
+﻿using Flashcard.Domain.Entities;
 using Flashcard.Domain.Enums;
+using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore.Metadata.Builders;
 
 namespace LanguageLearning.Persistence.Configuration
 {
@@ -17,7 +14,6 @@ namespace LanguageLearning.Persistence.Configuration
             builder.Property(f => f.Vobcabulary).IsRequired();
             builder.Property(f => f.Mean).IsRequired();
             builder.Property(f => f.Image).HasMaxLength(255);
-            builder.Property(f => f.Transcription).HasMaxLength(255);
             builder.Property(f => f.StatusFlashcard).HasDefaultValue(StatusFlashcard.Draft);
             builder.Property(f => f.CreatedDate).HasDefaultValueSql("NOW()");
             builder.Property(f => f.UpdatedDate).HasDefaultValueSql("NOW()");

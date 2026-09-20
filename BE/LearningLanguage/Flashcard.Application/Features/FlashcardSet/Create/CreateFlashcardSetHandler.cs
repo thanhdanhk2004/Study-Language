@@ -5,7 +5,7 @@ using SharedKernel.Result;
 
 namespace Flashcard.Application.Features.FlashcardSet.Create
 {
-    public class CreateFlashcardSetHandler : IRequestHandler<CreateFlashcarSetCommand, Result>
+    public class CreateFlashcardSetHandler : IRequestHandler<CreateFlashcarSetCommand, ResultBase<int>>
     {
         private readonly IFlashcardsetRepository _flashcardSetRepository;
         public CreateFlashcardSetHandler(IFlashcardsetRepository flashcardSetRepository)
@@ -13,7 +13,7 @@ namespace Flashcard.Application.Features.FlashcardSet.Create
             _flashcardSetRepository = flashcardSetRepository;
         }
 
-        public async Task<Result> Handle(CreateFlashcarSetCommand request, CancellationToken cancellationToken)
+        public async Task<ResultBase<int>> Handle(CreateFlashcarSetCommand request, CancellationToken cancellationToken)
         {
             var flashcardSet = new Flashcard.Domain.Entities.FlashcardSet
             {
@@ -22,10 +22,10 @@ namespace Flashcard.Application.Features.FlashcardSet.Create
                 LanguageID = request.Language,
                 UserId = request.UserID,
             };
-            var result = await _flashcardSetRepository.CreateFlashcardSetAsync(flashcardSet);
-            return result
-                    ? Result.Success()
-                    : Result.Failure(new Error("Failed to create flashcard set."));
+            int result = await _flashcardSetRepository.CreateFlashcardSetAsync(flashcardSet);
+            return result > 0
+                    ? ResultBase<int>.Success(flashcardSet.FlashcardSetId)
+                    : ResultBase<int>.Failure(new Error("Failed to create flashcard set."));
         }
     }
 }

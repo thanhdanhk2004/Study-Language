@@ -12,7 +12,7 @@ namespace Flashcard.Infractructure.Repositories
         {
             _context = context;
         }
-        public async Task<bool> CreateFlashcardSetAsync(FlashcardSet flashcardSet)
+        public async Task<int> CreateFlashcardSetAsync(FlashcardSet flashcardSet)
         {
             if (flashcardSet == null)
             {
@@ -20,7 +20,7 @@ namespace Flashcard.Infractructure.Repositories
             }
             _context.FlashcardSets.Add(flashcardSet);
             await _context.SaveChangesAsync();
-            return true;
+            return flashcardSet.FlashcardSetId;
         }
 
         public async Task<bool> DeleteFlashcardSetAsync(int flashcardSetId)
@@ -46,6 +46,7 @@ namespace Flashcard.Infractructure.Repositories
                 throw new ArgumentException("User ID must be greater than zero.", nameof(userId));
             }
             var listFlashcardsets = await _context.FlashcardSets.Where(f => f.UserId == userId)
+                .OrderBy(f => f.FlashcardSetId)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
                 .ToListAsync();

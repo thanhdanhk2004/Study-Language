@@ -1,9 +1,6 @@
 ﻿using Flashcard.Domain.IRepositories;
 using MediatR;
 using SharedKernel.Result;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Flashcard.Application.Features.FlashcardSet.Get
 {
@@ -26,11 +23,12 @@ namespace Flashcard.Application.Features.FlashcardSet.Get
                 {
                     FlashcardSetId = flashcardSet.FlashcardSetId,
                     FlashcardSetName = flashcardSet.FlashcardSetName,
-                    FlashcardSetDescription = flashcardSet.FlashcardSetDescription
+                    FlashcardSetDescription = flashcardSet.FlashcardSetDescription,
+                    FlashcardStatus = flashcardSet.StatusFlashcard == 0 ? "Draft" : "Published"
                 };
                 return ResultBase<GetFlashcardSetResponse>.Success(response);
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 return ResultBase<GetFlashcardSetResponse>.Failure(new Error("FlashcardSetQueryHandler.Handle", ex.Message));
             }

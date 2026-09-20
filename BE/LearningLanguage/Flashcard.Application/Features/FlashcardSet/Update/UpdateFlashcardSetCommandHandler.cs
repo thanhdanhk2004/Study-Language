@@ -1,9 +1,6 @@
 ﻿using Flashcard.Domain.IRepositories;
 using MediatR;
 using SharedKernel.Result;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Flashcard.Application.Features.FlashcardSet.Update
 {
@@ -23,9 +20,11 @@ namespace Flashcard.Application.Features.FlashcardSet.Update
                 var flashcardSet = await _flashcardSetRepository.GetFlashcardSetAsync(request.FlashcardSetId);
                 if (flashcardSet == null)
                     return Result.Failure(new Error("FlashcardSet not found"));
-                flashcardSet.FlashcardSetName = request.Name;
-                flashcardSet.FlashcardSetDescription = request.Description;
                 flashcardSet.UpdatedDate = DateTime.UtcNow;
+
+                flashcardSet.FlashcardSetName = request.Name != null ? request.Name : flashcardSet.FlashcardSetName;
+                flashcardSet.FlashcardSetDescription = request.Description != null ? request.Description : flashcardSet.FlashcardSetDescription;
+                flashcardSet.StatusFlashcard = request.Status == "published" ? Domain.Enums.StatusFlashcard.Published : Domain.Enums.StatusFlashcard.Draft;
                 await _flashcardSetRepository.UpdateFlashcardSetAsync(flashcardSet);
                 return Result.Success();
             }

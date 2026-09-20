@@ -1,7 +1,4 @@
 ﻿using Microsoft.Extensions.DependencyInjection;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace Flashcard.Infractructure
 {
@@ -11,6 +8,7 @@ namespace Flashcard.Infractructure
         {
             services.AddScoped<Domain.IRepositories.IFlashcardsetRepository, Repositories.FlashcardSetRepository>();
             services.AddScoped<Domain.IRepositories.IFlashcardRepository, Repositories.FlashcardRepository>();
+            services.AddScoped<Domain.IRepositories.IFlashcardProgressRepository, Repositories.FlashcardProgressRepository>();
             return services;
         }
     }

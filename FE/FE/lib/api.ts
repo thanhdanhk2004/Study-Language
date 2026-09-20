@@ -17,7 +17,12 @@ export const endpoints = {
     'updateProfile': `${API_BASE_URL}/profile`,
     'createFlashcardSet': `${API_BASE_URL}/flashcard-set`,
     'getFlashcardSets': `${API_BASE_URL}/flashcard-sets`,
-    'getLanguages': `${API_BASE_URL}/language`
+    'getFlashcardSet': (flashcardSetId: string | number) => `${API_BASE_URL}/flashcard-set/${flashcardSetId}`,
+    'updateFlashcardSet': (flashcardSetId: string | number) => `${API_BASE_URL}/flashcard-set/${flashcardSetId}`,
+    'getLanguages': `${API_BASE_URL}/language`,
+    'createFlashcard': `${API_BASE_URL}/flashcard`,
+    'updateFlashcard': `${API_BASE_URL}/flashcard`,
+    'getListFlashcard': (flashcardSetId: string | number) => `${API_BASE_URL}/flashcards/${flashcardSetId}`,
 }
 
 // Backend keeps the refresh token in an HttpOnly cookie; it only ever returns the access token in the body.

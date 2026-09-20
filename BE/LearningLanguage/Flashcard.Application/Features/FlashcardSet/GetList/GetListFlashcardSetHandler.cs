@@ -30,6 +30,7 @@ namespace Flashcard.Application.Features.FlashcardSet.GetList
                         FlashcardSetId = f.FlashcardSetId,
                         FlashcardSetName = f.FlashcardSetName,
                         FlashcardSetDescription = f.FlashcardSetDescription,
+                        FlashcardSetStatus = f.StatusFlashcard == 0 ? "Draft" : "Published"
                     }).ToList();
                 }
 

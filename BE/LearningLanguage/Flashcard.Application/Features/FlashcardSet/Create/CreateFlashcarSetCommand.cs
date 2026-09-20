@@ -3,7 +3,7 @@ using SharedKernel.Result;
 
 namespace Flashcard.Application.Features.FlashcardSet.Create
 {
-    public class CreateFlashcarSetCommand : IRequest<Result>
+    public class CreateFlashcarSetCommand : IRequest<ResultBase<int>>
     {
         public int UserID { get; set; }
         public string Name { get; set; } = string.Empty;

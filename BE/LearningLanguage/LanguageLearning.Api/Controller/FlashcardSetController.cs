@@ -66,7 +66,7 @@ namespace LanguageLearning.Api.Controller
             return Ok(result);
         }
 
-        [HttpPut]
+        [HttpPatch]
         [Authorize]
         [Route("/flashcard-set/{flashcardSetId}")]
         public async Task<IActionResult> UpdateFlashcardSet(int flashcardSetId, [FromBody] UpdateFlashcardSetCommand command)

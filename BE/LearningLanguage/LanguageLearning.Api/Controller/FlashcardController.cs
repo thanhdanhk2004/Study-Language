@@ -5,7 +5,6 @@ using Flashcard.Application.Features.Flashcards.GetList;
 using Flashcard.Application.Features.Flashcards.Update;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
-using Microsoft.AspNetCore.Http;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
 

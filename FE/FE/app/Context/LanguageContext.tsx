@@ -163,9 +163,31 @@ type TranslationValue = {
         tipsBody: string;
         back: string;
         saveAndContinue: string;
+        saving: string;
+        draftSaving: string;
+        draftSaved: string;
+        draftError: string;
         deleteCard: string;
         addImage: string;
+        removeImage: string;
+        imageUploadError: string;
         emptyPreview: string;
+        publishSuccessTitle: string;
+        publishSuccessMessage: string;
+        continueButton: string;
+        editNameTitle: string;
+        editDescriptionTitle: string;
+        updateButton: string;
+        cancelButton: string;
+        updateSetError: string;
+    };
+    flashcardSetDetail: {
+        loading: string;
+        loadError: string;
+        backToDashboard: string;
+        wordsTitle: string;
+        noWords: string;
+        exampleSectionLabel: string;
     };
 };
 
@@ -322,9 +344,31 @@ const translations: Record<Language, TranslationValue> = {
             tipsBody: "Bạn có thể kéo thả để sắp xếp lại thẻ và giờ đây có thể thêm ví dụ cụ thể.",
             back: "Quay lại",
             saveAndContinue: "Lưu & Tiếp tục",
+            saving: "Đang lưu...",
+            draftSaving: "Đang lưu nháp...",
+            draftSaved: "Đã lưu nháp",
+            draftError: "Không thể lưu nháp",
             deleteCard: "Xóa thẻ",
             addImage: "Thêm hình ảnh",
+            removeImage: "Xóa hình ảnh",
+            imageUploadError: "Không thể tải lên hình ảnh.",
             emptyPreview: "Nhập nội dung để xem trước thẻ.",
+            publishSuccessTitle: "Thành công!",
+            publishSuccessMessage: "Bộ thẻ ghi nhớ của bạn đã được lưu và xuất bản.",
+            continueButton: "Tiếp tục",
+            editNameTitle: "Chỉnh sửa tên bộ thẻ",
+            editDescriptionTitle: "Chỉnh sửa mô tả",
+            updateButton: "Cập nhật",
+            cancelButton: "Hủy",
+            updateSetError: "Không thể cập nhật bộ thẻ.",
+        },
+        flashcardSetDetail: {
+            loading: "Đang tải bộ thẻ...",
+            loadError: "Không thể tải bộ thẻ này.",
+            backToDashboard: "Quay lại trang chính",
+            wordsTitle: "Từ vựng",
+            noWords: "Bộ thẻ này chưa có từ nào.",
+            exampleSectionLabel: "Ví dụ",
         },
     },
     en: {
@@ -479,9 +523,31 @@ const translations: Record<Language, TranslationValue> = {
             tipsBody: "You can drag and drop to reorder cards and you can now add specific examples.",
             back: "Back",
             saveAndContinue: "Save & Continue",
+            saving: "Saving...",
+            draftSaving: "Saving draft...",
+            draftSaved: "Draft saved",
+            draftError: "Failed to save draft",
             deleteCard: "Delete card",
             addImage: "Add image",
+            removeImage: "Remove image",
+            imageUploadError: "Failed to upload image.",
             emptyPreview: "Enter card content to see a preview.",
+            publishSuccessTitle: "Success!",
+            publishSuccessMessage: "Your flashcard set has been saved and published.",
+            continueButton: "Continue",
+            editNameTitle: "Edit set name",
+            editDescriptionTitle: "Edit description",
+            updateButton: "Update",
+            cancelButton: "Cancel",
+            updateSetError: "Unable to update the flashcard set.",
+        },
+        flashcardSetDetail: {
+            loading: "Loading flashcard set...",
+            loadError: "Unable to load this flashcard set.",
+            backToDashboard: "Back to dashboard",
+            wordsTitle: "Words",
+            noWords: "This set doesn't have any words yet.",
+            exampleSectionLabel: "Example",
         },
     },
 };

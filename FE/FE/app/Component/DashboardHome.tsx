@@ -15,13 +15,15 @@ import {
     Upload,
     type LucideIcon,
 } from "lucide-react";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useRouter } from "next/navigation";
 import { useLanguage } from "../Context/LanguageContext";
 import CreateFlashcardModal from "./CreateFlashcardModal";
 import Pagination from "./Pagination";
 import { useAuth } from "../Context/AuthContext";
 import { authApis, endpoints } from "../../lib/api";
+import { startPageLoading } from "./PageProgressBar";
+
 
 type ProfileApiResponse = {
     value?: {
@@ -34,6 +36,7 @@ type FlashcardSet = {
     id?: number;
     flashcardSetName?: string;
     flashcardSetDescription?: string;
+    flashcardSetStatus?: string;
     cardsCount?: number;
     totalCards?: number;
     wordCount?: number;
@@ -67,6 +70,7 @@ export default function DashboardHome() {
     const [flashcardSets, setFlashcardSets] = useState<FlashcardSet[]>([]);
     const [totalItems, setTotalItems] = useState(0);
     const [currentPage, setCurrentPage] = useState(1);
+    const createdSetIdRef = useRef<number | null>(null);
 
     const totalPages = Math.max(1, Math.ceil(totalItems / FLASHCARD_SETS_PAGE_SIZE));
 
@@ -133,10 +137,18 @@ export default function DashboardHome() {
                     isOpen={isCreateModalOpen}
                     onClose={() => setIsCreateModalOpen(false)}
                     onCreate={async (data) => {
-                        await authApis().post(endpoints.createFlashcardSet, data);
-                        sessionStorage.setItem("pendingFlashcardSet", JSON.stringify(data));
+                        const response = await authApis().post<{ value?: number }>(endpoints.createFlashcardSet, data);
+                        createdSetIdRef.current = response.data?.value ?? null;
                     }}
-                    onSuccess={() => router.push("/flashcard-sets/new")}
+                    onSuccess={() => {
+                        if (createdSetIdRef.current !== null) {
+                            if (typeof window !== "undefined") {
+                                sessionStorage.setItem("newFlashcardSetId", String(createdSetIdRef.current));
+                            }
+                            startPageLoading();
+                            router.push("/flashcard-sets/new");
+                        }
+                    }}
                 />
 
                 <section className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
@@ -154,18 +166,30 @@ export default function DashboardHome() {
                                 {flashcardSets.map((set, index) => {
                                     const { icon: Icon, iconClass } = SET_ICONS[index % SET_ICONS.length];
                                     const name = set.flashcardSetName || "Untitled set";
+                                    const status = set.flashcardSetStatus ?? "unknown";
                                     const cardsCount = set.cardsCount ?? set.totalCards ?? set.wordCount;
                                     const meta = set.flashcardSetDescription || (cardsCount !== undefined ? t.dashboard.cardsCountLabel.replace("{count}", String(cardsCount)) : "");
+                                    const setId = set.flashcardSetId ?? set.id;
+                                    const isDraft = status?.toLowerCase() === "draft";
                                     return (
                                         <article
-                                            key={set.flashcardSetId ?? set.id ?? `${name}-${index}`}
+                                            key={setId ?? `${name}-${index}`}
+                                            onClick={() => {
+                                                if (setId === undefined) return;
+                                                startPageLoading();
+                                                if (isDraft) {
+                                                    router.push(`/flashcard-sets/edit/${setId}`);
+                                                } else {
+                                                    router.push(`/flashcard-sets/edit/${setId}`);
+                                                }
+                                            }}
                                             className="group flex cursor-pointer items-start gap-3 rounded-lg border border-slate-100 bg-white p-3 transition-colors hover:border-blue-200 hover:bg-blue-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/10"
                                         >
                                             <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-white transition-transform group-hover:scale-105 ${iconClass}`}>
                                                 <Icon size={18} />
                                             </span>
                                             <div className="min-w-0">
-                                                <h3 className="truncate text-sm font-medium">{name}</h3>
+                                                <h3 className="truncate text-sm font-medium">{name} {isDraft ? "(Draft)" : ""}</h3>
                                                 {meta ? <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{meta}</p> : null}
                                             </div>
                                         </article>
@@ -173,6 +197,7 @@ export default function DashboardHome() {
                                 })}
                             </div>
                         ) : (
+
                             <p className="mt-3 text-center text-sm text-slate-500 dark:text-slate-400">{t.dashboard.noFlashcardSets}</p>
                         )}
 
