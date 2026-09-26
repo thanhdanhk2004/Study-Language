@@ -189,6 +189,31 @@ type TranslationValue = {
         noWords: string;
         exampleSectionLabel: string;
     };
+    flashcardStudy: {
+        loadError: string;
+        backToDashboard: string;
+        studyModeTab: string;
+        allCardsTab: string;
+        allCategories: string;
+        hideMastered: string;
+        shuffle: string;
+        clickToReveal: string;
+        iKnowThis: string;
+        resetProgress: string;
+        previous: string;
+        next: string;
+        markCardStar: string;
+        cardStarred: string;
+        starError: string;
+        cardOfLabel: string;
+        statsTitle: string;
+        totalCards: string;
+        mastered: string;
+        inProgress: string;
+        notStarted: string;
+        emptyState: string;
+        allMasteredState: string;
+    };
 };
 
 const translations: Record<Language, TranslationValue> = {
@@ -370,6 +395,31 @@ const translations: Record<Language, TranslationValue> = {
             noWords: "Bộ thẻ này chưa có từ nào.",
             exampleSectionLabel: "Ví dụ",
         },
+        flashcardStudy: {
+            loadError: "Không thể tải bộ thẻ này.",
+            backToDashboard: "Quay lại trang chính",
+            studyModeTab: "Chế độ học",
+            allCardsTab: "Tất cả thẻ",
+            allCategories: "Tất cả danh mục",
+            hideMastered: "Ẩn thẻ đã thuộc",
+            shuffle: "Xáo trộn",
+            clickToReveal: "Nhấn để xem đáp án",
+            iKnowThis: "Tôi đã biết",
+            resetProgress: "Đặt lại tiến độ",
+            previous: "Trước",
+            next: "Sau",
+            markCardStar: "Đánh dấu sao thẻ này",
+            cardStarred: "Thẻ đã được đánh dấu sao",
+            starError: "Không thể đánh dấu sao thẻ này. Vui lòng thử lại.",
+            cardOfLabel: "Thẻ {current} / {total}",
+            statsTitle: "Thống kê học tập",
+            totalCards: "Tổng số thẻ",
+            mastered: "Đã thuộc",
+            inProgress: "Đang học",
+            notStarted: "Chưa học",
+            emptyState: "Bộ thẻ này chưa có thẻ nào.",
+            allMasteredState: "Bạn đã thuộc tất cả các thẻ trong bộ này!",
+        },
     },
     en: {
         header: {
@@ -548,6 +598,31 @@ const translations: Record<Language, TranslationValue> = {
             wordsTitle: "Words",
             noWords: "This set doesn't have any words yet.",
             exampleSectionLabel: "Example",
+        },
+        flashcardStudy: {
+            loadError: "Unable to load this flashcard set.",
+            backToDashboard: "Back to dashboard",
+            studyModeTab: "Study Mode",
+            allCardsTab: "All Cards",
+            allCategories: "All Categories",
+            hideMastered: "Hide Mastered",
+            shuffle: "Shuffle",
+            clickToReveal: "Click to reveal answer",
+            iKnowThis: "I Know This",
+            resetProgress: "Reset Progress",
+            previous: "Previous",
+            next: "Next",
+            markCardStar: "Star this card",
+            cardStarred: "Card starred",
+            starError: "Could not star this card. Please try again.",
+            cardOfLabel: "Card {current} of {total}",
+            statsTitle: "Study Statistics",
+            totalCards: "Total Cards",
+            mastered: "Mastered",
+            inProgress: "In Progress",
+            notStarted: "Not Started",
+            emptyState: "This set doesn't have any cards yet.",
+            allMasteredState: "You've mastered every card in this set!",
         },
     },
 };

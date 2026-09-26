@@ -9,7 +9,7 @@ type AppShellProps = {
     children: ReactNode;
 };
 
-const AUTO_COLLAPSE_ROUTES = ["/flashcard-sets/new", "/flashcard-sets/edit"];
+const AUTO_COLLAPSE_ROUTES = ["/flashcard-sets/new", "/flashcard-sets/edit", "/flashcard-set/"];
 
 export default function AppShell({ children }: AppShellProps) {
     const [collapsed, setCollapsed] = useState(false);

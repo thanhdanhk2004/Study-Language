@@ -180,7 +180,7 @@ export default function DashboardHome() {
                                                 if (isDraft) {
                                                     router.push(`/flashcard-sets/edit/${setId}`);
                                                 } else {
-                                                    router.push(`/flashcard-sets/edit/${setId}`);
+                                                    router.push(`/flashcard-set/${setId}`);
                                                 }
                                             }}
                                             className="group flex cursor-pointer items-start gap-3 rounded-lg border border-slate-100 bg-white p-3 transition-colors hover:border-blue-200 hover:bg-blue-50 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/10"

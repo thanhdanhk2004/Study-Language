@@ -739,7 +739,7 @@ export default function AddFlashcardWords() {
                                 type="button"
                                 onClick={() => {
                                     startPageLoading();
-                                    router.push("/");
+                                    router.push(`/flashcard-set/${flashcardSetId}`);
                                 }}
                                 className="mt-5 inline-flex w-full items-center justify-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
                             >
