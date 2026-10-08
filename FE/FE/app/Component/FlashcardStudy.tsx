@@ -233,10 +233,10 @@ export default function FlashcardStudy() {
                 return;
             }
 
-            if (event.key === ">" || (event.shiftKey && event.code === "Period")) {
+            if (event.key === "ArrowRight") {
                 event.preventDefault();
                 handleNextCard();
-            } else if (event.key === "<" || (event.shiftKey && event.code === "Comma")) {
+            } else if (event.key === "ArrowLeft") {
                 event.preventDefault();
                 handlePreviousCard();
             }

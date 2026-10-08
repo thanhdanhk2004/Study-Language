@@ -1,10 +1,12 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
+﻿using MediatR;
+using SharedKernel.Result;
 
 namespace Flashcard.Application.Features.FlashcardProgress.Update
 {
-    internal class UpdateFlashcardProgressComman
+    public class UpdateFlashcardProgressCommand : IRequest<Result>
     {
+        public int FlashcardId { get; set; }
+        public bool IsLearned { get; set; }
+        public bool IsStared { get; set; }
     }
 }
