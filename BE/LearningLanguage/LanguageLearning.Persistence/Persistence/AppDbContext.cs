@@ -3,6 +3,7 @@ using Identity.Domain.Entities;
 using Identity.Infractructure.Configuration;
 using LanguageLearning.Persistence.Configuration;
 using Microsoft.EntityFrameworkCore;
+using PracticeTest.Domain.Entities;
 using SharedKernel.Entities;
 using User.Domain.Entities;
 
@@ -24,6 +25,11 @@ namespace LanguageLearning.Persistence.Persistence
         public virtual DbSet<FlashcardSet> FlashcardSets { get; set; }
         public virtual DbSet<Flashcard.Domain.Entities.Flashcard> Flashcards { get; set; }
         public virtual DbSet<FlashcardProgress> FlashcardProgresses { get; set; }
+        public virtual DbSet<Exams> Exams { get; set; }
+        public virtual DbSet<ExamTemplates> ExamTemplates { get; set; }
+        public virtual DbSet<MediaQuestion> MediaQuestions { get; set; }
+        public virtual DbSet<Question> Questions { get; set; }
+        public virtual DbSet<SectionTemplate> SectionTemplates { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfiguration(new UserConfiguration());
@@ -37,6 +43,11 @@ namespace LanguageLearning.Persistence.Persistence
             modelBuilder.ApplyConfiguration(new FlashcardSetConfiguration());
             modelBuilder.ApplyConfiguration(new FlashcardConfiguration());
             modelBuilder.ApplyConfiguration(new FlashcardProgressConfiguration());
+            modelBuilder.ApplyConfiguration(new ExamConfiguration());
+            modelBuilder.ApplyConfiguration(new ExamTemplateConfiguration());
+            modelBuilder.ApplyConfiguration(new QuestionConfiguration());
+            modelBuilder.ApplyConfiguration(new MediaQuestionConfiguration());
+            modelBuilder.ApplyConfiguration(new SectionTemplateConfiguration());
         }
 
     }
