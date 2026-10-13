@@ -13,6 +13,7 @@ namespace PracticeTest.Domain.Entities
         public ExamTemplates ExamTemplates { get; set; }
         public int ExamTemplateID { get; set; }
         public List<Question> Questions { get; set; }
+        public int UserID { get; set; }
 
     }
 }

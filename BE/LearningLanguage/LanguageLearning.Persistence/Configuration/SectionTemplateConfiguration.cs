@@ -16,6 +16,7 @@ namespace LanguageLearning.Persistence.Configuration
             builder.Property(st => st.Name).IsRequired();
             builder.Property(st => st.Position).IsRequired();
             builder.Property(st => st.QuestionCount).IsRequired();
+            builder.Property(st => st.UserID).IsRequired();
 
             builder.HasOne(st => st.ExamTemplates)
                 .WithMany(et => et.SectionTemplates)

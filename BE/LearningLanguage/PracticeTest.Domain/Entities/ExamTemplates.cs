@@ -15,6 +15,8 @@ namespace PracticeTest.Domain.Entities
         public int ExamID {  get; set; }
         public Exams Exam {  get; set; }
         public List<SectionTemplate> SectionTemplates { get; set; }
+
+        public int UserID { get; set; }
     }
 
 }

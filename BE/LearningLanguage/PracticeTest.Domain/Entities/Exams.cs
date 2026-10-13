@@ -12,6 +12,5 @@ namespace PracticeTest.Domain.Entities
         public bool IsActive {  get; set; }
         public int LanguageId { get; set; }
         public List<ExamTemplates> examTemplates { get; set; }
-
     }
 }

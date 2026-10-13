@@ -11,4 +11,8 @@
     <ProjectReference Include="..\PracticeTestA.Application\PracticeTestA.Application.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <Folder Include="Repositories\" />
+  </ItemGroup>
+
 </Project>

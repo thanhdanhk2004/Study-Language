@@ -17,6 +17,7 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.IdentityModel.Tokens;
+using PracticeTest.Infractructure;
 using System.Text;
 using User.Application;
 using User.Application.Features.Login;
@@ -48,6 +49,7 @@ builder.Services.AddIdentityInfrastructure();
 builder.Services.AddUserInfrastructure();
 builder.Services.AddFlashcardInfrastructure();
 builder.Services.AddLanguageDependency();
+builder.Services.PracticeTestInfrastructure();
 builder.Services.AddMediatR(cfg =>
 {
     cfg.RegisterServicesFromAssembly(typeof(LoginCommand).Assembly);
