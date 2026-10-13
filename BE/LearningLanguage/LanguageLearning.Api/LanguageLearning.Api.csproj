@@ -35,6 +35,7 @@
     <ProjectReference Include="..\Flashcard.Infractructure\Flashcard.Infractructure.csproj" />
     <ProjectReference Include="..\Identity.Infractructure\Identity.Infractructure.csproj" />
     <ProjectReference Include="..\LanguageLearning.Persistence\LanguageLearning.Persistence.csproj" />
+    <ProjectReference Include="..\PracticeTest.Infractructure\PracticeTest.Infractructure.csproj" />
     <ProjectReference Include="..\User.Application\User.Application.csproj" />
     <ProjectReference Include="..\User.Infractructure\User.Infractructure.csproj" />
   </ItemGroup>
