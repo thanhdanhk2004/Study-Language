@@ -13,5 +13,7 @@ namespace Flashcard.Application.Features.Flashcards.GetList
         public string Meaning { get; set; } = string.Empty;
         public string Example { get; set; } = string.Empty;
         public string Image { get; set; } = string.Empty;
+        public bool IsLearned { get; set; }
+        public bool IsStared { get; set; }
     }
 }

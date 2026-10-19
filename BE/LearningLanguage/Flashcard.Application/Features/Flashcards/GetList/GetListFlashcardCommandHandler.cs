@@ -30,7 +30,9 @@ namespace Flashcard.Application.Features.Flashcards.GetList
                     Vobcabulary = f.Vobcabulary,
                     Meaning = f.Mean,
                     Example = f.Example,
-                    Image = f.Image
+                    Image = f.Image,
+                    IsLearned = f.UserFlashcardProgress?.IsLearned ?? false,
+                    IsStared = f.UserFlashcardProgress?.IsStared ?? false
                 }).ToList();
                 return ResultBase<List<GetListResponseCommand>>.Success(listFlashcardResponse);
             }

@@ -3,6 +3,7 @@ using Flashcard.Application.Features.Flashcards.Delete;
 using Flashcard.Application.Features.Flashcards.Get;
 using Flashcard.Application.Features.Flashcards.GetList;
 using Flashcard.Application.Features.Flashcards.Update;
+using Flashcard.Application.Features.FlashcardProgress.Update;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -87,6 +88,20 @@ namespace LanguageLearning.Api.Controller
 
             if (string.IsNullOrEmpty(userId))
                 return Unauthorized();
+            var result = await _mediator.Send(command);
+            return Ok(result);
+        }
+
+        [HttpPut]
+        [Route("/flashcard/{flashcardId}/progress")]
+        [Authorize]
+        public async Task<IActionResult> UpdateFlashcardProgress(int flashcardId, [FromBody] UpdateFlashcardProgressCommand command)
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+
+            if (string.IsNullOrEmpty(userId))
+                return Unauthorized();
+            command.FlashcardId = flashcardId;
             var result = await _mediator.Send(command);
             return Ok(result);
         }

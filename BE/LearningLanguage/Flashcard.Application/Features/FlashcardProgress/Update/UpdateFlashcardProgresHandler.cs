@@ -21,10 +21,18 @@ namespace Flashcard.Application.Features.FlashcardProgress.Update
                 }
 
                 var flashcardProgress = await _flashcardProgressRepository.GetFlashcardProgressByFlashcardIdAsync(request.FlashcardId);
-                if (flashcardProgress != null)
+                if (flashcardProgress == null)
                 {
-                    flashcardProgress.IsLearned = request.IsLearned;
-                    flashcardProgress.IsStared = request.IsStared;
+                    return Result.Failure(new Error("UpdateFlashcardProgressHandler.Handle", "Flashcard progress not found"));
+                }
+
+                if (request.IsLearned.HasValue)
+                {
+                    flashcardProgress.IsLearned = request.IsLearned.Value;
+                }
+                if (request.IsStared.HasValue)
+                {
+                    flashcardProgress.IsStared = request.IsStared.Value;
                 }
 
                 bool isUpdated = await _flashcardProgressRepository.UpdateFlashcardProgressAsync(flashcardProgress);

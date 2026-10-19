@@ -10,6 +10,11 @@
     <Project Path="Identity.Domain/Identity.Domain.csproj" Id="5f6e5052-f699-4f86-aae1-4f0de9806b6e" />
     <Project Path="Identity.Infractructure/Identity.Infractructure.csproj" Id="79167c2c-cf33-470f-9b64-e8826946f04f" />
   </Folder>
+  <Folder Name="/Modules/PracticeTest/">
+    <Project Path="PracticeTest.Domain/PracticeTest.Domain.csproj" />
+    <Project Path="PracticeTest.Infractructure/PracticeTest.Infractructure.csproj" />
+    <Project Path="PracticeTestA.Application/PracticeTestA.Application.csproj" />
+  </Folder>
   <Folder Name="/Modules/User/">
     <Project Path="User.Application/User.Application.csproj" Id="ba653c63-1224-4943-a74d-1cdbed6c5545" />
     <Project Path="User.Domain/User.Domain.csproj" Id="8fa83f98-c147-484f-a605-b929f798b89d" />

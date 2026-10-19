@@ -6,7 +6,7 @@ namespace Flashcard.Application.Features.FlashcardProgress.Update
     public class UpdateFlashcardProgressCommand : IRequest<Result>
     {
         public int FlashcardId { get; set; }
-        public bool IsLearned { get; set; }
-        public bool IsStared { get; set; }
+        public bool? IsLearned { get; set; }
+        public bool? IsStared { get; set; }
     }
 }

@@ -60,7 +60,13 @@ namespace Flashcard.Infractructure.Repositories
                 {
                     throw new ArgumentException("Flashcard Set ID must be greater than zero.", nameof(flashcardSetId));
                 }
-                Dictionary<string, int> dicFlashcardProgress = new Dictionary<string, int>();
+                Dictionary<string, int> dicFlashcardProgress = new Dictionary<string, int>
+                {
+                    ["TotalFlashcards"] = 0,
+                    ["TotalLearnedFlashcards"] = 0,
+                    ["TotalUnlearnedFlashcards"] = 0,
+                    ["TotalStartedFlashcards"] = 0,
+                };
 
                 var listProgress = await _context.FlashcardSets.Join(_context.Flashcards, fs => fs.FlashcardSetId, f => f.FlashcardSetId, (fs, f) => new { fs, f })
                     .Join(_context.FlashcardProgresses, ff => ff.f.FlashcardId, fp => fp.FlashcardId, (ff, fp) => new { ff.fs, ff.f, fp })
@@ -79,9 +85,9 @@ namespace Flashcard.Infractructure.Repositories
                 {
                     var progress = listProgress.First();
                     dicFlashcardProgress["TotalFlashcards"] = progress.TotalFlashcards;
-                    dicFlashcardProgress["LearnedFlashcards"] = progress.LearnedFlashcards;
-                    dicFlashcardProgress["NotLearnedFlashcards"] = progress.NotLearnedFlashcards;
-                    dicFlashcardProgress["StartedFlashcards"] = progress.StartedFlashcards;
+                    dicFlashcardProgress["TotalLearnedFlashcards"] = progress.LearnedFlashcards;
+                    dicFlashcardProgress["TotalUnlearnedFlashcards"] = progress.NotLearnedFlashcards;
+                    dicFlashcardProgress["TotalStartedFlashcards"] = progress.StartedFlashcards;
                 }
                 return dicFlashcardProgress;
                     

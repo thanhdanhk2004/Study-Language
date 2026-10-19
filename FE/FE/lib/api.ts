@@ -24,6 +24,7 @@ export const endpoints = {
     'updateFlashcard': `${API_BASE_URL}/flashcard`,
     'getListFlashcard': (flashcardSetId: string | number) => `${API_BASE_URL}/flashcards/${flashcardSetId}`,
     'updateProgressFlashcard': (flashcardId: string | number) => `${API_BASE_URL}/flashcard/${flashcardId}/progress`,
+    'getFlashcardSetProgress': (flashcardSetId: string | number) => `${API_BASE_URL}/flashcard-set/${flashcardSetId}/progress`,
 }
 
 // Backend keeps the refresh token in an HttpOnly cookie; it only ever returns the access token in the body.

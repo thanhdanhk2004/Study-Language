@@ -3,6 +3,7 @@ using Flashcard.Application.Features.FlashcardSet.Delete;
 using Flashcard.Application.Features.FlashcardSet.Get;
 using Flashcard.Application.Features.FlashcardSet.GetList;
 using Flashcard.Application.Features.FlashcardSet.Update;
+using Flashcard.Application.Features.FlashcardProgress.Get;
 using MediatR;
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
@@ -92,6 +93,22 @@ namespace LanguageLearning.Api.Controller
                 FlashcardSetId = flashcardSetId
             };
             var result = await _meidatR.Send(command);
+            return Ok(result);
+        }
+
+        [HttpGet]
+        [Authorize]
+        [Route("/flashcard-set/{flashcardSetId}/progress")]
+        public async Task<IActionResult> GetFlashcardSetProgress(int flashcardSetId)
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userId == null)
+                return Unauthorized();
+            var query = new GetFlashcardProgressQuery
+            {
+                FlashcardSetId = flashcardSetId,
+            };
+            var result = await _meidatR.Send(query);
             return Ok(result);
         }
     }

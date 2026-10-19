@@ -35,7 +35,11 @@ namespace Flashcard.Infractructure.Repositories
             {
                 throw new ArgumentException("Flashcard set ID must be greater than zero.", nameof(flashcardSetId));
             }
-            var listFlashcards = await _context.Flashcards.Where(f => f.FlashcardSetId == flashcardSetId).OrderBy(f => f.FlashcardId).ToListAsync();
+            var listFlashcards = await _context.Flashcards
+                .Include(f => f.UserFlashcardProgress)
+                .Where(f => f.FlashcardSetId == flashcardSetId)
+                .OrderBy(f => f.FlashcardId)
+                .ToListAsync();
             return listFlashcards;
         }
 
