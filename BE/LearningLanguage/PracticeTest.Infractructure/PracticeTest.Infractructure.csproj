@@ -7,6 +7,7 @@
   </PropertyGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\LanguageLearning.Persistence\LanguageLearning.Persistence.csproj" />
     <ProjectReference Include="..\PracticeTest.Domain\PracticeTest.Domain.csproj" />
     <ProjectReference Include="..\PracticeTestA.Application\PracticeTestA.Application.csproj" />
   </ItemGroup>

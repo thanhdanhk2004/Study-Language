@@ -22,6 +22,9 @@
   <ItemGroup>
     <ProjectReference Include="..\Flashcard.Domain\Flashcard.Domain.csproj" />
     <ProjectReference Include="..\Identity.Domain\Identity.Domain.csproj" />
+
+    <ProjectReference Include="..\ListeningDomain\Listening.Domain.csproj" />
+
     <ProjectReference Include="..\PracticeTest.Domain\PracticeTest.Domain.csproj" />
     <ProjectReference Include="..\SharedKernel\SharedKernel.csproj" />
     <ProjectReference Include="..\User.Domain\User.Domain.csproj" />

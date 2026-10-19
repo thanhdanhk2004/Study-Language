@@ -17,6 +17,7 @@ namespace LanguageLearning.Persistence.Configuration
             builder.Property(x => x.Code).IsRequired();
             builder.Property(x => x.Version).IsRequired();
             builder.Property(x => x.TotalDuration).IsRequired();
+            builder.Property(x => x.UserID).IsRequired();
 
             builder.HasOne(x => x.Exam)
                 .WithMany(e => e.examTemplates)

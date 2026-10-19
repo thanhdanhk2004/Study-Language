@@ -1,0 +1,31 @@
+<Solution>
+  <Folder Name="/Modules/" />
+  <Folder Name="/Modules/Flashcard/">
+    <Project Path="Flashcard.Application/Flashcard.Application.csproj" Id="2c740fd4-8684-48d4-a526-2570e35489fb" />
+    <Project Path="Flashcard.Domain/Flashcard.Domain.csproj" Id="b28b5ab7-92de-42cf-b1d4-c79fd29cdee2" />
+    <Project Path="Flashcard.Infractructure/Flashcard.Infractructure.csproj" Id="44416c9f-ff14-4464-aacc-d7fd57926660" />
+  </Folder>
+  <Folder Name="/Modules/Identity/">
+    <Project Path="Identity.Application/Identity.Application.csproj" Id="f4fc5b6e-66ec-4aec-826d-92e020b15513" />
+    <Project Path="Identity.Domain/Identity.Domain.csproj" Id="5f6e5052-f699-4f86-aae1-4f0de9806b6e" />
+    <Project Path="Identity.Infractructure/Identity.Infractructure.csproj" Id="79167c2c-cf33-470f-9b64-e8826946f04f" />
+  </Folder>
+  <Folder Name="/Modules/Listening/">
+    <Project Path="Listening.Infractructure/Listening.Infractructure.csproj" Id="625db767-02fe-4a00-9819-18a8a7250fb5" />
+    <Project Path="ListeningApplication/Listening.Application.csproj" Id="cc1a69c3-9168-476d-b0a5-9ec846b4171d" />
+    <Project Path="ListeningDomain/Listening.Domain.csproj" Id="07d7e28a-a703-4e38-8adf-c7776b0643a5" />
+  </Folder>
+  <Folder Name="/Modules/PracticeTest/">
+    <Project Path="PracticeTest.Domain/PracticeTest.Domain.csproj" Id="871fba78-8a1b-43ab-a75b-9962e8134d15" />
+    <Project Path="PracticeTest.Infractructure/PracticeTest.Infractructure.csproj" Id="52d94e9d-e4bd-4fd2-8e2a-52b777f8f43b" />
+    <Project Path="PracticeTestA.Application/PracticeTestA.Application.csproj" Id="54216bec-9ef3-4145-aae4-66ed28bafc8e" />
+  </Folder>
+  <Folder Name="/Modules/User/">
+    <Project Path="User.Application/User.Application.csproj" Id="ba653c63-1224-4943-a74d-1cdbed6c5545" />
+    <Project Path="User.Domain/User.Domain.csproj" Id="8fa83f98-c147-484f-a605-b929f798b89d" />
+    <Project Path="User.Infractructure/User.Infractructure.csproj" Id="7655b988-59a1-4ee3-8888-16ad0e9c6cf4" />
+  </Folder>
+  <Project Path="LanguageLearning.Api/LanguageLearning.Api.csproj" Id="fd2702f6-7a2d-4345-94cc-e116f51514b8" />
+  <Project Path="LanguageLearning.Persistence/LanguageLearning.Persistence.csproj" Id="5a74ab25-a9e2-4fee-9681-a3ba4aa4ef15" />
+  <Project Path="SharedKernel/SharedKernel.csproj" Id="9bf9d4d3-6520-4218-a572-bf1aa8f24810" />
+</Solution>
