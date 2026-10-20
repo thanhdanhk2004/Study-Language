@@ -21,6 +21,11 @@
     <Project Path="PracticeTest.Infractructure/PracticeTest.Infractructure.csproj" Id="52d94e9d-e4bd-4fd2-8e2a-52b777f8f43b" />
     <Project Path="PracticeTestA.Application/PracticeTestA.Application.csproj" Id="54216bec-9ef3-4145-aae4-66ed28bafc8e" />
   </Folder>
+  <Folder Name="/Modules/Speaking/">
+    <Project Path="Speaking.Application/Speaking.Application.csproj" Id="14506f59-b681-4867-9652-3e18c8a52435" />
+    <Project Path="Speaking.Domain/Speaking.Domain.csproj" Id="a64aaf11-43bc-4f09-a434-c57fce24f3c6" />
+    <Project Path="Speaking.Infractructure/Speaking.Infractructure.csproj" Id="b447e55a-5826-4536-9924-5457c7ebc3ee" />
+  </Folder>
   <Folder Name="/Modules/User/">
     <Project Path="User.Application/User.Application.csproj" Id="ba653c63-1224-4943-a74d-1cdbed6c5545" />
     <Project Path="User.Domain/User.Domain.csproj" Id="8fa83f98-c147-484f-a605-b929f798b89d" />
