@@ -211,6 +211,8 @@ type TranslationValue = {
         mastered: string;
         inProgress: string;
         notStarted: string;
+        starredCards: string;
+        starredOnly: string;
         emptyState: string;
         allMasteredState: string;
     };
@@ -409,7 +411,7 @@ const translations: Record<Language, TranslationValue> = {
             previous: "Trước",
             next: "Sau",
             markCardStar: "Đánh dấu sao thẻ này",
-            cardStarred: "Thẻ đã được đánh dấu sao",
+            cardStarred: "Thẻ dấu sao",
             starError: "Không thể đánh dấu sao thẻ này. Vui lòng thử lại.",
             cardOfLabel: "Thẻ {current} / {total}",
             statsTitle: "Thống kê học tập",
@@ -417,6 +419,8 @@ const translations: Record<Language, TranslationValue> = {
             mastered: "Đã thuộc",
             inProgress: "Đang học",
             notStarted: "Chưa học",
+            starredCards: "Tổng số thẻ sao",
+            starredOnly: "Thẻ dấu sao",
             emptyState: "Bộ thẻ này chưa có thẻ nào.",
             allMasteredState: "Bạn đã thuộc tất cả các thẻ trong bộ này!",
         },
@@ -621,6 +625,8 @@ const translations: Record<Language, TranslationValue> = {
             mastered: "Mastered",
             inProgress: "In Progress",
             notStarted: "Not Started",
+            starredCards: "Starred Cards",
+            starredOnly: "Starred Only",
             emptyState: "This set doesn't have any cards yet.",
             allMasteredState: "You've mastered every card in this set!",
         },

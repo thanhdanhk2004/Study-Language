@@ -86,6 +86,7 @@ export default function FlashcardStudy() {
     const [isShuffled, setIsShuffled] = useState(false);
     const [progress, setProgress] = useState<Record<string, number>>({});
     const [hideMastered, setHideMastered] = useState(false);
+    const [showStarredOnly, setShowStarredOnly] = useState(false);
     const [activeTab, setActiveTab] = useState<"study" | "all">("study");
     const [currentIndex, setCurrentIndex] = useState(0);
     const [flippedCardId, setFlippedCardId] = useState<string | null>(null);
@@ -200,11 +201,12 @@ export default function FlashcardStudy() {
     }, [progress, isLoading, flashcardSetId]);
 
     const visibleCards = useMemo(() => {
-        if (!hideMastered) {
-            return orderedCards;
-        }
-        return orderedCards.filter((card) => (progress[card.id] ?? 0) < MASTERY_THRESHOLD);
-    }, [orderedCards, hideMastered, progress]);
+        return orderedCards.filter((card) => {
+            if (hideMastered && (progress[card.id] ?? 0) >= MASTERY_THRESHOLD) return false;
+            if (showStarredOnly && !starredCardIds.has(card.id)) return false;
+            return true;
+        });
+    }, [orderedCards, hideMastered, progress, showStarredOnly, starredCardIds]);
 
     useEffect(() => {
         if (currentIndex >= visibleCards.length) {
@@ -241,9 +243,9 @@ export default function FlashcardStudy() {
 
     const totalCards = orderedCards.length;
     const masteredCount = orderedCards.filter((card) => (progress[card.id] ?? 0) >= MASTERY_THRESHOLD).length;
-    const notStartedCount = orderedCards.filter((card) => (progress[card.id] ?? 0) === 0).length;
-    const inProgressCount = totalCards - masteredCount - notStartedCount;
+    const inProgressCount = totalCards - masteredCount;
     const currentCardIsStarred = currentCard ? starredCardIds.has(currentCard.id) : false;
+    const currentCardIsLearned = currentReviewCount >= MASTERY_THRESHOLD;
 
     const goToRelativeIndex = useCallback((delta: number) => {
         navDirectionRef.current = delta < 0 ? -1 : 1;
@@ -305,14 +307,23 @@ export default function FlashcardStudy() {
     }, [activeTab, currentCard, handleNextCard, handlePreviousCard, visibleCards.length]);
 
     async function handleStarCurrentCard() {
-        if (!currentCard || currentCardIsStarred || isSavingStar) return;
+        if (!currentCard || isSavingStar) return;
 
         const card = currentCard;
+        const nextStarred = !currentCardIsStarred;
         setStarErrorCardId(null);
         setIsSavingStar(true);
         try {
-            await authApis().put(endpoints.updateProgressFlashcard(card.id), { isStared: true });
-            setStarredCardIds((prev) => new Set(prev).add(card.id));
+            await authApis().put(endpoints.updateProgressFlashcard(card.id), { isStared: nextStarred });
+            setStarredCardIds((prev) => {
+                const next = new Set(prev);
+                if (nextStarred) {
+                    next.add(card.id);
+                } else {
+                    next.delete(card.id);
+                }
+                return next;
+            });
         } catch {
             setStarErrorCardId(card.id);
         } finally {
@@ -323,25 +334,18 @@ export default function FlashcardStudy() {
     function handleKnowThis() {
         if (!currentCard) return;
         const card = currentCard;
+        authApis().put(endpoints.updateProgressFlashcard(card.id), { isLearned: true }).catch(() => {
+            // best-effort sync; local progress still updates
+        });
         setProgress((prev) => {
-            const nextCount = Math.min(MASTERY_THRESHOLD, (prev[card.id] ?? 0) + 1);
-            if (nextCount >= MASTERY_THRESHOLD && (prev[card.id] ?? 0) < MASTERY_THRESHOLD) {
-                authApis().put(endpoints.updateProgressFlashcard(card.id), { isLearned: true }).catch(() => {
-                    // best-effort sync; local progress still updates
-                });
-            }
-            return { ...prev, [card.id]: nextCount };
+            return { ...prev, [card.id]: MASTERY_THRESHOLD };
         });
         goToRelativeIndex(1);
     }
 
     function handleResetProgress() {
-        if (!currentCard) return;
-        const card = currentCard;
-        setProgress((prev) => ({ ...prev, [card.id]: 0 }));
-        authApis().put(endpoints.updateProgressFlashcard(card.id), { isLearned: false }).catch(() => {
-            // best-effort sync; local progress still updates
-        });
+        navDirectionRef.current = -1;
+        setCurrentIndex(0);
     }
 
     function handleShuffle() {
@@ -425,6 +429,15 @@ export default function FlashcardStudy() {
                                                 />
                                                 {t.flashcardStudy.hideMastered}
                                             </label>
+                                            <label className="flex items-center gap-2 text-[15px] font-semibold text-slate-600 dark:text-slate-300">
+                                                <input
+                                                    type="checkbox"
+                                                    checked={showStarredOnly}
+                                                    onChange={(event) => setShowStarredOnly(event.target.checked)}
+                                                    className="h-4 w-4 cursor-pointer rounded border-slate-300 accent-blue-600 [color-scheme:light] dark:border-slate-600 dark:[color-scheme:dark]"
+                                                />
+                                                {t.flashcardStudy.starredOnly}
+                                            </label>
                                         </div>
                                         <button
                                             type="button"
@@ -443,22 +456,22 @@ export default function FlashcardStudy() {
                                         <>
                                             {(() => {
                                                 const starButton = (
-                                                <button
-                                                    type="button"
-                                                    onClick={(event) => {
-                                                        event.stopPropagation();
-                                                        void handleStarCurrentCard();
-                                                    }}
-                                                    disabled={currentCardIsStarred || isSavingStar}
-                                                    aria-label={currentCardIsStarred ? t.flashcardStudy.cardStarred : t.flashcardStudy.markCardStar}
-                                                    aria-pressed={currentCardIsStarred}
-                                                    title={currentCardIsStarred ? t.flashcardStudy.cardStarred : t.flashcardStudy.markCardStar}
-                                                    className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.14] text-[#C9DAFF] transition-colors hover:text-amber-300 disabled:cursor-default disabled:hover:text-amber-300 dark:bg-white/10"
-                                                >
-                                                    {isSavingStar
-                                                        ? <Loader2 size={20} className="animate-spin" />
-                                                        : <Star size={20} fill={currentCardIsStarred ? "currentColor" : "none"} className={currentCardIsStarred ? "text-amber-300" : ""} />}
-                                                </button>
+                                                    <button
+                                                        type="button"
+                                                        onClick={(event) => {
+                                                            event.stopPropagation();
+                                                            void handleStarCurrentCard();
+                                                        }}
+                                                        disabled={isSavingStar}
+                                                        aria-label={currentCardIsStarred ? t.flashcardStudy.cardStarred : t.flashcardStudy.markCardStar}
+                                                        aria-pressed={currentCardIsStarred}
+                                                        title={currentCardIsStarred ? t.flashcardStudy.cardStarred : t.flashcardStudy.markCardStar}
+                                                        className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.14] text-[#C9DAFF] transition-colors hover:text-amber-300 disabled:cursor-default disabled:hover:text-amber-300 dark:bg-white/10"
+                                                    >
+                                                        {isSavingStar
+                                                            ? <Loader2 size={20} className="animate-spin" />
+                                                            : <Star size={20} fill={currentCardIsStarred ? "currentColor" : "none"} className={currentCardIsStarred ? "text-amber-300" : ""} />}
+                                                    </button>
                                                 );
                                                 const progressPercent = ((currentIndex + 1) / visibleCards.length) * 100;
 
@@ -521,17 +534,19 @@ export default function FlashcardStudy() {
                                                 </button>
                                             </div>
                                             <div className="flex flex-wrap items-center justify-center gap-3">
-                                                <button
-                                                    type="button"
-                                                    onClick={handleKnowThis}
-                                                    className="inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700"
-                                                >
-                                                    <CheckCircle2 size={16} />{t.flashcardStudy.iKnowThis}
-                                                </button>
+                                                {!currentCardIsLearned && (
+                                                    <button
+                                                        type="button"
+                                                        onClick={handleKnowThis}
+                                                        className="cursor-pointer inline-flex items-center gap-2 rounded-full bg-emerald-600 px-5 py-2.5 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-emerald-700"
+                                                    >
+                                                        <CheckCircle2 size={16} />{t.flashcardStudy.iKnowThis}
+                                                    </button>
+                                                )}
                                                 <button
                                                     type="button"
                                                     onClick={handleResetProgress}
-                                                    className="inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
+                                                    className="cursor-pointer inline-flex items-center gap-2 rounded-full border border-slate-300 px-5 py-2.5 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-600 dark:text-slate-200 dark:hover:bg-slate-800"
                                                 >
                                                     <RefreshCw size={16} />{t.flashcardStudy.resetProgress}
                                                 </button>
@@ -609,7 +624,7 @@ export default function FlashcardStudy() {
                             <StatCard icon={Layers} iconClass="bg-blue-100 text-blue-600 dark:bg-blue-500/10 dark:text-blue-300" label={t.flashcardStudy.totalCards} value={totalCards} />
                             <StatCard icon={CheckCircle2} iconClass="bg-emerald-100 text-emerald-600 dark:bg-emerald-500/10 dark:text-emerald-300" label={t.flashcardStudy.mastered} value={masteredCount} />
                             <StatCard icon={NotebookText} iconClass="bg-amber-100 text-amber-600 dark:bg-amber-500/10 dark:text-amber-300" label={t.flashcardStudy.inProgress} value={inProgressCount} />
-                            <StatCard icon={Inbox} iconClass="bg-slate-100 text-slate-600 dark:bg-slate-800 dark:text-slate-300" label={t.flashcardStudy.notStarted} value={notStartedCount} />
+                            <StatCard icon={Star} iconClass="bg-rose-100 text-rose-600 dark:bg-rose-500/10 dark:text-rose-300" label={t.flashcardStudy.starredCards} value={starredCardIds.size} />
                         </div>
                     </div>
                 )}
