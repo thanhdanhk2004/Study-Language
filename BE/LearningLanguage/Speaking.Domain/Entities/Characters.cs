@@ -10,6 +10,6 @@ namespace Speaking.Domain.Entities
         public string Name { get; set; }
         public string VoiceID { get; set; }
         public string Avatar { get; set; }
-        
+        public Conversations Conversations { get; set; }
     }
 }

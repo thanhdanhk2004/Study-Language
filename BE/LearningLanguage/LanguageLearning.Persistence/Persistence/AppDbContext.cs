@@ -30,6 +30,10 @@ namespace LanguageLearning.Persistence.Persistence
         public virtual DbSet<MediaQuestion> MediaQuestions { get; set; }
         public virtual DbSet<Question> Questions { get; set; }
         public virtual DbSet<SectionTemplate> SectionTemplates { get; set; }
+        public virtual DbSet<Speaking.Domain.Entities.Characters> Characters { get; set; }
+        public virtual DbSet<Speaking.Domain.Entities.Conversations> Conversations { get; set; }
+        public virtual DbSet<Speaking.Domain.Entities.Messages> Messages { get; set; }
+        public virtual DbSet<Speaking.Domain.Entities.UserProfile> UserProfiles { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfiguration(new UserConfiguration());
@@ -48,6 +52,10 @@ namespace LanguageLearning.Persistence.Persistence
             modelBuilder.ApplyConfiguration(new QuestionConfiguration());
             modelBuilder.ApplyConfiguration(new MediaQuestionConfiguration());
             modelBuilder.ApplyConfiguration(new SectionTemplateConfiguration());
+            modelBuilder.ApplyConfiguration(new CharactersConfiguration());
+            modelBuilder.ApplyConfiguration(new ConversationsConfiguration());
+            modelBuilder.ApplyConfiguration(new MessageConfiguration());
+            modelBuilder.ApplyConfiguration(new UserProfileConfiguration());
         }
 
     }
