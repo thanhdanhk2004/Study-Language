@@ -36,6 +36,8 @@
     <ProjectReference Include="..\Identity.Infractructure\Identity.Infractructure.csproj" />
     <ProjectReference Include="..\LanguageLearning.Persistence\LanguageLearning.Persistence.csproj" />
     <ProjectReference Include="..\PracticeTest.Infractructure\PracticeTest.Infractructure.csproj" />
+    <ProjectReference Include="..\Speaking.Application\Speaking.Application.csproj" />
+    <ProjectReference Include="..\Speaking.Infractructure\Speaking.Infractructure.csproj" />
     <ProjectReference Include="..\User.Application\User.Application.csproj" />
     <ProjectReference Include="..\User.Infractructure\User.Infractructure.csproj" />
   </ItemGroup>

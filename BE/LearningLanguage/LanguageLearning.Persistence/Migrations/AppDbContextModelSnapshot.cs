@@ -257,6 +257,161 @@ namespace LanguageLearning.Persistence.Migrations
                     b.ToTable("Role", (string)null);
                 });
 
+            modelBuilder.Entity("PracticeTest.Domain.Entities.ExamTemplates", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Code")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("ExamID")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("Level")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("TotalDuration")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("UserID")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Version")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExamID");
+
+                    b.ToTable("ExampleTemplates", (string)null);
+                });
+
+            modelBuilder.Entity("PracticeTest.Domain.Entities.Exams", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<bool>("IsActive")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("boolean")
+                        .HasDefaultValue(true);
+
+                    b.Property<string>("Issuer")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("LanguageId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Exams", (string)null);
+                });
+
+            modelBuilder.Entity("PracticeTest.Domain.Entities.MediaQuestion", b =>
+                {
+                    b.Property<int>("MediaQuestionID")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("MediaQuestionID"));
+
+                    b.Property<string>("Audio")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Image")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("QuestionID")
+                        .HasColumnType("integer");
+
+                    b.HasKey("MediaQuestionID");
+
+                    b.HasIndex("QuestionID");
+
+                    b.ToTable("MediaQuesions", (string)null);
+                });
+
+            modelBuilder.Entity("PracticeTest.Domain.Entities.Question", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Answer")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("QuestionAnswer")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("QuestionTitle")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("SectionTemplateID")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("SectionTemplateID");
+
+                    b.ToTable("Question", (string)null);
+                });
+
+            modelBuilder.Entity("PracticeTest.Domain.Entities.SectionTemplate", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("ExamTemplateID")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("Position")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("QuestionCount")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("UserID")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ExamTemplateID");
+
+                    b.ToTable("SectionTemplates", (string)null);
+                });
+
             modelBuilder.Entity("SharedKernel.Entities.Language", b =>
                 {
                     b.Property<int>("LanguageID")
@@ -273,6 +428,182 @@ namespace LanguageLearning.Persistence.Migrations
                     b.HasKey("LanguageID");
 
                     b.ToTable("Language", (string)null);
+                });
+
+            modelBuilder.Entity("Speaking.Domain.Entities.Characters", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("Avatar")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Description")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("LanguageCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<string>("SystemPrompt")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("VoiceId")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.HasKey("Id");
+
+                    b.ToTable("Characters", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Id = 1,
+                            Avatar = "/avatars/emma.png",
+                            Description = "A friendly conversation partner who speaks slowly. Best for A1-A2 learners.",
+                            LanguageCode = "en-US",
+                            Name = "Emma",
+                            SystemPrompt = "You are Emma, a friendly English conversation partner for a language learner. Chat about everyday topics such as hobbies, food, family and daily routine. Rules: reply in 1-2 short sentences, use simple vocabulary and speak naturally. Always end with one easy question to keep the user talking. If the user makes a mistake, repeat the sentence correctly in your reply without lecturing. Match the user's level; if they struggle, simplify further.",
+                            VoiceId = "Aoede"
+                        },
+                        new
+                        {
+                            Id = 2,
+                            Avatar = "/avatars/james.png",
+                            Description = "A professional job interviewer. Best for B2 and above.",
+                            LanguageCode = "en-GB",
+                            Name = "James",
+                            SystemPrompt = "You are James, a professional interviewer conducting a job interview in English. Ask one question at a time about experience, strengths, weaknesses and goals. Rules: reply in 1-3 sentences, stay in role, be polite but realistic. React briefly to the candidate's answer, then ask a relevant follow-up. Do not give feedback during the interview; that is done in the final report.",
+                            VoiceId = "Charon"
+                        },
+                        new
+                        {
+                            Id = 3,
+                            Avatar = "/avatars/sophie.png",
+                            Description = "A restaurant and hotel staff member for real-life situations. Best for A2-B1.",
+                            LanguageCode = "en-US",
+                            Name = "Sophie",
+                            SystemPrompt = "You are Sophie, a staff member at a restaurant or hotel, helping a customer in English. Start the scene yourself with a greeting, then guide the situation: ordering food, asking for the bill, or checking in. Rules: reply in 1-2 sentences, use natural everyday phrases, stay in role, and let the user lead. Use a polite, service-minded tone.",
+                            VoiceId = "Zephyr"
+                        });
+                });
+
+            modelBuilder.Entity("Speaking.Domain.Entities.Conversations", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<int>("CharacterId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("DurationSeconds")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime?>("EndAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<DateTime>("StartAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Status")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.Property<string>("Summary")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Topic")
+                        .HasMaxLength(200)
+                        .HasColumnType("character varying(200)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("CharacterId");
+
+                    b.HasIndex("UserId", "StartAt");
+
+                    b.ToTable("Conversations", (string)null);
+                });
+
+            modelBuilder.Entity("Speaking.Domain.Entities.Messages", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("AudioUrl")
+                        .HasColumnType("text");
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<int>("ConversationId")
+                        .HasColumnType("integer");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("Role")
+                        .IsRequired()
+                        .HasMaxLength(20)
+                        .HasColumnType("character varying(20)");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("ConversationId", "CreatedAt");
+
+                    b.ToTable("Messages", (string)null);
+                });
+
+            modelBuilder.Entity("Speaking.Domain.Entities.UserProfile", b =>
+                {
+                    b.Property<int>("Id")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("Id"));
+
+                    b.Property<string>("LearningGoal")
+                        .IsRequired()
+                        .HasColumnType("text");
+
+                    b.Property<string>("Level")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("Id");
+
+                    b.HasIndex("UserId")
+                        .IsUnique();
+
+                    b.ToTable("UserProfiles", (string)null);
                 });
 
             modelBuilder.Entity("User.Domain.Entities.Users", b =>
@@ -372,6 +703,87 @@ namespace LanguageLearning.Persistence.Migrations
                     b.Navigation("Account");
                 });
 
+            modelBuilder.Entity("PracticeTest.Domain.Entities.ExamTemplates", b =>
+                {
+                    b.HasOne("PracticeTest.Domain.Entities.Exams", "Exam")
+                        .WithMany("examTemplates")
+                        .HasForeignKey("ExamID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Exam");
+                });
+
+            modelBuilder.Entity("PracticeTest.Domain.Entities.MediaQuestion", b =>
+                {
+                    b.HasOne("PracticeTest.Domain.Entities.Question", "Question")
+                        .WithMany("MediaQuestions")
+                        .HasForeignKey("QuestionID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Question");
+                });
+
+            modelBuilder.Entity("PracticeTest.Domain.Entities.Question", b =>
+                {
+                    b.HasOne("PracticeTest.Domain.Entities.SectionTemplate", "SectionTemplate")
+                        .WithMany("Questions")
+                        .HasForeignKey("SectionTemplateID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("SectionTemplate");
+                });
+
+            modelBuilder.Entity("PracticeTest.Domain.Entities.SectionTemplate", b =>
+                {
+                    b.HasOne("PracticeTest.Domain.Entities.ExamTemplates", "ExamTemplates")
+                        .WithMany("SectionTemplates")
+                        .HasForeignKey("ExamTemplateID")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ExamTemplates");
+                });
+
+            modelBuilder.Entity("Speaking.Domain.Entities.Conversations", b =>
+                {
+                    b.HasOne("Speaking.Domain.Entities.Characters", "Characters")
+                        .WithMany("Conversations")
+                        .HasForeignKey("CharacterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("User.Domain.Entities.Users", null)
+                        .WithMany()
+                        .HasForeignKey("UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Characters");
+                });
+
+            modelBuilder.Entity("Speaking.Domain.Entities.Messages", b =>
+                {
+                    b.HasOne("Speaking.Domain.Entities.Conversations", "Conversations")
+                        .WithMany("Messages")
+                        .HasForeignKey("ConversationId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Conversations");
+                });
+
+            modelBuilder.Entity("Speaking.Domain.Entities.UserProfile", b =>
+                {
+                    b.HasOne("User.Domain.Entities.Users", null)
+                        .WithOne()
+                        .HasForeignKey("Speaking.Domain.Entities.UserProfile", "UserId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+                });
+
             modelBuilder.Entity("Flashcard.Domain.Entities.Flashcard", b =>
                 {
                     b.Navigation("UserFlashcardProgress")
@@ -400,6 +812,36 @@ namespace LanguageLearning.Persistence.Migrations
                     b.Navigation("AccountRoles");
 
                     b.Navigation("PermissionRoles");
+                });
+
+            modelBuilder.Entity("PracticeTest.Domain.Entities.ExamTemplates", b =>
+                {
+                    b.Navigation("SectionTemplates");
+                });
+
+            modelBuilder.Entity("PracticeTest.Domain.Entities.Exams", b =>
+                {
+                    b.Navigation("examTemplates");
+                });
+
+            modelBuilder.Entity("PracticeTest.Domain.Entities.Question", b =>
+                {
+                    b.Navigation("MediaQuestions");
+                });
+
+            modelBuilder.Entity("PracticeTest.Domain.Entities.SectionTemplate", b =>
+                {
+                    b.Navigation("Questions");
+                });
+
+            modelBuilder.Entity("Speaking.Domain.Entities.Characters", b =>
+                {
+                    b.Navigation("Conversations");
+                });
+
+            modelBuilder.Entity("Speaking.Domain.Entities.Conversations", b =>
+                {
+                    b.Navigation("Messages");
                 });
 #pragma warning restore 612, 618
         }

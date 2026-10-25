@@ -1,9 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Speaking.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using User.Domain.Entities;
 
 namespace LanguageLearning.Persistence.Configuration
 {
@@ -14,14 +12,18 @@ namespace LanguageLearning.Persistence.Configuration
             builder.ToTable("UserProfiles");
             builder.HasKey(up => up.Id);
             builder.Property(up => up.Level)
-                .IsRequired()
-                .HasMaxLength(50);
+                .HasConversion<string>()
+                .HasMaxLength(10);
             builder.Property(up => up.LearningGoal)
                 .IsRequired();
-            builder.Property(up => up.UserID)
+            builder.Property(up => up.UserId)
                 .IsRequired();
 
-
+            builder.HasOne<Users>()
+                .WithOne()
+                .HasForeignKey<UserProfile>(up => up.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+            builder.HasIndex(up => up.UserId).IsUnique();
         }
     }
 }

@@ -1,9 +1,7 @@
-﻿using Microsoft.EntityFrameworkCore;
+using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Metadata.Builders;
 using Speaking.Domain.Entities;
-using System;
-using System.Collections.Generic;
-using System.Text;
+using User.Domain.Entities;
 
 namespace LanguageLearning.Persistence.Configuration
 {
@@ -13,13 +11,18 @@ namespace LanguageLearning.Persistence.Configuration
         {
             builder.ToTable("Conversations");
             builder.HasKey(c => c.Id);
-            builder.Property(c => c.Summary)
-                .IsRequired();
-            builder.Property(c => c.Duration).IsRequired();
+            builder.Property(c => c.Topic).HasMaxLength(200);
+            builder.Property(c => c.Status)
+                .HasConversion<string>()
+                .HasMaxLength(20);
             builder.Property(c => c.StartAt).IsRequired();
-            builder.Property(c => c.EndAt).IsRequired();
             builder.Property(c => c.UserId).IsRequired();
 
+            builder.HasOne<Users>()
+                .WithMany()
+                .HasForeignKey(c => c.UserId)
+                .OnDelete(DeleteBehavior.Cascade);
+            builder.HasIndex(c => new { c.UserId, c.StartAt });
         }
     }
 }
