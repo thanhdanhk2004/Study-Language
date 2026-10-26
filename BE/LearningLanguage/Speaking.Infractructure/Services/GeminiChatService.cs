@@ -1,3 +1,4 @@
+using Microsoft.Extensions.Logging;
 using Microsoft.Extensions.Options;
 using Speaking.Domain.Enums;
 using Speaking.Domain.Services;
@@ -11,14 +12,16 @@ namespace Speaking.Infractructure.Services
     {
         private readonly HttpClient _http;
         private readonly GeminiOptions _options;
+        private readonly ILogger<GeminiChatService> _logger;
 
-        public GeminiChatService(HttpClient http, IOptions<GeminiOptions> options)
+        public GeminiChatService(HttpClient http, IOptions<GeminiOptions> options, ILogger<GeminiChatService> logger)
         {
             _http = http;
             _options = options.Value;
+            _logger = logger;
         }
 
-        public async Task<string> GenerateReplyAsync(string systemPrompt, IReadOnlyList<ChatTurn> history, CancellationToken ct = default, int maxOutputTokens = 150)
+        public async Task<string> GenerateReplyAsync(string systemPrompt, IReadOnlyList<ChatTurn> history, CancellationToken ct = default, int maxOutputTokens = 4096)
         {
             var contents = new JsonArray();
             foreach (var turn in history.Where(t => t.Role != MessageRole.System))
@@ -37,7 +40,7 @@ namespace Speaking.Infractructure.Services
                     ["parts"] = new JsonArray(new JsonObject { ["text"] = systemPrompt })
                 },
                 ["contents"] = contents,
-                // Caps runaway long replies, which otherwise also slow down the TTS step that reads them aloud.
+                // Thinking tokens count against this cap, so keep it generous; the prompt keeps replies short.
                 ["generationConfig"] = new JsonObject
                 {
                     ["maxOutputTokens"] = maxOutputTokens
@@ -53,7 +56,12 @@ namespace Speaking.Infractructure.Services
             if (!response.IsSuccessStatusCode)
                 throw new HttpRequestException($"Gemini chat failed ({(int)response.StatusCode}): {json}");
 
-            var text = JsonNode.Parse(json)?["candidates"]?[0]?["content"]?["parts"]?[0]?["text"]?.GetValue<string>();
+            var root = JsonNode.Parse(json);
+            var candidate = root?["candidates"]?[0];
+            var text = candidate?["content"]?["parts"]?[0]?["text"]?.GetValue<string>();
+            if (candidate?["finishReason"]?.GetValue<string>() == "MAX_TOKENS")
+                _logger.LogWarning("Gemini reply cut off at {Max} tokens (thinking used: {Thoughts}).",
+                    maxOutputTokens, root?["usageMetadata"]?["thoughtsTokenCount"]?.ToString());
             return string.IsNullOrWhiteSpace(text)
                 ? throw new InvalidOperationException($"Gemini chat returned no text: {json}")
                 : text.Trim();

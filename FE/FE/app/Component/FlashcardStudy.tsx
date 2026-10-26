@@ -266,6 +266,33 @@ export default function FlashcardStudy() {
         };
     }, [currentCardId]);
 
+    const handleSpeakWord = useCallback((word?: string) => {
+        const trimmed = word?.trim();
+        if (!trimmed || !isSpeechSupported) return;
+
+        const synth = window.speechSynthesis;
+        synth.cancel();
+
+        const lang = SPEECH_LANG_BY_LANGUAGE_ID[setInfo?.languageId ?? 1] ?? "en-US";
+        const utterance = new SpeechSynthesisUtterance(trimmed);
+        utterance.lang = lang;
+        utterance.rate = 0.9;
+        const voice = synth.getVoices().find((v) => v.lang.replace("_", "-").toLowerCase().startsWith(lang.toLowerCase()));
+        if (voice) {
+            utterance.voice = voice;
+        }
+        utterance.onstart = () => setIsSpeaking(true);
+        utterance.onend = () => setIsSpeaking(false);
+        utterance.onerror = () => setIsSpeaking(false);
+        synth.speak(utterance);
+    }, [isSpeechSupported, setInfo?.languageId]);
+
+    // Auto-read the front word whenever it becomes the visible face: on card change, and when flipping back -> front.
+    useEffect(() => {
+        if (!currentCard || isFlipped) return;
+        handleSpeakWord(currentCard.front);
+    }, [currentCardId, isFlipped, currentCard, handleSpeakWord]);
+
     const currentReviewCount = currentCard ? progress[currentCard.id] ?? 0 : 0;
 
     const totalCards = orderedCards.length;
@@ -360,24 +387,7 @@ export default function FlashcardStudy() {
     }
 
     function handleSpeakCurrentCard() {
-        const word = currentCard?.front.trim();
-        if (!word || !isSpeechSupported) return;
-
-        const synth = window.speechSynthesis;
-        synth.cancel();
-
-        const lang = SPEECH_LANG_BY_LANGUAGE_ID[setInfo?.languageId ?? 1] ?? "en-US";
-        const utterance = new SpeechSynthesisUtterance(word);
-        utterance.lang = lang;
-        utterance.rate = 0.9;
-        const voice = synth.getVoices().find((v) => v.lang.replace("_", "-").toLowerCase().startsWith(lang.toLowerCase()));
-        if (voice) {
-            utterance.voice = voice;
-        }
-        utterance.onstart = () => setIsSpeaking(true);
-        utterance.onend = () => setIsSpeaking(false);
-        utterance.onerror = () => setIsSpeaking(false);
-        synth.speak(utterance);
+        handleSpeakWord(currentCard?.front);
     }
 
     const handleCloseEditCard = useCallback(() => setEditingCard(null), []);

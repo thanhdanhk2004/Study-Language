@@ -6,6 +6,6 @@ namespace Speaking.Domain.Services
 
     public interface IAiChatService
     {
-        Task<string> GenerateReplyAsync(string systemPrompt, IReadOnlyList<ChatTurn> history, CancellationToken ct = default, int maxOutputTokens = 150);
+        Task<string> GenerateReplyAsync(string systemPrompt, IReadOnlyList<ChatTurn> history, CancellationToken ct = default, int maxOutputTokens = 4096);
     }
 }

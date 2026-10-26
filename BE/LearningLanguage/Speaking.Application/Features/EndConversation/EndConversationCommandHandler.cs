@@ -56,7 +56,7 @@ namespace Speaking.Application.Features.EndConversation
                             BuildSummaryPrompt(language?.Name ?? conversation.LanguageCode),
                             new[] { new ChatTurn(MessageRole.User, transcript) },
                             cancellationToken,
-                            maxOutputTokens: 600);
+                            maxOutputTokens: 4096);
                     }
                     catch
                     {

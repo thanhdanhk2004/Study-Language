@@ -2,7 +2,7 @@
 
 import axios from "axios";
 import { Loader2, Mic, PhoneOff, Play, Send, Settings, Square, Volume2, X } from "lucide-react";
-import { useEffect, useRef, useState, type FormEvent } from "react";
+import { useCallback, useEffect, useRef, useState, type FormEvent } from "react";
 import { authApis, endpoints } from "../../lib/api";
 import AvatarStage from "./avatar/AvatarStage";
 import type { AvatarState } from "./avatar/types";
@@ -89,11 +89,15 @@ export default function SpeakingPractice() {
     const [showSettings, setShowSettings] = useState(false);
     const [voiceOverride, setVoiceOverride] = useState("");
     const [playbackSpeed, setPlaybackSpeed] = useState(1);
+    const [isBrowserSpeaking, setIsBrowserSpeaking] = useState(false);
+    const [isSpeechSupported] = useState(() => typeof window !== "undefined" && "speechSynthesis" in window);
 
     const recorderRef = useRef<MediaRecorder | null>(null);
     const chunksRef = useRef<Blob[]>([]);
     const bottomRef = useRef<HTMLDivElement>(null);
     const nextIdRef = useRef(1);
+    const utteranceRef = useRef<SpeechSynthesisUtterance | null>(null);
+    const browserSpeakingRef = useRef(false);
     const { play, stop, unlock, getLevel, isSpeaking } = useAudioPlayer();
 
     const selectedCharacter = characters.find((c) => c.id === selectedId) ?? null;
@@ -103,7 +107,7 @@ export default function SpeakingPractice() {
         ...(selectedLanguage?.voices ?? []).map((voice) => ({ id: voice, label: voiceLabel(voice) })),
     ];
     const isActive = conversationId !== null && summary === null;
-    const avatarState: AvatarState = isSpeaking ? "speaking" : isBusy ? "thinking" : isRecording ? "listening" : "idle";
+    const avatarState: AvatarState = isSpeaking || isBrowserSpeaking ? "speaking" : isBusy ? "thinking" : isRecording ? "listening" : "idle";
     const lastReply = [...messages].reverse().find((message) => message.role === "assistant")?.text;
 
     useEffect(() => {
@@ -135,12 +139,63 @@ export default function SpeakingPractice() {
     useEffect(() => {
         return () => {
             recorderRef.current?.stream.getTracks().forEach((track) => track.stop());
+            if ("speechSynthesis" in window) window.speechSynthesis.cancel();
         };
     }, []);
 
     function playAudio(src: string) {
         play(src, playbackSpeed);
     }
+
+    function stopAllAudio() {
+        stop();
+        utteranceRef.current = null;
+        browserSpeakingRef.current = false;
+        setIsBrowserSpeaking(false);
+        if (isSpeechSupported) window.speechSynthesis.cancel();
+    }
+
+    function speakWithBrowser(text: string) {
+        if (!isSpeechSupported || !text.trim()) return;
+        stopAllAudio();
+        const synth = window.speechSynthesis;
+        const utterance = new SpeechSynthesisUtterance(text);
+        utterance.lang = languageCode;
+        utterance.rate = playbackSpeed;
+        const voice = synth.getVoices().find((v) => v.lang.replace("_", "-").toLowerCase().startsWith(languageCode.toLowerCase()));
+        if (voice) utterance.voice = voice;
+        const finish = () => {
+            if (utteranceRef.current !== utterance) return;
+            utteranceRef.current = null;
+            browserSpeakingRef.current = false;
+            setIsBrowserSpeaking(false);
+        };
+        utterance.onstart = () => {
+            if (utteranceRef.current !== utterance) return;
+            browserSpeakingRef.current = true;
+            setIsBrowserSpeaking(true);
+        };
+        utterance.onend = finish;
+        utterance.onerror = finish;
+        utteranceRef.current = utterance;
+        synth.speak(utterance);
+    }
+
+    // Azure audio when the backend returned it, otherwise fall back to the browser's own voice.
+    function playReply(text: string, audioSrc?: string | null) {
+        if (audioSrc) {
+            stopAllAudio();
+            playAudio(audioSrc);
+        } else {
+            speakWithBrowser(text);
+        }
+    }
+
+    // The browser voice can't feed the AnalyserNode, so the mouth is driven by a synthetic wave while it speaks.
+    const getAvatarLevel = useCallback(() => {
+        if (browserSpeakingRef.current) return 0.3 + 0.4 * Math.abs(Math.sin(performance.now() / 110));
+        return getLevel();
+    }, [getLevel]);
 
     function addMessage(role: ChatMessage["role"], text: string, audioSrc?: string | null) {
         setMessages((prev) => [...prev, { id: nextIdRef.current++, role, text, audioSrc }]);
@@ -179,7 +234,7 @@ export default function SpeakingPractice() {
             setSummary(null);
             setMessages([]);
             addMessage("assistant", turn.replyText, audioSrc);
-            if (audioSrc) playAudio(audioSrc);
+            playReply(turn.replyText, audioSrc);
         } catch (err) {
             setError(errorMessage(err));
         } finally {
@@ -208,7 +263,7 @@ export default function SpeakingPractice() {
             if (!optimisticText && turn.userText) addMessage("user", turn.userText);
             const audioSrc = toAudioSrc(turn);
             addMessage("assistant", turn.replyText, audioSrc);
-            if (audioSrc) playAudio(audioSrc);
+            playReply(turn.replyText, audioSrc);
         } catch (err) {
             setError(errorMessage(err));
         } finally {
@@ -221,7 +276,7 @@ export default function SpeakingPractice() {
         const text = textInput.trim();
         if (!text || isBusy || !isActive) return;
         unlock();
-        stop();
+        stopAllAudio();
         setTextInput("");
         const form = new FormData();
         form.append("text", text);
@@ -230,7 +285,7 @@ export default function SpeakingPractice() {
 
     async function startRecording() {
         unlock();
-        stop();
+        stopAllAudio();
         setError("");
         if (!navigator.mediaDevices?.getUserMedia || typeof MediaRecorder === "undefined") {
             setError("Trình duyệt không hỗ trợ ghi âm.");
@@ -287,7 +342,7 @@ export default function SpeakingPractice() {
     }
 
     function resetConversation() {
-        stop();
+        stopAllAudio();
         setConversationId(null);
         setMessages([]);
         setSummary(null);
@@ -365,7 +420,7 @@ export default function SpeakingPractice() {
             {selectedCharacter && (
                 <AvatarStage
                     state={avatarState}
-                    getLevel={getLevel}
+                    getLevel={getAvatarLevel}
                     characterName={selectedCharacter.name}
                     subtitle={conversationId !== null ? lastReply : undefined}
                 />
@@ -482,10 +537,10 @@ export default function SpeakingPractice() {
                                     }`}
                                 >
                                     <p className="whitespace-pre-wrap">{message.text}</p>
-                                    {message.role === "assistant" && message.audioSrc && (
+                                    {message.role === "assistant" && (message.audioSrc || isSpeechSupported) && (
                                         <button
                                             type="button"
-                                            onClick={() => playAudio(message.audioSrc as string)}
+                                            onClick={() => playReply(message.text, message.audioSrc)}
                                             className="mt-1 inline-flex items-center gap-1 text-xs text-indigo-600 hover:underline dark:text-indigo-400"
                                         >
                                             <Volume2 size={14} /> Nghe lại
