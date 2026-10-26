@@ -17,11 +17,18 @@ namespace LanguageLearning.Persistence.Configuration
                 .HasMaxLength(20);
             builder.Property(c => c.StartAt).IsRequired();
             builder.Property(c => c.UserId).IsRequired();
+            builder.Property(c => c.LanguageCode)
+                .IsRequired()
+                .HasMaxLength(10);
 
             builder.HasOne<Users>()
                 .WithMany()
                 .HasForeignKey(c => c.UserId)
                 .OnDelete(DeleteBehavior.Cascade);
+            builder.HasOne(c => c.SpeakingLanguages)
+                .WithMany()
+                .HasForeignKey(c => c.LanguageCode)
+                .OnDelete(DeleteBehavior.Restrict);
             builder.HasIndex(c => new { c.UserId, c.StartAt });
         }
     }

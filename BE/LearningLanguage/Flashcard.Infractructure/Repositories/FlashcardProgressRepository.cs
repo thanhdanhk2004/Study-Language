@@ -36,7 +36,7 @@ namespace Flashcard.Infractructure.Repositories
             }
         }
 
-        public async Task<FlashcardProgress> GetFlashcardProgressByFlashcardIdAsync(int flashcardId)
+        public async Task<FlashcardProgress?> GetFlashcardProgressAsync(int flashcardId, int userId)
         {
             try
             {
@@ -44,7 +44,7 @@ namespace Flashcard.Infractructure.Repositories
                 {
                     throw new ArgumentException("Flashcard ID must be greater than zero.", nameof(flashcardId));
                 }
-                return await _context.FlashcardProgresses.FirstOrDefaultAsync(fp => fp.FlashcardId == flashcardId);
+                return await _context.FlashcardProgresses.FirstOrDefaultAsync(fp => fp.FlashcardId == flashcardId && fp.UserId == userId);
             }
             catch (Exception ex)
             {
@@ -52,7 +52,7 @@ namespace Flashcard.Infractructure.Repositories
             }
         }
 
-        public async Task<Dictionary<string, int>> GetInfoFlashcardProgressAsync(int flashcardSetId)
+        public async Task<Dictionary<string, int>> GetInfoFlashcardProgressAsync(int flashcardSetId, int userId)
         {
             try
             {
@@ -68,27 +68,17 @@ namespace Flashcard.Infractructure.Repositories
                     ["TotalStartedFlashcards"] = 0,
                 };
 
-                var listProgress = await _context.FlashcardSets.Join(_context.Flashcards, fs => fs.FlashcardSetId, f => f.FlashcardSetId, (fs, f) => new { fs, f })
-                    .Join(_context.FlashcardProgresses, ff => ff.f.FlashcardId, fp => fp.FlashcardId, (ff, fp) => new { ff.fs, ff.f, fp })
-                    .Where(x => x.fs.FlashcardSetId == flashcardSetId)
-                    .GroupBy(x => 1)
-                    .Select(g => new
-                    {
-                        TotalFlashcards = g.Count(),
-                        LearnedFlashcards = g.Count(x => x.fp.IsLearned),
-                        NotLearnedFlashcards = g.Count(x => !x.fp.IsLearned),
-                        StartedFlashcards = g.Count(x => x.fp.IsStared),
-                    }).AsNoTracking()
-                    .ToListAsync();
+                // Progress rows are created lazily per user, so a flashcard without one counts as not learned / not starred.
+                int totalFlashcards = await _context.Flashcards.CountAsync(f => f.FlashcardSetId == flashcardSetId);
+                var userProgresses = _context.FlashcardProgresses
+                    .Where(fp => fp.UserId == userId && fp.Flashcard.FlashcardSetId == flashcardSetId);
+                int learnedFlashcards = await userProgresses.CountAsync(fp => fp.IsLearned);
+                int starredFlashcards = await userProgresses.CountAsync(fp => fp.IsStared);
 
-                if (listProgress.Any())
-                {
-                    var progress = listProgress.First();
-                    dicFlashcardProgress["TotalFlashcards"] = progress.TotalFlashcards;
-                    dicFlashcardProgress["TotalLearnedFlashcards"] = progress.LearnedFlashcards;
-                    dicFlashcardProgress["TotalUnlearnedFlashcards"] = progress.NotLearnedFlashcards;
-                    dicFlashcardProgress["TotalStartedFlashcards"] = progress.StartedFlashcards;
-                }
+                dicFlashcardProgress["TotalFlashcards"] = totalFlashcards;
+                dicFlashcardProgress["TotalLearnedFlashcards"] = learnedFlashcards;
+                dicFlashcardProgress["TotalUnlearnedFlashcards"] = totalFlashcards - learnedFlashcards;
+                dicFlashcardProgress["TotalStartedFlashcards"] = starredFlashcards;
                 return dicFlashcardProgress;
                     
             }

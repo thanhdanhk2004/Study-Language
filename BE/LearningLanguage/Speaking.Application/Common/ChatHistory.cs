@@ -10,9 +10,11 @@ namespace Speaking.Application.Common
         private const string OpeningPrompt = "(The conversation starts now. Greet me first and ask an opening question.)";
         private const string BrevityInstruction = " Keep every reply short and natural for spoken conversation: 1 to 3 sentences, no long explanations.";
 
-        public static string BuildSystemPrompt(Characters character, string? topic)
+        public static string BuildSystemPrompt(Characters character, SpeakingLanguages language, string? topic)
         {
-            var prompt = character.SystemPrompt + BrevityInstruction;
+            var prompt = character.SystemPrompt + BrevityInstruction +
+                         $" The learner is practicing {language.Name}: always reply only in {language.Name}," +
+                         " even when the learner uses another language.";
             if (!string.IsNullOrWhiteSpace(topic))
                 prompt += $" Topic for this conversation: {topic}.";
             return prompt;

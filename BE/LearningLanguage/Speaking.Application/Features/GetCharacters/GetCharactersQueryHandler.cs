@@ -22,8 +22,7 @@ namespace Speaking.Application.Features.GetCharacters
                     Id = c.Id,
                     Name = c.Name,
                     Description = c.Description,
-                    Avatar = c.Avatar,
-                    LanguageCode = c.LanguageCode
+                    Avatar = c.Avatar
                 }).ToList();
                 return ResultBase<List<CharacterDto>>.Success(dtos);
             }

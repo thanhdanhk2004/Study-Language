@@ -25,6 +25,7 @@ namespace Speaking.Application.Features.GetConversation
                 {
                     Id = conversation.Id,
                     CharacterId = conversation.CharacterId,
+                    LanguageCode = conversation.LanguageCode,
                     Topic = conversation.Topic,
                     Summary = conversation.Summary,
                     Status = conversation.Status.ToString(),

@@ -7,11 +7,9 @@ namespace Flashcard.Application.Features.Flashcards.Create
     public class CreateFlashcardCommandHandler : IRequestHandler<CreateFlashcardCommand, ResultBase<int>>
     {
         private readonly IFlashcardRepository _flashcardRepository;
-        private readonly IFlashcardProgressRepository _flashcardProgressRepository;
-        public CreateFlashcardCommandHandler(IFlashcardRepository flashcardRepository, IFlashcardProgressRepository flashcardProgressRepository)
+        public CreateFlashcardCommandHandler(IFlashcardRepository flashcardRepository)
         {
             _flashcardRepository = flashcardRepository;
-            _flashcardProgressRepository = flashcardProgressRepository;
         }
         public async Task<ResultBase<int>> Handle(CreateFlashcardCommand request, CancellationToken cancellationToken)
         {
@@ -29,15 +27,7 @@ namespace Flashcard.Application.Features.Flashcards.Create
             int result = await _flashcardRepository.CreateFlashcardAsync(flashcard);
             if (result == 0)
                 return ResultBase<int>.Failure(new Error("Failed to create flashcard"));
-            Flashcard.Domain.Entities.FlashcardProgress flashcardProgress = new Flashcard.Domain.Entities.FlashcardProgress
-            {
-                FlashcardId = flashcard.FlashcardId,
-                IsLearned = false,
-                IsStared = false
-            };
-            bool progressResult = await _flashcardProgressRepository.CreateFlashcardProgressAsync(flashcardProgress);
-            if (progressResult == false)
-                return ResultBase<int>.Failure(new Error("Failed to create flashcard progress"));
+            // Progress is per user and created on first learn/star (see UpdateFlashcardProgresHandler).
             return ResultBase<int>.Success(result);
         }
     }

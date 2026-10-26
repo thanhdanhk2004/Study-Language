@@ -19,7 +19,12 @@ type Character = {
     name: string;
     description: string;
     avatar: string;
-    languageCode: string;
+};
+
+type Language = {
+    code: string;
+    displayName: string;
+    voices: string[];
 };
 
 type TurnResponse = {
@@ -57,22 +62,20 @@ function pickRecorderMimeType(): string {
     return candidates.find((type) => MediaRecorder.isTypeSupported(type)) ?? "";
 }
 
-const VOICE_OPTIONS = [
-    { id: "", label: "Theo nhân vật (mặc định)" },
-    { id: "Zephyr", label: "Zephyr" },
-    { id: "Puck", label: "Puck" },
-    { id: "Charon", label: "Charon" },
-    { id: "Kore", label: "Kore" },
-    { id: "Fenrir", label: "Fenrir" },
-    { id: "Leda", label: "Leda" },
-    { id: "Aoede", label: "Aoede" },
-];
+// "ja-JP-NanamiNeural" -> "Nanami (ja-JP)"
+function voiceLabel(voice: string): string {
+    const parts = voice.split("-");
+    if (parts.length < 3) return voice;
+    return `${parts.slice(2).join("-").replace(/Neural$/, "")} (${parts[0]}-${parts[1]})`;
+}
 
 const SPEED_OPTIONS = [0.75, 1, 1.25, 1.5];
 
 export default function SpeakingPractice() {
     const [characters, setCharacters] = useState<Character[]>([]);
     const [selectedId, setSelectedId] = useState<number | null>(null);
+    const [languages, setLanguages] = useState<Language[]>([]);
+    const [languageCode, setLanguageCode] = useState("");
     const [topic, setTopic] = useState("");
     const [conversationId, setConversationId] = useState<number | null>(null);
     const [messages, setMessages] = useState<ChatMessage[]>([]);
@@ -94,24 +97,35 @@ export default function SpeakingPractice() {
     const { play, stop, unlock, getLevel, isSpeaking } = useAudioPlayer();
 
     const selectedCharacter = characters.find((c) => c.id === selectedId) ?? null;
+    const selectedLanguage = languages.find((l) => l.code === languageCode) ?? null;
+    const voiceOptions = [
+        { id: "", label: "Theo nhân vật (mặc định)" },
+        ...(selectedLanguage?.voices ?? []).map((voice) => ({ id: voice, label: voiceLabel(voice) })),
+    ];
     const isActive = conversationId !== null && summary === null;
     const avatarState: AvatarState = isSpeaking ? "speaking" : isBusy ? "thinking" : isRecording ? "listening" : "idle";
     const lastReply = [...messages].reverse().find((message) => message.role === "assistant")?.text;
 
     useEffect(() => {
-        async function loadCharacters() {
+        async function loadOptions() {
             try {
-                const response = await authApis().get<ApiResult<Character[]>>(endpoints.getSpeakingCharacters);
-                const list = response.data?.value ?? [];
-                setCharacters(list);
-                if (list.length > 0) setSelectedId(list[0].id);
+                const [characterResponse, languageResponse] = await Promise.all([
+                    authApis().get<ApiResult<Character[]>>(endpoints.getSpeakingCharacters),
+                    authApis().get<ApiResult<Language[]>>(endpoints.getSpeakingLanguages),
+                ]);
+                const characterList = characterResponse.data?.value ?? [];
+                const languageList = languageResponse.data?.value ?? [];
+                setCharacters(characterList);
+                setLanguages(languageList);
+                if (characterList.length > 0) setSelectedId(characterList[0].id);
+                if (languageList.length > 0) setLanguageCode(languageList[0].code);
             } catch (err) {
                 setError(errorMessage(err));
             } finally {
                 setIsLoadingCharacters(false);
             }
         }
-        loadCharacters();
+        loadOptions();
     }, []);
 
     useEffect(() => {
@@ -136,8 +150,14 @@ export default function SpeakingPractice() {
         return turn.replyAudioBase64 ? `data:${turn.audioMimeType};base64,${turn.replyAudioBase64}` : null;
     }
 
+    function selectLanguage(code: string) {
+        setLanguageCode(code);
+        // Voices belong to one language, so an override picked for another language no longer applies.
+        setVoiceOverride("");
+    }
+
     async function startConversation() {
-        if (selectedId === null) return;
+        if (selectedId === null || !languageCode) return;
         unlock();
         setError("");
         setIsBusy(true);
@@ -145,6 +165,7 @@ export default function SpeakingPractice() {
         try {
             const response = await authApis().post<ApiResult<TurnResponse>>(endpoints.speakingConversations, {
                 characterId: selectedId,
+                languageCode,
                 topic: topic.trim() || null,
                 voiceId: voiceOverride || null,
             });
@@ -308,7 +329,7 @@ export default function SpeakingPractice() {
                             onChange={(e) => setVoiceOverride(e.target.value)}
                             className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white text-gray-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                         >
-                            {VOICE_OPTIONS.map((voice) => (
+                            {voiceOptions.map((voice) => (
                                 <option key={voice.id} value={voice.id}>
                                     {voice.label}
                                 </option>
@@ -352,7 +373,27 @@ export default function SpeakingPractice() {
 
             {conversationId === null && (
                 <div className="rounded-xl border border-indigo-200 bg-white p-4 space-y-4 dark:border-slate-800 dark:bg-slate-900">
-                    <h2 className="font-semibold text-gray-900 dark:text-slate-100">1. Chọn nhân vật</h2>
+                    <h2 className="font-semibold text-gray-900 dark:text-slate-100">1. Chọn ngôn ngữ muốn luyện</h2>
+                    {!isLoadingCharacters && (
+                        <div className="flex flex-wrap gap-2">
+                            {languages.map((language) => (
+                                <button
+                                    key={language.code}
+                                    type="button"
+                                    aria-pressed={languageCode === language.code}
+                                    onClick={() => selectLanguage(language.code)}
+                                    className={`min-h-11 rounded-full border px-4 text-sm font-medium transition-colors ${
+                                        languageCode === language.code
+                                            ? "border-indigo-600 bg-indigo-600 text-white"
+                                            : "border-gray-300 text-gray-700 hover:bg-gray-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                                    }`}
+                                >
+                                    {language.displayName}
+                                </button>
+                            ))}
+                        </div>
+                    )}
+                    <h2 className="font-semibold text-gray-900 dark:text-slate-100">2. Chọn nhân vật</h2>
                     {isLoadingCharacters ? (
                         <div className="flex items-center gap-2 text-gray-500"><Loader2 className="animate-spin" size={18} /> Đang tải...</div>
                     ) : characters.length === 0 ? (
@@ -372,18 +413,17 @@ export default function SpeakingPractice() {
                                     }`}
                                 >
                                     <div className="font-semibold text-gray-900 dark:text-slate-100">{character.name}</div>
-                                    <div className="text-xs text-gray-500 dark:text-slate-400">{character.languageCode}</div>
                                     <p className="mt-1 text-sm text-gray-600 dark:text-slate-300">{character.description}</p>
                                 </button>
                             ))}
                         </div>
                     )}
                     <div>
-                        <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">2. Chủ đề (không bắt buộc)</label>
+                        <label className="block text-sm font-medium text-gray-700 dark:text-slate-300 mb-1">3. Chủ đề (không bắt buộc)</label>
                         <input
                             value={topic}
                             onChange={(e) => setTopic(e.target.value)}
-                            placeholder="Ví dụ: ordering coffee"
+                            placeholder="Ví dụ: gọi đồ uống ở quán cà phê"
                             maxLength={200}
                             className="w-full rounded-lg border border-gray-300 px-3 py-2 text-sm bg-white text-gray-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100"
                         />
@@ -391,7 +431,7 @@ export default function SpeakingPractice() {
                     <button
                         type="button"
                         onClick={startConversation}
-                        disabled={isBusy || selectedId === null}
+                        disabled={isBusy || selectedId === null || !languageCode}
                         className="inline-flex items-center gap-2 rounded-lg bg-indigo-600 px-4 py-2 text-sm font-medium text-white hover:bg-indigo-700 disabled:opacity-50"
                     >
                         {isBusy ? <Loader2 className="animate-spin" size={16} /> : <Play size={16} />}
@@ -407,9 +447,9 @@ export default function SpeakingPractice() {
                             <div className="font-semibold text-gray-900 dark:text-slate-100">
                                 {summary ? "Đã kết thúc" : "Đang hội thoại"}
                             </div>
-                            {topic.trim() && (
-                                <div className="text-xs text-gray-500 dark:text-slate-400">{topic.trim()}</div>
-                            )}
+                            <div className="text-xs text-gray-500 dark:text-slate-400">
+                                {[selectedLanguage?.displayName, topic.trim()].filter(Boolean).join(" · ")}
+                            </div>
                         </div>
                         {isActive ? (
                             <button

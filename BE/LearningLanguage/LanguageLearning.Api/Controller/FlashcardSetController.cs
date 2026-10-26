@@ -107,6 +107,7 @@ namespace LanguageLearning.Api.Controller
             var query = new GetFlashcardProgressQuery
             {
                 FlashcardSetId = flashcardSetId,
+                UserId = int.Parse(userId),
             };
             var result = await _meidatR.Send(query);
             return Ok(result);

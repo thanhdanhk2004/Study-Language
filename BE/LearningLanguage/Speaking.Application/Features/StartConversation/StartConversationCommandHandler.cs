@@ -11,17 +11,20 @@ namespace Speaking.Application.Features.StartConversation
     public class StartConversationCommandHandler : IRequestHandler<StartConversationCommand, ResultBase<SpeakingTurnResponse>>
     {
         private readonly ICharacterRepository _characterRepository;
+        private readonly ISpeakingLanguageRepository _languageRepository;
         private readonly IConversationRepository _conversationRepository;
         private readonly IAiChatService _chatService;
         private readonly ITextToSpeechService _ttsService;
 
         public StartConversationCommandHandler(
             ICharacterRepository characterRepository,
+            ISpeakingLanguageRepository languageRepository,
             IConversationRepository conversationRepository,
             IAiChatService chatService,
             ITextToSpeechService ttsService)
         {
             _characterRepository = characterRepository;
+            _languageRepository = languageRepository;
             _conversationRepository = conversationRepository;
             _chatService = chatService;
             _ttsService = ttsService;
@@ -35,14 +38,23 @@ namespace Speaking.Application.Features.StartConversation
                 if (character == null)
                     return ResultBase<SpeakingTurnResponse>.Failure(new Error("Character not found."));
 
+                var language = await _languageRepository.GetByCodeAsync(request.LanguageCode, cancellationToken);
+                if (language == null)
+                    return ResultBase<SpeakingTurnResponse>.Failure(new Error("Language is not supported."));
+
+                var characterVoice = await _characterRepository.GetVoiceAsync(character.Id, language.Code, cancellationToken);
+                if (characterVoice == null)
+                    return ResultBase<SpeakingTurnResponse>.Failure(new Error($"{character.Name} does not speak {language.Name} yet."));
+
                 // Generate the greeting before persisting so a provider failure leaves no empty conversation behind.
-                var systemPrompt = ChatHistory.BuildSystemPrompt(character, request.Topic);
+                var systemPrompt = ChatHistory.BuildSystemPrompt(character, language, request.Topic);
                 var greeting = await _chatService.GenerateReplyAsync(systemPrompt, ChatHistory.ToTurns(Array.Empty<Messages>()), cancellationToken);
 
                 var now = DateTime.UtcNow;
                 var conversation = new Conversations
                 {
                     CharacterId = character.Id,
+                    LanguageCode = language.Code,
                     UserId = request.UserId,
                     Topic = request.Topic,
                     Status = ConversationStatus.Active,
@@ -64,7 +76,7 @@ namespace Speaking.Application.Features.StartConversation
                     ReplyText = greeting,
                     ReplyAudioBase64 = await TrySynthesizeAsync(
                         greeting,
-                        string.IsNullOrWhiteSpace(request.VoiceId) ? character.VoiceId : request.VoiceId,
+                        VoiceSelector.Resolve(request.VoiceId, characterVoice, language.Code),
                         cancellationToken)
                 });
             }

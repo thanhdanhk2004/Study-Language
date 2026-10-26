@@ -9,5 +9,6 @@ namespace Flashcard.Application.Features.FlashcardProgress.Get
     public class GetFlashcardProgressQuery:IRequest<ResultBase<GetFlashcardProgressQueryResponse>>
     {
         public int FlashcardSetId { get; set; }
+        public int UserId { get; set; }
     }
 }

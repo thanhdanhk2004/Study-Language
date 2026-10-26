@@ -8,19 +8,28 @@ namespace Speaking.Application.Features.EndConversation
 {
     public class EndConversationCommandHandler : IRequestHandler<EndConversationCommand, ResultBase<EndConversationResponse>>
     {
-        private const string SummaryPrompt =
-            "You review an English speaking-practice conversation between a learner (User) and a partner (Assistant). " +
-            "Write a short summary in 3-4 sentences: what was discussed, the learner's most frequent mistakes, " +
-            "and one concrete suggestion to improve. Address the learner as 'you'.";
+        // The app UI is Vietnamese, so feedback is written in Vietnamese whatever language is being practiced.
+        private const string FeedbackLanguage = "Vietnamese";
 
         private readonly IConversationRepository _conversationRepository;
+        private readonly ISpeakingLanguageRepository _languageRepository;
         private readonly IAiChatService _chatService;
 
-        public EndConversationCommandHandler(IConversationRepository conversationRepository, IAiChatService chatService)
+        public EndConversationCommandHandler(
+            IConversationRepository conversationRepository,
+            ISpeakingLanguageRepository languageRepository,
+            IAiChatService chatService)
         {
             _conversationRepository = conversationRepository;
+            _languageRepository = languageRepository;
             _chatService = chatService;
         }
+
+        private static string BuildSummaryPrompt(string practiceLanguage) =>
+            $"You review a {practiceLanguage} speaking-practice conversation between a learner (User) and a partner (Assistant). " +
+            $"Write a short summary in {FeedbackLanguage}, in 3-4 sentences: what was discussed, the learner's most frequent " +
+            $"mistakes in {practiceLanguage} (quote the corrected {practiceLanguage} phrase), and one concrete suggestion to improve. " +
+            "Address the learner directly.";
 
         public async Task<ResultBase<EndConversationResponse>> Handle(EndConversationCommand request, CancellationToken cancellationToken)
         {
@@ -40,13 +49,14 @@ namespace Speaking.Application.Features.EndConversation
                 {
                     try
                     {
+                        var language = await _languageRepository.GetByCodeAsync(conversation.LanguageCode, cancellationToken);
                         var transcript = string.Join("\n", messages.Select(m => $"{m.Role}: {m.Content}"));
                         // Needs more room than a spoken reply: it must cover topic, mistakes, and a suggestion.
                         summary = await _chatService.GenerateReplyAsync(
-                            SummaryPrompt,
+                            BuildSummaryPrompt(language?.Name ?? conversation.LanguageCode),
                             new[] { new ChatTurn(MessageRole.User, transcript) },
                             cancellationToken,
-                            maxOutputTokens: 400);
+                            maxOutputTokens: 600);
                     }
                     catch
                     {

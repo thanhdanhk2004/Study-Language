@@ -11,6 +11,8 @@ namespace Speaking.Domain.Entities
         public ConversationStatus Status { get; set; } = ConversationStatus.Active;
         public int CharacterId { get; set; }
         public Characters Characters { get; set; }
+        public string LanguageCode { get; set; }
+        public SpeakingLanguages SpeakingLanguages { get; set; }
         public int UserId { get; set; }
         public DateTime StartAt { get; set; }
         public DateTime? EndAt { get; set; }

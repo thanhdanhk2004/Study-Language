@@ -7,9 +7,9 @@ namespace Flashcard.Domain.IRepositories
 {
     public interface IFlashcardProgressRepository
     {
-        Task<Dictionary<string, int>> GetInfoFlashcardProgressAsync(int flashcardSetId);
+        Task<Dictionary<string, int>> GetInfoFlashcardProgressAsync(int flashcardSetId, int userId);
         Task<bool> UpdateFlashcardProgressAsync(FlashcardProgress flashcardProgress);
         Task<bool> CreateFlashcardProgressAsync(FlashcardProgress flashcardProgress);
-        Task<FlashcardProgress> GetFlashcardProgressByFlashcardIdAsync(int flashcardId);
+        Task<FlashcardProgress?> GetFlashcardProgressAsync(int flashcardId, int userId);
     }
 }

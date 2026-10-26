@@ -14,14 +14,16 @@ namespace Speaking.Infractructure
         {
             services.Configure<GeminiOptions>(configuration.GetSection("Gemini"));
             services.Configure<GroqOptions>(configuration.GetSection("Groq"));
+            services.Configure<AzureSpeechOptions>(configuration.GetSection("AzureSpeech"));
 
             services.AddTransient<RetryHandler>();
             services.AddHttpClient<IAiChatService, GeminiChatService>().AddHttpMessageHandler<RetryHandler>();
-            services.AddHttpClient<ITextToSpeechService, GeminiTtsService>().AddHttpMessageHandler<RetryHandler>();
+            services.AddHttpClient<ITextToSpeechService, AzureTtsService>().AddHttpMessageHandler<RetryHandler>();
             // Groq receives a one-shot audio stream, so it cannot be replayed by RetryHandler.
             services.AddHttpClient<ISpeechToTextService, GroqSpeechToTextService>();
 
             services.AddScoped<ICharacterRepository, CharacterRepository>();
+            services.AddScoped<ISpeakingLanguageRepository, SpeakingLanguageRepository>();
             services.AddScoped<IConversationRepository, ConversationRepository>();
             return services;
         }

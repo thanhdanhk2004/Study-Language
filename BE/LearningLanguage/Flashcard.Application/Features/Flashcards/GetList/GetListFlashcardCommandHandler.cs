@@ -22,17 +22,22 @@ namespace Flashcard.Application.Features.Flashcards.GetList
                 {
                     return ResultBase<List<GetListResponseCommand>>.Failure(new Error("Request is null"));
                 }
-                var listFlashcard = await _flashcardRepository.GetAllFlashcardsAsync(request.flashcardSetId);
-                var listFlashcardResponse = listFlashcard.Select(f => new GetListResponseCommand
+                var listFlashcard = await _flashcardRepository.GetAllFlashcardsAsync(request.flashcardSetId, request.UserId);
+                var listFlashcardResponse = listFlashcard.Select(f =>
                 {
-                    FlashcardSetId = f.FlashcardSetId,
-                    FlashcardId = f.FlashcardId,
-                    Vobcabulary = f.Vobcabulary,
-                    Meaning = f.Mean,
-                    Example = f.Example,
-                    Image = f.Image,
-                    IsLearned = f.UserFlashcardProgress?.IsLearned ?? false,
-                    IsStared = f.UserFlashcardProgress?.IsStared ?? false
+                    // Only the requesting user's progress row is loaded.
+                    var progress = f.FlashcardProgresses.FirstOrDefault();
+                    return new GetListResponseCommand
+                    {
+                        FlashcardSetId = f.FlashcardSetId,
+                        FlashcardId = f.FlashcardId,
+                        Vobcabulary = f.Vobcabulary,
+                        Meaning = f.Mean,
+                        Example = f.Example,
+                        Image = f.Image,
+                        IsLearned = progress?.IsLearned ?? false,
+                        IsStared = progress?.IsStared ?? false
+                    };
                 }).ToList();
                 return ResultBase<List<GetListResponseCommand>>.Success(listFlashcardResponse);
             }

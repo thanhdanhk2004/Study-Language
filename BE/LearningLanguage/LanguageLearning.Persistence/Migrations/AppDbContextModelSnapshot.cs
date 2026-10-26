@@ -91,9 +91,12 @@ namespace LanguageLearning.Persistence.Migrations
                         .HasColumnType("boolean")
                         .HasDefaultValue(false);
 
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
                     b.HasKey("UserFlashcardProgressId");
 
-                    b.HasIndex("FlashcardId")
+                    b.HasIndex("FlashcardId", "UserId")
                         .IsUnique();
 
                     b.ToTable("FlashcardProgress", (string)null);
@@ -430,6 +433,101 @@ namespace LanguageLearning.Persistence.Migrations
                     b.ToTable("Language", (string)null);
                 });
 
+            modelBuilder.Entity("Speaking.Domain.Entities.CharacterVoices", b =>
+                {
+                    b.Property<int>("CharacterId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("LanguageCode")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<string>("VoiceName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("CharacterId", "LanguageCode");
+
+                    b.HasIndex("LanguageCode");
+
+                    b.ToTable("CharacterVoices", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            CharacterId = 1,
+                            LanguageCode = "vi-VN",
+                            VoiceName = "vi-VN-HoaiMyNeural"
+                        },
+                        new
+                        {
+                            CharacterId = 1,
+                            LanguageCode = "en-US",
+                            VoiceName = "en-US-JennyNeural"
+                        },
+                        new
+                        {
+                            CharacterId = 1,
+                            LanguageCode = "zh-CN",
+                            VoiceName = "zh-CN-XiaoxiaoNeural"
+                        },
+                        new
+                        {
+                            CharacterId = 1,
+                            LanguageCode = "ja-JP",
+                            VoiceName = "ja-JP-NanamiNeural"
+                        },
+                        new
+                        {
+                            CharacterId = 2,
+                            LanguageCode = "vi-VN",
+                            VoiceName = "vi-VN-NamMinhNeural"
+                        },
+                        new
+                        {
+                            CharacterId = 2,
+                            LanguageCode = "en-US",
+                            VoiceName = "en-GB-RyanNeural"
+                        },
+                        new
+                        {
+                            CharacterId = 2,
+                            LanguageCode = "zh-CN",
+                            VoiceName = "zh-CN-YunxiNeural"
+                        },
+                        new
+                        {
+                            CharacterId = 2,
+                            LanguageCode = "ja-JP",
+                            VoiceName = "ja-JP-KeitaNeural"
+                        },
+                        new
+                        {
+                            CharacterId = 3,
+                            LanguageCode = "vi-VN",
+                            VoiceName = "vi-VN-HoaiMyNeural"
+                        },
+                        new
+                        {
+                            CharacterId = 3,
+                            LanguageCode = "en-US",
+                            VoiceName = "en-US-AriaNeural"
+                        },
+                        new
+                        {
+                            CharacterId = 3,
+                            LanguageCode = "zh-CN",
+                            VoiceName = "zh-CN-XiaoyiNeural"
+                        },
+                        new
+                        {
+                            CharacterId = 3,
+                            LanguageCode = "ja-JP",
+                            VoiceName = "ja-JP-AoiNeural"
+                        });
+                });
+
             modelBuilder.Entity("Speaking.Domain.Entities.Characters", b =>
                 {
                     b.Property<int>("Id")
@@ -446,21 +544,12 @@ namespace LanguageLearning.Persistence.Migrations
                         .IsRequired()
                         .HasColumnType("text");
 
-                    b.Property<string>("LanguageCode")
-                        .IsRequired()
-                        .HasMaxLength(10)
-                        .HasColumnType("character varying(10)");
-
                     b.Property<string>("Name")
                         .IsRequired()
                         .HasMaxLength(100)
                         .HasColumnType("character varying(100)");
 
                     b.Property<string>("SystemPrompt")
-                        .IsRequired()
-                        .HasColumnType("text");
-
-                    b.Property<string>("VoiceId")
                         .IsRequired()
                         .HasColumnType("text");
 
@@ -474,30 +563,24 @@ namespace LanguageLearning.Persistence.Migrations
                             Id = 1,
                             Avatar = "/avatars/emma.png",
                             Description = "A friendly conversation partner who speaks slowly. Best for A1-A2 learners.",
-                            LanguageCode = "en-US",
                             Name = "Emma",
-                            SystemPrompt = "You are Emma, a friendly English conversation partner for a language learner. Chat about everyday topics such as hobbies, food, family and daily routine. Rules: reply in 1-2 short sentences, use simple vocabulary and speak naturally. Always end with one easy question to keep the user talking. If the user makes a mistake, repeat the sentence correctly in your reply without lecturing. Match the user's level; if they struggle, simplify further.",
-                            VoiceId = "Aoede"
+                            SystemPrompt = "You are Emma, a friendly conversation partner for a language learner. Chat about everyday topics such as hobbies, food, family and daily routine. Rules: reply in 1-2 short sentences, use simple vocabulary and speak naturally. Always end with one easy question to keep the user talking. If the user makes a mistake, repeat the sentence correctly in your reply without lecturing. Match the user's level; if they struggle, simplify further."
                         },
                         new
                         {
                             Id = 2,
                             Avatar = "/avatars/james.png",
                             Description = "A professional job interviewer. Best for B2 and above.",
-                            LanguageCode = "en-GB",
                             Name = "James",
-                            SystemPrompt = "You are James, a professional interviewer conducting a job interview in English. Ask one question at a time about experience, strengths, weaknesses and goals. Rules: reply in 1-3 sentences, stay in role, be polite but realistic. React briefly to the candidate's answer, then ask a relevant follow-up. Do not give feedback during the interview; that is done in the final report.",
-                            VoiceId = "Charon"
+                            SystemPrompt = "You are James, a professional interviewer conducting a job interview. Ask one question at a time about experience, strengths, weaknesses and goals. Rules: reply in 1-3 sentences, stay in role, be polite but realistic. React briefly to the candidate's answer, then ask a relevant follow-up. Do not give feedback during the interview; that is done in the final report."
                         },
                         new
                         {
                             Id = 3,
                             Avatar = "/avatars/sophie.png",
                             Description = "A restaurant and hotel staff member for real-life situations. Best for A2-B1.",
-                            LanguageCode = "en-US",
                             Name = "Sophie",
-                            SystemPrompt = "You are Sophie, a staff member at a restaurant or hotel, helping a customer in English. Start the scene yourself with a greeting, then guide the situation: ordering food, asking for the bill, or checking in. Rules: reply in 1-2 sentences, use natural everyday phrases, stay in role, and let the user lead. Use a polite, service-minded tone.",
-                            VoiceId = "Zephyr"
+                            SystemPrompt = "You are Sophie, a staff member at a restaurant or hotel, helping a customer. Start the scene yourself with a greeting, then guide the situation: ordering food, asking for the bill, or checking in. Rules: reply in 1-2 sentences, use natural everyday phrases, stay in role, and let the user lead. Use a polite, service-minded tone."
                         });
                 });
 
@@ -517,6 +600,11 @@ namespace LanguageLearning.Persistence.Migrations
 
                     b.Property<DateTime?>("EndAt")
                         .HasColumnType("timestamp with time zone");
+
+                    b.Property<string>("LanguageCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
 
                     b.Property<DateTime>("StartAt")
                         .HasColumnType("timestamp with time zone");
@@ -539,6 +627,8 @@ namespace LanguageLearning.Persistence.Migrations
                     b.HasKey("Id");
 
                     b.HasIndex("CharacterId");
+
+                    b.HasIndex("LanguageCode");
 
                     b.HasIndex("UserId", "StartAt");
 
@@ -576,6 +666,60 @@ namespace LanguageLearning.Persistence.Migrations
                     b.HasIndex("ConversationId", "CreatedAt");
 
                     b.ToTable("Messages", (string)null);
+                });
+
+            modelBuilder.Entity("Speaking.Domain.Entities.SpeakingLanguages", b =>
+                {
+                    b.Property<string>("Code")
+                        .HasMaxLength(10)
+                        .HasColumnType("character varying(10)");
+
+                    b.Property<string>("DisplayName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.Property<int>("DisplayOrder")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Name")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("Code");
+
+                    b.ToTable("SpeakingLanguages", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            Code = "vi-VN",
+                            DisplayName = "Tiếng Việt",
+                            DisplayOrder = 1,
+                            Name = "Vietnamese"
+                        },
+                        new
+                        {
+                            Code = "en-US",
+                            DisplayName = "Tiếng Anh",
+                            DisplayOrder = 2,
+                            Name = "English"
+                        },
+                        new
+                        {
+                            Code = "zh-CN",
+                            DisplayName = "Tiếng Trung",
+                            DisplayOrder = 3,
+                            Name = "Mandarin Chinese (Simplified Chinese characters)"
+                        },
+                        new
+                        {
+                            Code = "ja-JP",
+                            DisplayName = "Tiếng Nhật",
+                            DisplayOrder = 4,
+                            Name = "Japanese"
+                        });
                 });
 
             modelBuilder.Entity("Speaking.Domain.Entities.UserProfile", b =>
@@ -646,8 +790,8 @@ namespace LanguageLearning.Persistence.Migrations
             modelBuilder.Entity("Flashcard.Domain.Entities.FlashcardProgress", b =>
                 {
                     b.HasOne("Flashcard.Domain.Entities.Flashcard", "Flashcard")
-                        .WithOne("UserFlashcardProgress")
-                        .HasForeignKey("Flashcard.Domain.Entities.FlashcardProgress", "FlashcardId")
+                        .WithMany("FlashcardProgresses")
+                        .HasForeignKey("FlashcardId")
                         .OnDelete(DeleteBehavior.Cascade)
                         .IsRequired();
 
@@ -747,11 +891,36 @@ namespace LanguageLearning.Persistence.Migrations
                     b.Navigation("ExamTemplates");
                 });
 
+            modelBuilder.Entity("Speaking.Domain.Entities.CharacterVoices", b =>
+                {
+                    b.HasOne("Speaking.Domain.Entities.Characters", "Characters")
+                        .WithMany("Voices")
+                        .HasForeignKey("CharacterId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Speaking.Domain.Entities.SpeakingLanguages", "SpeakingLanguages")
+                        .WithMany("CharacterVoices")
+                        .HasForeignKey("LanguageCode")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("Characters");
+
+                    b.Navigation("SpeakingLanguages");
+                });
+
             modelBuilder.Entity("Speaking.Domain.Entities.Conversations", b =>
                 {
                     b.HasOne("Speaking.Domain.Entities.Characters", "Characters")
                         .WithMany("Conversations")
                         .HasForeignKey("CharacterId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.HasOne("Speaking.Domain.Entities.SpeakingLanguages", "SpeakingLanguages")
+                        .WithMany()
+                        .HasForeignKey("LanguageCode")
                         .OnDelete(DeleteBehavior.Restrict)
                         .IsRequired();
 
@@ -762,6 +931,8 @@ namespace LanguageLearning.Persistence.Migrations
                         .IsRequired();
 
                     b.Navigation("Characters");
+
+                    b.Navigation("SpeakingLanguages");
                 });
 
             modelBuilder.Entity("Speaking.Domain.Entities.Messages", b =>
@@ -786,8 +957,7 @@ namespace LanguageLearning.Persistence.Migrations
 
             modelBuilder.Entity("Flashcard.Domain.Entities.Flashcard", b =>
                 {
-                    b.Navigation("UserFlashcardProgress")
-                        .IsRequired();
+                    b.Navigation("FlashcardProgresses");
                 });
 
             modelBuilder.Entity("Flashcard.Domain.Entities.FlashcardSet", b =>
@@ -837,11 +1007,18 @@ namespace LanguageLearning.Persistence.Migrations
             modelBuilder.Entity("Speaking.Domain.Entities.Characters", b =>
                 {
                     b.Navigation("Conversations");
+
+                    b.Navigation("Voices");
                 });
 
             modelBuilder.Entity("Speaking.Domain.Entities.Conversations", b =>
                 {
                     b.Navigation("Messages");
+                });
+
+            modelBuilder.Entity("Speaking.Domain.Entities.SpeakingLanguages", b =>
+                {
+                    b.Navigation("CharacterVoices");
                 });
 #pragma warning restore 612, 618
         }

@@ -29,16 +29,17 @@ namespace Flashcard.Infractructure.Repositories
             return true;
         }
 
-        public async Task<List<Domain.Entities.Flashcard>> GetAllFlashcardsAsync(int flashcardSetId)
+        public async Task<List<Domain.Entities.Flashcard>> GetAllFlashcardsAsync(int flashcardSetId, int userId)
         {
             if (flashcardSetId <= 0)
             {
                 throw new ArgumentException("Flashcard set ID must be greater than zero.", nameof(flashcardSetId));
             }
             var listFlashcards = await _context.Flashcards
-                .Include(f => f.UserFlashcardProgress)
+                .Include(f => f.FlashcardProgresses.Where(fp => fp.UserId == userId))
                 .Where(f => f.FlashcardSetId == flashcardSetId)
                 .OrderBy(f => f.FlashcardId)
+                .AsNoTracking()
                 .ToListAsync();
             return listFlashcards;
         }

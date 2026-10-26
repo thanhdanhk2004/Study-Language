@@ -5,6 +5,9 @@ export async function uploadImageToCloudinary(file: File) {
 
     const CLOUD_NAME = process.env.NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME;
     const UPLOAD_PRESET = process.env.NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET || "";
+    if (!CLOUD_NAME || !UPLOAD_PRESET) {
+        throw new Error("Cloudinary is not configured: set NEXT_PUBLIC_CLOUDINARY_CLOUD_NAME and NEXT_PUBLIC_CLOUDINARY_UPLOAD_PRESET in .env.");
+    }
     const cld = new Cloudinary({
         cloud: {
             cloudName: CLOUD_NAME

@@ -24,7 +24,8 @@ namespace Flashcard.Application.Features.FlashcardSet.Get
                     FlashcardSetId = flashcardSet.FlashcardSetId,
                     FlashcardSetName = flashcardSet.FlashcardSetName,
                     FlashcardSetDescription = flashcardSet.FlashcardSetDescription,
-                    FlashcardStatus = flashcardSet.StatusFlashcard == 0 ? "Draft" : "Published"
+                    FlashcardStatus = flashcardSet.StatusFlashcard == 0 ? "Draft" : "Published",
+                    LanguageId = flashcardSet.LanguageID
                 };
                 return ResultBase<GetFlashcardSetResponse>.Success(response);
             }

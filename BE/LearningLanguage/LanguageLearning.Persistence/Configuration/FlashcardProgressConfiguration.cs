@@ -15,7 +15,8 @@ namespace LanguageLearning.Persistence.Configuration
             builder.HasKey(fp => fp.UserFlashcardProgressId);
             builder.Property(fp => fp.IsLearned).HasDefaultValue(false);
             builder.Property(fp => fp.IsStared).HasDefaultValue(false);
-
+            builder.Property(fp => fp.UserId).IsRequired();
+            builder.HasIndex(fp => new { fp.FlashcardId, fp.UserId }).IsUnique();
 
         }
     }

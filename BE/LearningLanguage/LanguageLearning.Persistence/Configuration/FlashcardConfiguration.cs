@@ -23,10 +23,10 @@ namespace LanguageLearning.Persistence.Configuration
                    .HasForeignKey(f => f.FlashcardSetId)
                    .OnDelete(DeleteBehavior.Cascade);
 
-            //Foreign key for UserFlashcardProgress
-            builder.HasOne(f => f.UserFlashcardProgress)
+            //Foreign key for FlashcardProgress (one progress row per user per flashcard)
+            builder.HasMany(f => f.FlashcardProgresses)
                    .WithOne(fp => fp.Flashcard)
-                   .HasForeignKey<FlashcardProgress>(fp => fp.FlashcardId)
+                   .HasForeignKey(fp => fp.FlashcardId)
                    .OnDelete(DeleteBehavior.Cascade);
         }
     }

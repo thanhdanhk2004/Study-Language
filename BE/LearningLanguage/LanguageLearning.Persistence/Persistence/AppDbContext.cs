@@ -34,6 +34,8 @@ namespace LanguageLearning.Persistence.Persistence
         public virtual DbSet<Speaking.Domain.Entities.Conversations> Conversations { get; set; }
         public virtual DbSet<Speaking.Domain.Entities.Messages> Messages { get; set; }
         public virtual DbSet<Speaking.Domain.Entities.UserProfile> UserProfiles { get; set; }
+        public virtual DbSet<Speaking.Domain.Entities.SpeakingLanguages> SpeakingLanguages { get; set; }
+        public virtual DbSet<Speaking.Domain.Entities.CharacterVoices> CharacterVoices { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfiguration(new UserConfiguration());
@@ -56,6 +58,8 @@ namespace LanguageLearning.Persistence.Persistence
             modelBuilder.ApplyConfiguration(new ConversationsConfiguration());
             modelBuilder.ApplyConfiguration(new MessageConfiguration());
             modelBuilder.ApplyConfiguration(new UserProfileConfiguration());
+            modelBuilder.ApplyConfiguration(new SpeakingLanguagesConfiguration());
+            modelBuilder.ApplyConfiguration(new CharacterVoicesConfiguration());
         }
 
     }

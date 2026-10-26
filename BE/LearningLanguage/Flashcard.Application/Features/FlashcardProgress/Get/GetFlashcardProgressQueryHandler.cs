@@ -18,7 +18,7 @@ namespace Flashcard.Application.Features.FlashcardProgress.Get
         {
             try
             {
-                Dictionary<string, int> infors = await _flashcardProgressRepository.GetInfoFlashcardProgressAsync(request.FlashcardSetId);
+                Dictionary<string, int> infors = await _flashcardProgressRepository.GetInfoFlashcardProgressAsync(request.FlashcardSetId, request.UserId);
                 GetFlashcardProgressQueryResponse result = new GetFlashcardProgressQueryResponse
                 {
                     TotalFlashcards = infors["TotalFlashcards"],

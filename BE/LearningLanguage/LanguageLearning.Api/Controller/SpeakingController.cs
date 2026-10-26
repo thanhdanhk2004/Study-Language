@@ -5,6 +5,7 @@ using Speaking.Application.Features.EndConversation;
 using Speaking.Application.Features.GetCharacters;
 using Speaking.Application.Features.GetConversation;
 using Speaking.Application.Features.GetConversations;
+using Speaking.Application.Features.GetLanguages;
 using Speaking.Application.Features.SendUserTurn;
 using Speaking.Application.Features.StartConversation;
 using System.Security.Claims;
@@ -26,6 +27,7 @@ namespace LanguageLearning.Api.Controller
         public class StartConversationRequest
         {
             public int CharacterId { get; set; }
+            public string LanguageCode { get; set; } = string.Empty;
             public string? Topic { get; set; }
             public string? VoiceId { get; set; }
         }
@@ -48,6 +50,12 @@ namespace LanguageLearning.Api.Controller
             return Ok(await _mediator.Send(new GetCharactersQuery()));
         }
 
+        [HttpGet("languages")]
+        public async Task<IActionResult> GetLanguages()
+        {
+            return Ok(await _mediator.Send(new GetLanguagesQuery()));
+        }
+
         [HttpPost("conversations")]
         public async Task<IActionResult> StartConversation([FromBody] StartConversationRequest body)
         {
@@ -57,6 +65,7 @@ namespace LanguageLearning.Api.Controller
             {
                 UserId = userId,
                 CharacterId = body.CharacterId,
+                LanguageCode = body.LanguageCode,
                 Topic = body.Topic,
                 VoiceId = body.VoiceId
             });

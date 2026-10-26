@@ -9,15 +9,18 @@ import {
     Layers,
     Loader2,
     NotebookText,
+    Pencil,
     RefreshCw,
     Shuffle,
     Star,
+    Volume2,
 } from "lucide-react";
 import { useParams, useRouter } from "next/navigation";
 import { useCallback, useEffect, useMemo, useRef, useState, type ReactNode } from "react";
 import { useLanguage } from "../Context/LanguageContext";
 import { authApis, endpoints } from "../../lib/api";
 import { startPageLoading, stopPageLoading } from "./PageProgressBar";
+import EditFlashcardModal from "./EditFlashcardModal";
 
 type StudyCard = {
     id: string;
@@ -31,6 +34,7 @@ type SetInfo = {
     name?: string;
     description?: string;
     status?: string;
+    languageId?: number;
 };
 
 type FlashcardSetApiResponse = {
@@ -38,6 +42,7 @@ type FlashcardSetApiResponse = {
         flashcardSetName?: string;
         flashcardSetDescription?: string;
         flashcardSetStatus?: string;
+        languageId?: number;
     };
 };
 
@@ -54,6 +59,13 @@ type FlashcardListApiResponse = {
 };
 
 const MASTERY_THRESHOLD = 5;
+
+// Keyed by the Language table's LanguageID.
+const SPEECH_LANG_BY_LANGUAGE_ID: Record<number, string> = {
+    1: "en-US",
+    2: "ja-JP",
+    3: "zh-CN",
+};
 
 function getProgressStorageKey(flashcardSetId: number) {
     return `flashcardProgress:${flashcardSetId}`;
@@ -96,6 +108,10 @@ export default function FlashcardStudy() {
     const [starredCardIds, setStarredCardIds] = useState<Set<string>>(() => new Set());
     const [isSavingStar, setIsSavingStar] = useState(false);
     const [starErrorCardId, setStarErrorCardId] = useState<string | null>(null);
+    // The card (and its audio button) only renders after data loads on the client, so this never causes a hydration mismatch.
+    const [isSpeechSupported] = useState(() => typeof window !== "undefined" && "speechSynthesis" in window);
+    const [isSpeaking, setIsSpeaking] = useState(false);
+    const [editingCard, setEditingCard] = useState<StudyCard | null>(null);
 
     useEffect(() => {
         if (Number.isNaN(flashcardSetId)) {
@@ -127,7 +143,7 @@ export default function FlashcardStudy() {
                     return;
                 }
 
-                setSetInfo({ name: setValue?.flashcardSetName, description: setValue?.flashcardSetDescription, status });
+                setSetInfo({ name: setValue?.flashcardSetName, description: setValue?.flashcardSetDescription, status, languageId: setValue?.languageId });
 
                 const rawCards = listResponse.data?.value ?? [];
                 const cards: StudyCard[] = rawCards.map((card, index) => ({
@@ -239,6 +255,17 @@ export default function FlashcardStudy() {
             { duration: 240, easing: "cubic-bezier(0.22, 1, 0.36, 1)" },
         );
     }, [currentCardId]);
+
+    // Stop reading the previous word when the card changes or the page unmounts.
+    useEffect(() => {
+        return () => {
+            if (typeof window !== "undefined" && "speechSynthesis" in window) {
+                window.speechSynthesis.cancel();
+            }
+            setIsSpeaking(false);
+        };
+    }, [currentCardId]);
+
     const currentReviewCount = currentCard ? progress[currentCard.id] ?? 0 : 0;
 
     const totalCards = orderedCards.length;
@@ -268,6 +295,7 @@ export default function FlashcardStudy() {
             if (
                 activeTab !== "study"
                 || !currentCard
+                || editingCard
                 || event.altKey
                 || event.ctrlKey
                 || event.metaKey
@@ -304,7 +332,7 @@ export default function FlashcardStudy() {
 
         window.addEventListener("keydown", handleKeyDown);
         return () => window.removeEventListener("keydown", handleKeyDown);
-    }, [activeTab, currentCard, handleNextCard, handlePreviousCard, visibleCards.length]);
+    }, [activeTab, currentCard, editingCard, handleNextCard, handlePreviousCard, visibleCards.length]);
 
     async function handleStarCurrentCard() {
         if (!currentCard || isSavingStar) return;
@@ -329,6 +357,36 @@ export default function FlashcardStudy() {
         } finally {
             setIsSavingStar(false);
         }
+    }
+
+    function handleSpeakCurrentCard() {
+        const word = currentCard?.front.trim();
+        if (!word || !isSpeechSupported) return;
+
+        const synth = window.speechSynthesis;
+        synth.cancel();
+
+        const lang = SPEECH_LANG_BY_LANGUAGE_ID[setInfo?.languageId ?? 1] ?? "en-US";
+        const utterance = new SpeechSynthesisUtterance(word);
+        utterance.lang = lang;
+        utterance.rate = 0.9;
+        const voice = synth.getVoices().find((v) => v.lang.replace("_", "-").toLowerCase().startsWith(lang.toLowerCase()));
+        if (voice) {
+            utterance.voice = voice;
+        }
+        utterance.onstart = () => setIsSpeaking(true);
+        utterance.onend = () => setIsSpeaking(false);
+        utterance.onerror = () => setIsSpeaking(false);
+        synth.speak(utterance);
+    }
+
+    const handleCloseEditCard = useCallback(() => setEditingCard(null), []);
+
+    function handleCardSaved(updated: StudyCard) {
+        const replace = (cards: StudyCard[]) => cards.map((card) => (card.id === updated.id ? updated : card));
+        setOrderedCards(replace);
+        setOriginalCards(replace);
+        setEditingCard(null);
     }
 
     function handleKnowThis() {
@@ -466,13 +524,44 @@ export default function FlashcardStudy() {
                                                         aria-label={currentCardIsStarred ? t.flashcardStudy.cardStarred : t.flashcardStudy.markCardStar}
                                                         aria-pressed={currentCardIsStarred}
                                                         title={currentCardIsStarred ? t.flashcardStudy.cardStarred : t.flashcardStudy.markCardStar}
-                                                        className="absolute right-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.14] text-[#C9DAFF] transition-colors hover:text-amber-300 disabled:cursor-default disabled:hover:text-amber-300 dark:bg-white/10"
+                                                        className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.14] text-[#C9DAFF] transition-colors hover:text-amber-300 disabled:cursor-default disabled:hover:text-amber-300 dark:bg-white/10"
                                                     >
                                                         {isSavingStar
                                                             ? <Loader2 size={20} className="animate-spin" />
                                                             : <Star size={20} fill={currentCardIsStarred ? "currentColor" : "none"} className={currentCardIsStarred ? "text-amber-300" : ""} />}
                                                     </button>
                                                 );
+                                                const cardActions = (
+                                                    <div className="absolute right-4 top-4 z-10 flex items-center gap-2">
+                                                        {starButton}
+                                                        <button
+                                                            type="button"
+                                                            onClick={(event) => {
+                                                                event.stopPropagation();
+                                                                setEditingCard(currentCard);
+                                                            }}
+                                                            aria-label={t.flashcardStudy.editCard}
+                                                            title={t.flashcardStudy.editCard}
+                                                            className="flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.14] text-[#C9DAFF] transition-colors hover:text-white dark:bg-white/10"
+                                                        >
+                                                            <Pencil size={18} />
+                                                        </button>
+                                                    </div>
+                                                );
+                                                const audioButton = isSpeechSupported ? (
+                                                    <button
+                                                        type="button"
+                                                        onClick={(event) => {
+                                                            event.stopPropagation();
+                                                            handleSpeakCurrentCard();
+                                                        }}
+                                                        aria-label={t.flashcardStudy.playPronunciation}
+                                                        title={t.flashcardStudy.playPronunciation}
+                                                        className={`absolute left-4 top-4 z-10 flex h-10 w-10 items-center justify-center rounded-full bg-white/[0.14] transition-colors hover:text-white dark:bg-white/10 ${isSpeaking ? "text-white" : "text-[#C9DAFF]"}`}
+                                                    >
+                                                        <Volume2 size={20} className={isSpeaking ? "animate-pulse motion-reduce:animate-none" : ""} />
+                                                    </button>
+                                                ) : null;
                                                 const progressPercent = ((currentIndex + 1) / visibleCards.length) * 100;
 
                                                 return (
@@ -488,15 +577,17 @@ export default function FlashcardStudy() {
                                                             <CardFace
                                                                 text={currentCard.front}
                                                                 isHidden={isFlipped}
-                                                                starButton={starButton}
+                                                                actions={cardActions}
+                                                                audioButton={audioButton}
                                                                 progressPercent={progressPercent}
                                                             />
                                                             <CardFace
                                                                 text={currentCard.back}
                                                                 example={currentCard.example}
+                                                                image={currentCard.image}
                                                                 isBack
                                                                 isHidden={!isFlipped}
-                                                                starButton={starButton}
+                                                                actions={cardActions}
                                                                 progressPercent={progressPercent}
                                                             />
                                                         </div>
@@ -629,6 +720,16 @@ export default function FlashcardStudy() {
                     </div>
                 )}
             </div>
+
+            {editingCard ? (
+                <EditFlashcardModal
+                    key={editingCard.id}
+                    card={editingCard}
+                    flashcardSetId={flashcardSetId}
+                    onClose={handleCloseEditCard}
+                    onSaved={handleCardSaved}
+                />
+            ) : null}
         </div>
     );
 }
@@ -636,18 +737,26 @@ export default function FlashcardStudy() {
 function CardFace({
     text,
     example,
+    image,
     isBack = false,
     isHidden,
-    starButton,
+    actions,
+    audioButton,
     progressPercent,
 }: {
     text: string;
     example?: string;
+    image?: string;
     isBack?: boolean;
     isHidden: boolean;
-    starButton: ReactNode;
+    actions: ReactNode;
+    audioButton?: ReactNode;
     progressPercent: number;
 }) {
+    // Tracked by URL so a new image (e.g. after editing the card) gets another chance to load.
+    const [failedImage, setFailedImage] = useState<string | null>(null);
+    const showImage = Boolean(image) && failedImage !== image;
+
     return (
         <div
             aria-hidden={isHidden}
@@ -656,14 +765,35 @@ function CardFace({
         >
             <div aria-hidden="true" className="pointer-events-none absolute -left-[120px] -top-[180px] h-[420px] w-[420px] rounded-full bg-blue-300/20 blur-[70px] dark:bg-blue-400/15" />
             <div aria-hidden="true" className="pointer-events-none absolute -bottom-[160px] -right-[100px] h-[360px] w-[360px] rounded-full bg-sky-400/35 blur-[80px] dark:bg-cyan-400/20" />
-            {starButton}
+            {audioButton}
+            {actions}
 
-            <div className="relative z-10 max-w-2xl">
-                <h2 className="break-words text-4xl font-bold leading-tight tracking-[-0.01em] sm:text-5xl">{text || "—"}</h2>
-                {example ? (
-                    <p className="mt-3 text-base font-medium text-[#BFD4FF] dark:text-[#A9C2F5]">{example}</p>
-                ) : null}
-            </div>
+            {showImage ? (
+                // Top padding keeps the image panel clear of the star/edit buttons.
+                <div className="relative z-10 grid h-full w-full grid-cols-2 items-center gap-4 pt-6 sm:gap-8">
+                    <div className="min-w-0">
+                        <h2 className="break-words text-2xl font-bold leading-tight tracking-[-0.01em] sm:text-4xl">{text || "—"}</h2>
+                        {example ? (
+                            <p className="mt-3 break-words text-sm font-medium text-[#BFD4FF] sm:text-base dark:text-[#A9C2F5]">{example}</p>
+                        ) : null}
+                    </div>
+                    <div className="flex h-full max-h-[260px] min-h-0 items-center justify-center rounded-xl bg-white/[0.08] p-4 ring-1 ring-inset ring-white/15">
+                        <img
+                            src={image}
+                            alt=""
+                            onError={() => setFailedImage(image ?? null)}
+                            className="max-h-full max-w-full object-contain"
+                        />
+                    </div>
+                </div>
+            ) : (
+                <div className="relative z-10 max-w-2xl">
+                    <h2 className="break-words text-4xl font-bold leading-tight tracking-[-0.01em] sm:text-5xl">{text || "—"}</h2>
+                    {example ? (
+                        <p className="mt-3 text-base font-medium text-[#BFD4FF] dark:text-[#A9C2F5]">{example}</p>
+                    ) : null}
+                </div>
+            )}
 
             <div aria-hidden="true" className="absolute inset-x-0 bottom-0 h-[5px] bg-white/[0.14] dark:bg-white/[0.08]">
                 <div

@@ -10,6 +10,7 @@ namespace Flashcard.Domain.Entities
         public bool IsLearned { get; set; }
         public bool IsStared { get; set; }
         public int FlashcardId { get; set; }
+        public int UserId { get; set; }
         public Flashcard Flashcard { get; set; }
     }
 }

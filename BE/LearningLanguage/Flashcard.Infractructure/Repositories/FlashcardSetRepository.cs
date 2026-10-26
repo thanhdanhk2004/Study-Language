@@ -49,6 +49,7 @@ namespace Flashcard.Infractructure.Repositories
                 .OrderBy(f => f.FlashcardSetId)
                 .Skip((pageNumber - 1) * pageSize)
                 .Take(pageSize)
+                .AsNoTracking()
                 .ToListAsync();
             return listFlashcardsets;
         }

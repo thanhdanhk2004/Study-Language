@@ -20,11 +20,14 @@ namespace Flashcard.Application.Features.FlashcardProgress.Update
                     return Result.Failure(new Error("UpdateFlashcardProgressHandler.Handle", "Invalid FlashcardId"));
                 }
 
-                var flashcardProgress = await _flashcardProgressRepository.GetFlashcardProgressByFlashcardIdAsync(request.FlashcardId);
-                if (flashcardProgress == null)
+                // A user's progress row is created the first time they learn or star the flashcard.
+                var flashcardProgress = await _flashcardProgressRepository.GetFlashcardProgressAsync(request.FlashcardId, request.UserId);
+                bool isNew = flashcardProgress == null;
+                flashcardProgress ??= new Domain.Entities.FlashcardProgress
                 {
-                    return Result.Failure(new Error("UpdateFlashcardProgressHandler.Handle", "Flashcard progress not found"));
-                }
+                    FlashcardId = request.FlashcardId,
+                    UserId = request.UserId
+                };
 
                 if (request.IsLearned.HasValue)
                 {
@@ -35,7 +38,9 @@ namespace Flashcard.Application.Features.FlashcardProgress.Update
                     flashcardProgress.IsStared = request.IsStared.Value;
                 }
 
-                bool isUpdated = await _flashcardProgressRepository.UpdateFlashcardProgressAsync(flashcardProgress);
+                bool isUpdated = isNew
+                    ? await _flashcardProgressRepository.CreateFlashcardProgressAsync(flashcardProgress)
+                    : await _flashcardProgressRepository.UpdateFlashcardProgressAsync(flashcardProgress);
                 if (!isUpdated)
                 {
                     return Result.Failure(new Error("UpdateFlashcardProgressHandler.Handle", "Failed to update flashcard progress"));

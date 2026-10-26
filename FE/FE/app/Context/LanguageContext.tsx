@@ -204,6 +204,12 @@ type TranslationValue = {
         next: string;
         markCardStar: string;
         cardStarred: string;
+        playPronunciation: string;
+        editCard: string;
+        imageLabel: string;
+        changeImage: string;
+        requiredFieldsError: string;
+        updateCardError: string;
         starError: string;
         cardOfLabel: string;
         statsTitle: string;
@@ -412,6 +418,12 @@ const translations: Record<Language, TranslationValue> = {
             next: "Sau",
             markCardStar: "Đánh dấu sao thẻ này",
             cardStarred: "Thẻ dấu sao",
+            playPronunciation: "Nghe phát âm",
+            editCard: "Chỉnh sửa thẻ",
+            imageLabel: "Hình ảnh",
+            changeImage: "Đổi hình ảnh",
+            requiredFieldsError: "Vui lòng nhập từ vựng và nghĩa.",
+            updateCardError: "Không thể cập nhật thẻ. Vui lòng thử lại.",
             starError: "Không thể đánh dấu sao thẻ này. Vui lòng thử lại.",
             cardOfLabel: "Thẻ {current} / {total}",
             statsTitle: "Thống kê học tập",
@@ -618,6 +630,12 @@ const translations: Record<Language, TranslationValue> = {
             next: "Next",
             markCardStar: "Star this card",
             cardStarred: "Card starred",
+            playPronunciation: "Play pronunciation",
+            editCard: "Edit card",
+            imageLabel: "Image",
+            changeImage: "Change image",
+            requiredFieldsError: "Please enter the word and its meaning.",
+            updateCardError: "Could not update this card. Please try again.",
             starError: "Could not star this card. Please try again.",
             cardOfLabel: "Card {current} of {total}",
             statsTitle: "Study Statistics",

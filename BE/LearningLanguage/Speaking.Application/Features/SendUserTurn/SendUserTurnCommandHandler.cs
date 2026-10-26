@@ -11,6 +11,7 @@ namespace Speaking.Application.Features.SendUserTurn
     public class SendUserTurnCommandHandler : IRequestHandler<SendUserTurnCommand, ResultBase<SpeakingTurnResponse>>
     {
         private readonly ICharacterRepository _characterRepository;
+        private readonly ISpeakingLanguageRepository _languageRepository;
         private readonly IConversationRepository _conversationRepository;
         private readonly ISpeechToTextService _sttService;
         private readonly IAiChatService _chatService;
@@ -18,12 +19,14 @@ namespace Speaking.Application.Features.SendUserTurn
 
         public SendUserTurnCommandHandler(
             ICharacterRepository characterRepository,
+            ISpeakingLanguageRepository languageRepository,
             IConversationRepository conversationRepository,
             ISpeechToTextService sttService,
             IAiChatService chatService,
             ITextToSpeechService ttsService)
         {
             _characterRepository = characterRepository;
+            _languageRepository = languageRepository;
             _conversationRepository = conversationRepository;
             _sttService = sttService;
             _chatService = chatService;
@@ -45,10 +48,15 @@ namespace Speaking.Application.Features.SendUserTurn
                 if (character == null)
                     return ResultBase<SpeakingTurnResponse>.Failure(new Error("Character not found."));
 
+                var language = await _languageRepository.GetByCodeAsync(conversation.LanguageCode, cancellationToken);
+                var characterVoice = await _characterRepository.GetVoiceAsync(character.Id, conversation.LanguageCode, cancellationToken);
+                if (language == null || characterVoice == null)
+                    return ResultBase<SpeakingTurnResponse>.Failure(new Error("Language is not supported."));
+
                 // 1. Speech -> text (or typed text)
                 string userText;
                 if (request.Audio != null)
-                    userText = await _sttService.TranscribeAsync(request.Audio, request.AudioFileName ?? "audio.webm", character.LanguageCode, cancellationToken);
+                    userText = await _sttService.TranscribeAsync(request.Audio, request.AudioFileName ?? "audio.webm", language.Code, cancellationToken);
                 else
                     userText = request.Text?.Trim() ?? string.Empty;
 
@@ -65,7 +73,7 @@ namespace Speaking.Application.Features.SendUserTurn
                 }, cancellationToken);
 
                 var history = await _conversationRepository.GetMessagesAsync(conversation.Id, ChatHistory.MaxMessages, cancellationToken);
-                var systemPrompt = ChatHistory.BuildSystemPrompt(character, conversation.Topic);
+                var systemPrompt = ChatHistory.BuildSystemPrompt(character, language, conversation.Topic);
                 var reply = await _chatService.GenerateReplyAsync(systemPrompt, ChatHistory.ToTurns(history), cancellationToken);
 
                 await _conversationRepository.AddMessageAsync(new Messages
@@ -80,7 +88,7 @@ namespace Speaking.Application.Features.SendUserTurn
                 string? audioBase64 = null;
                 try
                 {
-                    var voiceId = string.IsNullOrWhiteSpace(request.VoiceId) ? character.VoiceId : request.VoiceId;
+                    var voiceId = VoiceSelector.Resolve(request.VoiceId, characterVoice, language.Code);
                     audioBase64 = Convert.ToBase64String(await _ttsService.SynthesizeAsync(reply, voiceId, cancellationToken));
                 }
                 catch

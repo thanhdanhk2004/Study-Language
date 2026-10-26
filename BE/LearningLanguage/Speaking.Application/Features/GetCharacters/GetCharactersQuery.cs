@@ -13,6 +13,5 @@ namespace Speaking.Application.Features.GetCharacters
         public string Name { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public string Avatar { get; set; } = string.Empty;
-        public string LanguageCode { get; set; } = string.Empty;
     }
 }
