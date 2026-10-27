@@ -15,9 +15,24 @@ namespace Flashcard.Infractructure.Repositories
             _context = context;
         }
 
-        public Task<string> CheckEmailExistsAsync(string emails)
+        public async Task<string> CheckEmailExistsAsync(string input)
         {
-            
+            var emails = input
+                        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                        .Select(e => e.ToLowerInvariant())
+                        .Distinct()
+                        .ToList();
+
+            if (emails.Count == 0) return "";
+
+            // Lấy các email đã có trong DB
+            var existing = await _context.Users
+                .Where(u => emails.Contains(u.Email.ToLower()))
+                .Select(u => u.Email.ToLower())
+                .ToListAsync();
+
+            // Trả về các email không có trong DB
+            return emails.Except(existing).ToString();
         }
 
         public Task<bool> ShareFlashcardSetAsync(int flashcardSetId, string shareWithEmail, string? message, int permissionId)
