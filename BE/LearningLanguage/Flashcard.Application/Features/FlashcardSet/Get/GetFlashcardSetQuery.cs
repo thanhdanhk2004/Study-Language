@@ -10,5 +10,6 @@ namespace Flashcard.Application.Features.FlashcardSet.Get
     public class GetFlashcardSetQuery:IRequest<ResultBase<GetFlashcardSetResponse>>
     {
         public int FlashcardSetId { get; set; }
+        public int UserId { get; set; }
     }
 }

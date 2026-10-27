@@ -49,7 +49,7 @@ builder.Services.AddSwaggerGen();
 //Add Dependency Injection
 builder.Services.AddIdentityInfrastructure();
 builder.Services.AddUserInfrastructure();
-builder.Services.AddFlashcardInfrastructure();
+builder.Services.AddFlashcardInfrastructure(builder.Configuration);
 builder.Services.AddSpeakingInfrastructure(builder.Configuration);
 builder.Services.AddLanguageDependency();
 builder.Services.PracticeTestInfrastructure();

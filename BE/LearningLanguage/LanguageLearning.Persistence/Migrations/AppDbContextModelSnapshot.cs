@@ -145,6 +145,77 @@ namespace LanguageLearning.Persistence.Migrations
                     b.ToTable("FlashcardSet", (string)null);
                 });
 
+            modelBuilder.Entity("Flashcard.Domain.Entities.FlashcardSetShare", b =>
+                {
+                    b.Property<int>("FlashcardSetShareId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("FlashcardSetShareId"));
+
+                    b.Property<DateTime>("CreateDate")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("timestamp with time zone")
+                        .HasDefaultValueSql("NOW()");
+
+                    b.Property<int>("FlashcardSetId")
+                        .HasColumnType("integer");
+
+                    b.Property<string>("Message")
+                        .HasMaxLength(500)
+                        .HasColumnType("character varying(500)");
+
+                    b.Property<int>("SharePermissionId")
+                        .HasColumnType("integer");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("integer");
+
+                    b.HasKey("FlashcardSetShareId");
+
+                    b.HasIndex("SharePermissionId");
+
+                    b.HasIndex("FlashcardSetId", "UserId")
+                        .IsUnique();
+
+                    b.ToTable("FlashcardSetShare", (string)null);
+                });
+
+            modelBuilder.Entity("Flashcard.Domain.Entities.SharePermission", b =>
+                {
+                    b.Property<int>("SharePermissionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("integer");
+
+                    NpgsqlPropertyBuilderExtensions.UseIdentityByDefaultColumn(b.Property<int>("SharePermissionId"));
+
+                    b.Property<string>("PermissionName")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("character varying(100)");
+
+                    b.HasKey("SharePermissionId");
+
+                    b.ToTable("SharePermission", (string)null);
+
+                    b.HasData(
+                        new
+                        {
+                            SharePermissionId = 1,
+                            PermissionName = "Viewer"
+                        },
+                        new
+                        {
+                            SharePermissionId = 2,
+                            PermissionName = "Writer"
+                        },
+                        new
+                        {
+                            SharePermissionId = 3,
+                            PermissionName = "Admin"
+                        });
+                });
+
             modelBuilder.Entity("Identity.Domain.Entities.Account", b =>
                 {
                     b.Property<int>("AccountID")
@@ -798,6 +869,25 @@ namespace LanguageLearning.Persistence.Migrations
                     b.Navigation("Flashcard");
                 });
 
+            modelBuilder.Entity("Flashcard.Domain.Entities.FlashcardSetShare", b =>
+                {
+                    b.HasOne("Flashcard.Domain.Entities.FlashcardSet", "FlashcardSet")
+                        .WithMany("FlashcardSetShares")
+                        .HasForeignKey("FlashcardSetId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.HasOne("Flashcard.Domain.Entities.SharePermission", "SharePermission")
+                        .WithMany("FlashcardSetShares")
+                        .HasForeignKey("SharePermissionId")
+                        .OnDelete(DeleteBehavior.Restrict)
+                        .IsRequired();
+
+                    b.Navigation("FlashcardSet");
+
+                    b.Navigation("SharePermission");
+                });
+
             modelBuilder.Entity("Identity.Domain.Entities.AccountRole", b =>
                 {
                     b.HasOne("Identity.Domain.Entities.Account", "Account")
@@ -962,7 +1052,14 @@ namespace LanguageLearning.Persistence.Migrations
 
             modelBuilder.Entity("Flashcard.Domain.Entities.FlashcardSet", b =>
                 {
+                    b.Navigation("FlashcardSetShares");
+
                     b.Navigation("Flashcards");
+                });
+
+            modelBuilder.Entity("Flashcard.Domain.Entities.SharePermission", b =>
+                {
+                    b.Navigation("FlashcardSetShares");
                 });
 
             modelBuilder.Entity("Identity.Domain.Entities.Account", b =>

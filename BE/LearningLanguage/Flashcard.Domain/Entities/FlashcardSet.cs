@@ -16,6 +16,7 @@ namespace Flashcard.Domain.Entities
         public List<Flashcard> Flashcards { get; set; }
         public int UserId { get; set; }
         public StatusFlashcard StatusFlashcard { get; set; }
+        public List<FlashcardSetShare> FlashcardSetShares { get; set; }
 
     }
 }

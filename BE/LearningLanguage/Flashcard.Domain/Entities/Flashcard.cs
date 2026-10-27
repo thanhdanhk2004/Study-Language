@@ -1,4 +1,5 @@
-﻿using Flashcard.Domain.Enums;
+﻿
+using Flashcard.Domain.Enums;
 
 namespace Flashcard.Domain.Entities
 {

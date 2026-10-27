@@ -12,4 +12,9 @@
     <ProjectReference Include="..\LanguageLearning.Persistence\LanguageLearning.Persistence.csproj" />
   </ItemGroup>
 
+  <ItemGroup>
+    <PackageReference Include="MailKit" Version="4.18.2" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.0" />
+  </ItemGroup>
+
 </Project>

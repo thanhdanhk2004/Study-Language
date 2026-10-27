@@ -1,11 +1,16 @@
-﻿using Microsoft.Extensions.DependencyInjection;
+﻿using Flashcard.Infractructure.Options;
+using Microsoft.Extensions.Configuration;
+using Microsoft.Extensions.DependencyInjection;
 
 namespace Flashcard.Infractructure
 {
     public static class DependencyInjection
     {
-        public static IServiceCollection AddFlashcardInfrastructure(this IServiceCollection services)
+        public static IServiceCollection AddFlashcardInfrastructure(this IServiceCollection services, IConfiguration configuration)
         {
+            services.Configure<EmailOptions>(configuration.GetSection("Email"));
+            services.Configure<FrontendOptions>(configuration.GetSection("Frontend"));
+
             services.AddScoped<Domain.IRepositories.IFlashcardsetRepository, Repositories.FlashcardSetRepository>();
             services.AddScoped<Domain.IRepositories.IFlashcardRepository, Repositories.FlashcardRepository>();
             services.AddScoped<Domain.IRepositories.IFlashcardProgressRepository, Repositories.FlashcardProgressRepository>();

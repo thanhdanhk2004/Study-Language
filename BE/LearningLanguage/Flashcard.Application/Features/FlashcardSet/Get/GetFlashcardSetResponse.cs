@@ -7,5 +7,7 @@
         public string FlashcardSetDescription { get; set; }
         public string FlashcardStatus { get; set; }
         public int LanguageId { get; set; }
+        // Owner, Editor or Viewer, so the FE can hide edit/share actions for shared users.
+        public string AccessLevel { get; set; }
     }
 }

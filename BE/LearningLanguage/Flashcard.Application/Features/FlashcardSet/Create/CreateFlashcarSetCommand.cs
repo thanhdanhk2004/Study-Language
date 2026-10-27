@@ -9,5 +9,6 @@ namespace Flashcard.Application.Features.FlashcardSet.Create
         public string Name { get; set; } = string.Empty;
         public string Description { get; set; } = string.Empty;
         public int Language { get; set; }
+       
     }
 }

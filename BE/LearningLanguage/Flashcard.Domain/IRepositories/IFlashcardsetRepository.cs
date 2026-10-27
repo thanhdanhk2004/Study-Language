@@ -1,4 +1,5 @@
-﻿namespace Flashcard.Domain.IRepositories
+﻿
+namespace Flashcard.Domain.IRepositories
 {
     public interface IFlashcardsetRepository
     {

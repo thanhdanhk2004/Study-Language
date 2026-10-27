@@ -44,6 +44,11 @@ namespace Flashcard.Infractructure.Repositories
             return listFlashcards;
         }
 
+        public async Task<int> CountByFlashcardSetAsync(int flashcardSetId)
+        {
+            return await _context.Flashcards.CountAsync(f => f.FlashcardSetId == flashcardSetId);
+        }
+
         public async Task<Domain.Entities.Flashcard> GetFlashcardAsync(int flashcardId)
         {
             if (flashcardId <= 0)
