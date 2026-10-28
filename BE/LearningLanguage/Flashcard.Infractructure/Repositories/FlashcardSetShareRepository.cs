@@ -32,8 +32,10 @@ namespace Flashcard.Infractructure.Repositories
                 .ToListAsync();
 
             // Trả về các email không có trong DB
-            return emails.Except(existing).ToString();
+            return string.Join(",", emails.Except(existing));
         }
+
+
 
         public Task<bool> ShareFlashcardSetAsync(int flashcardSetId, string shareWithEmail, string? message, int permissionId)
         {

@@ -25,7 +25,12 @@ namespace Flashcard.Application.Features.FlashcardShare.CreateShare
             {
                 return Task.FromResult(ResultBase<bool>.Failure(new Error("Invalid email address")));
             }
-
+            
+            string resultCheckEmail = _flashcardSetShareRepository.CheckEmailExistsAsync(request.ShareWithEmail).Result;
+            if (!string.IsNullOrEmpty(resultCheckEmail))
+            {
+                return Task.FromResult(ResultBase<bool>.Failure(new Error($"The following emails do not exist: {resultCheckEmail}")));
+            }
             var result = _flashcardSetShareRepository.ShareFlashcardSetAsync(request.FlashcardSetID, request.ShareWithEmail, request.Message, request.PermissionID);
             return Task.FromResult(ResultBase<bool>.Success(true));
         }

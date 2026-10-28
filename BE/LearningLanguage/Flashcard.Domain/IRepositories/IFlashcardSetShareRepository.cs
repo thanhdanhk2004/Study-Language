@@ -7,6 +7,6 @@ namespace Flashcard.Domain.IRepositories
     public interface IFlashcardSetShareRepository
     {
         Task<bool> ShareFlashcardSetAsync(int flashcardSetId, string shareWithEmail, string? message, int permissionId);
-        Task<string> CheckEmailExistsAsync(string emails);
+        Task<string> CheckEmailExistsAsync(string input);
     }
 }
