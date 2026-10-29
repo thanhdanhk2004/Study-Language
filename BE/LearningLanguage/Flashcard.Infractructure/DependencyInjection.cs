@@ -1,4 +1,6 @@
-﻿using Flashcard.Infractructure.Options;
+﻿using Flashcard.Application.Common.Email;
+using Flashcard.Infractructure.Email;
+using Flashcard.Infractructure.Options;
 using Microsoft.Extensions.Configuration;
 using Microsoft.Extensions.DependencyInjection;
 
@@ -14,6 +16,10 @@ namespace Flashcard.Infractructure
             services.AddScoped<Domain.IRepositories.IFlashcardsetRepository, Repositories.FlashcardSetRepository>();
             services.AddScoped<Domain.IRepositories.IFlashcardRepository, Repositories.FlashcardRepository>();
             services.AddScoped<Domain.IRepositories.IFlashcardProgressRepository, Repositories.FlashcardProgressRepository>();
+
+            services.AddSingleton<EmailChannelQueue>();
+            services.AddSingleton<IEmailQueue>(sp => sp.GetRequiredService<EmailChannelQueue>());
+            services.AddHostedService<EmailSenderBackgroundService>();
             return services;
         }
     }
