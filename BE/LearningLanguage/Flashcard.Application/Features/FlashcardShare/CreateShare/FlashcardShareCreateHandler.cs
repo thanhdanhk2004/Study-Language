@@ -1,30 +1,24 @@
-﻿using Flashcard.Application.Common.Email;
+﻿using Flashcard.Application.Features.FlashcardShare.Email;
 using Flashcard.Domain.IRepositories;
 using MediatR;
 using SharedKernel.Result;
-using System;
-using System.Collections.Generic;
 using System.Net;
-using System.Text;
 
 namespace Flashcard.Application.Features.FlashcardShare.CreateShare
 {
     public class FlashcardShareCreateHandler : IRequestHandler<FlashcardShareCreateCommand, ResultBase<bool>>
     {
         private readonly IFlashcardSetShareRepository _flashcardSetShareRepository;
-        private readonly IFlashcardsetRepository _flashcardsetRepository;
         private readonly IEmailQueue _emailQueue;
+        private readonly IFlashcardsetRepository _flashcardsetRepository;
 
-        public FlashcardShareCreateHandler(
-            IFlashcardSetShareRepository flashcardSetShareRepository,
-            IFlashcardsetRepository flashcardsetRepository,
-            IEmailQueue emailQueue)
+
+        public FlashcardShareCreateHandler(IFlashcardSetShareRepository flashcardSetShareRepository, IEmailQueue emailQueue, IFlashcardsetRepository flashcardsetRepository)
         {
             _flashcardSetShareRepository = flashcardSetShareRepository;
-            _flashcardsetRepository = flashcardsetRepository;
             _emailQueue = emailQueue;
+            _flashcardsetRepository = flashcardsetRepository;
         }
-
         public async Task<ResultBase<bool>> Handle(FlashcardShareCreateCommand request, CancellationToken cancellationToken)
         {
             if (request.FlashcardSetID <= 0)
@@ -42,28 +36,26 @@ namespace Flashcard.Application.Features.FlashcardShare.CreateShare
             {
                 return ResultBase<bool>.Failure(new Error($"The following emails do not exist: {resultCheckEmail}"));
             }
-
-            await _flashcardSetShareRepository.ShareFlashcardSetAsync(request.FlashcardSetID, request.ShareWithEmail, request.Message, request.PermissionID);
-
-            await EnqueueShareEmailsAsync(request, cancellationToken);
+            var result = await _flashcardSetShareRepository.ShareFlashcardSetAsync(request.FlashcardSetID, request.ShareWithEmail, request.Message, request.PermissionID);
+            await EnqueueShareEmailAsync(request, cancellationToken);
 
             return ResultBase<bool>.Success(true);
         }
 
-        private async Task EnqueueShareEmailsAsync(FlashcardShareCreateCommand request, CancellationToken cancellationToken)
+        private async Task EnqueueShareEmailAsync(FlashcardShareCreateCommand request, CancellationToken cancellation)
         {
             var flashcardSet = await _flashcardsetRepository.GetFlashcardSetAsync(request.FlashcardSetID);
-            var setName = flashcardSet?.FlashcardSetName ?? "bộ flashcard";
-
-            var subject = $"Bạn vừa được chia sẻ bộ flashcard \"{setName}\"";
+            string setName = flashcardSet?.FlashcardSetName ?? "Flashcard Set";
+            var subject = $"You have been invited to collaborate on the flashcard set: {setName}";
             var body = BuildShareEmailBody(setName, request.Message);
 
-            var recipients = request.ShareWithEmail
-                .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
+            var recipientEmail = request.ShareWithEmail.Split(',',
+                StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
 
-            foreach (var email in recipients)
+            foreach (var email in recipientEmail)
             {
-                await _emailQueue.EnqueueAsync(new EmailJob(email, subject, body), cancellationToken);
+                await _emailQueue.EnqueueAsync(new EmailJob
+                (email, subject, body), cancellation);
             }
         }
 

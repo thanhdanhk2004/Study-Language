@@ -1,4 +1,4 @@
-namespace Flashcard.Application.Common.Email
+﻿namespace Flashcard.Application.Features.FlashcardShare.Email
 {
     public interface IEmailQueue
     {
