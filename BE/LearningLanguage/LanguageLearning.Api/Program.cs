@@ -7,6 +7,8 @@ using Flashcard.Application.Features.FlashcardSet.Delete;
 using Flashcard.Application.Features.FlashcardSet.Get;
 using Flashcard.Application.Features.FlashcardSet.GetList;
 using Flashcard.Application.Features.FlashcardSet.Update;
+using Flashcard.Application.Features.FlashcardShare.CreateShare;
+using Flashcard.Application.Features.FlashcardShare.NewFolder;
 using Flashcard.Infractructure;
 using Identity.Application.Features.RefreshToken;
 using Identity.Domain.Entities;
@@ -68,6 +70,8 @@ builder.Services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssembly(typeof(GetListFlashcardCommand).Assembly);
     cfg.RegisterServicesFromAssembly(typeof(UpdateFlashcardCommand).Assembly);
     cfg.RegisterServicesFromAssembly(typeof(StartConversationCommand).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(FlashcardShareCheckMailCommand).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(FlashcardShareCreateCommand).Assembly);
 });
 
 

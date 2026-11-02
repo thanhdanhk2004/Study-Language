@@ -25,6 +25,8 @@ export const endpoints = {
     'getListFlashcard': (flashcardSetId: string | number) => `${API_BASE_URL}/flashcards/${flashcardSetId}`,
     'updateProgressFlashcard': (flashcardId: string | number) => `${API_BASE_URL}/flashcard/${flashcardId}/progress`,
     'getFlashcardSetProgress': (flashcardSetId: string | number) => `${API_BASE_URL}/flashcard-set/${flashcardSetId}/progress`,
+    'checkShareEmails': (flashcardSetId: string | number) => `${API_BASE_URL}/flashcard-set-share/${flashcardSetId}`,
+    'shareFlashcardSet': (flashcardSetId: string | number) => `${API_BASE_URL}/flashcard-set-share/${flashcardSetId}`,
     'getSpeakingCharacters': `${API_BASE_URL}/speaking/characters`,
     'getSpeakingLanguages': `${API_BASE_URL}/speaking/languages`,
     'speakingConversations': `${API_BASE_URL}/speaking/conversations`,

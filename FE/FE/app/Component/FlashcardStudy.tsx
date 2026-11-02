@@ -11,6 +11,7 @@ import {
     NotebookText,
     Pencil,
     RefreshCw,
+    Share2,
     Shuffle,
     Star,
     Volume2,
@@ -21,6 +22,7 @@ import { useLanguage } from "../Context/LanguageContext";
 import { authApis, endpoints } from "../../lib/api";
 import { startPageLoading, stopPageLoading } from "./PageProgressBar";
 import EditFlashcardModal from "./EditFlashcardModal";
+import ShareFlashcardSetModal from "./ShareFlashcardSetModal";
 
 type StudyCard = {
     id: string;
@@ -112,6 +114,7 @@ export default function FlashcardStudy() {
     const [isSpeechSupported] = useState(() => typeof window !== "undefined" && "speechSynthesis" in window);
     const [isSpeaking, setIsSpeaking] = useState(false);
     const [editingCard, setEditingCard] = useState<StudyCard | null>(null);
+    const [isShareOpen, setIsShareOpen] = useState(false);
 
     useEffect(() => {
         if (Number.isNaN(flashcardSetId)) {
@@ -323,6 +326,7 @@ export default function FlashcardStudy() {
                 activeTab !== "study"
                 || !currentCard
                 || editingCard
+                || isShareOpen
                 || event.altKey
                 || event.ctrlKey
                 || event.metaKey
@@ -359,7 +363,7 @@ export default function FlashcardStudy() {
 
         window.addEventListener("keydown", handleKeyDown);
         return () => window.removeEventListener("keydown", handleKeyDown);
-    }, [activeTab, currentCard, editingCard, handleNextCard, handlePreviousCard, visibleCards.length]);
+    }, [activeTab, currentCard, editingCard, isShareOpen, handleNextCard, handlePreviousCard, visibleCards.length]);
 
     async function handleStarCurrentCard() {
         if (!currentCard || isSavingStar) return;
@@ -470,8 +474,15 @@ export default function FlashcardStudy() {
         <div className="min-h-full bg-[#f7f8fc] px-4 py-6 text-slate-900 sm:px-6 lg:px-10 dark:bg-slate-950 dark:text-slate-100">
             <div className="mx-auto max-w-6xl">
                 {totalCards !== 0 && (
-                    <div className="mb-6 text-center">
-                        <h1 className="text-2xl font-bold tracking-normal text-blue-600">{setInfo?.name}</h1>
+                    <div className="mb-6 flex flex-wrap items-center justify-center gap-3 sm:relative">
+                        <h1 className="text-2xl font-bold tracking-normal text-blue-600 sm:px-32">{setInfo?.name}</h1>
+                        <button
+                            type="button"
+                            onClick={() => setIsShareOpen(true)}
+                            className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 sm:absolute sm:right-0 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                        >
+                            <Share2 size={16} />{t.shareModal.openButton}
+                        </button>
                     </div>
                 )}
 
@@ -739,6 +750,9 @@ export default function FlashcardStudy() {
                     onClose={handleCloseEditCard}
                     onSaved={handleCardSaved}
                 />
+            ) : null}
+            {isShareOpen ? (
+                <ShareFlashcardSetModal flashcardSetId={flashcardSetId} onClose={() => setIsShareOpen(false)} />
             ) : null}
         </div>
     );

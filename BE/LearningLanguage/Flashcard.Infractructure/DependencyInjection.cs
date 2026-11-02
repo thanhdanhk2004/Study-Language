@@ -16,6 +16,7 @@ namespace Flashcard.Infractructure
             services.AddScoped<Domain.IRepositories.IFlashcardsetRepository, Repositories.FlashcardSetRepository>();
             services.AddScoped<Domain.IRepositories.IFlashcardRepository, Repositories.FlashcardRepository>();
             services.AddScoped<Domain.IRepositories.IFlashcardProgressRepository, Repositories.FlashcardProgressRepository>();
+            services.AddScoped<Domain.IRepositories.IFlashcardSetShareRepository, Repositories.FlashcardSetShareRepository>();
 
             services.AddSingleton<Email.EmailChanelQueue>();
             services.AddSingleton<IEmailQueue>(sp => sp.GetRequiredService<EmailChanelQueue>());

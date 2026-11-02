@@ -222,6 +222,26 @@ type TranslationValue = {
         emptyState: string;
         allMasteredState: string;
     };
+    shareModal: {
+        openButton: string;
+        title: string;
+        emailLabel: string;
+        emailPlaceholder: string;
+        hint: string;
+        removeEmail: string;
+        checkButton: string;
+        checking: string;
+        shareButton: string;
+        sharing: string;
+        closeButton: string;
+        cancelButton: string;
+        invalidFormat: string;
+        emailsNotFound: string;
+        checkSuccess: string;
+        checkError: string;
+        shareError: string;
+        shareSuccess: string;
+    };
 };
 
 const translations: Record<Language, TranslationValue> = {
@@ -436,6 +456,26 @@ const translations: Record<Language, TranslationValue> = {
             emptyState: "Bộ thẻ này chưa có thẻ nào.",
             allMasteredState: "Bạn đã thuộc tất cả các thẻ trong bộ này!",
         },
+        shareModal: {
+            openButton: "Chia sẻ",
+            title: "Chia sẻ bộ flashcard",
+            emailLabel: "Email người nhận",
+            emailPlaceholder: "nhapemail@vidu.com",
+            hint: "Nhấn Enter, dấu phẩy hoặc khoảng trắng để thêm email. Người nhận cần có tài khoản trong hệ thống.",
+            removeEmail: "Xóa email",
+            checkButton: "Kiểm tra email",
+            checking: "Đang kiểm tra...",
+            shareButton: "Chia sẻ",
+            sharing: "Đang chia sẻ...",
+            closeButton: "Đóng",
+            cancelButton: "Hủy",
+            invalidFormat: "Có email không đúng định dạng. Vui lòng sửa hoặc xóa.",
+            emailsNotFound: "Các email chưa có tài khoản:",
+            checkSuccess: "Tất cả email hợp lệ. Bạn có thể chia sẻ.",
+            checkError: "Không thể kiểm tra email. Vui lòng thử lại.",
+            shareError: "Không thể chia sẻ bộ flashcard. Vui lòng thử lại.",
+            shareSuccess: "Đã chia sẻ bộ flashcard thành công!",
+        },
     },
     en: {
         header: {
@@ -647,6 +687,26 @@ const translations: Record<Language, TranslationValue> = {
             starredOnly: "Starred Only",
             emptyState: "This set doesn't have any cards yet.",
             allMasteredState: "You've mastered every card in this set!",
+        },
+        shareModal: {
+            openButton: "Share",
+            title: "Share flashcard set",
+            emailLabel: "Recipient emails",
+            emailPlaceholder: "name@example.com",
+            hint: "Press Enter, comma or space to add an email. Recipients must have an account in the system.",
+            removeEmail: "Remove email",
+            checkButton: "Check emails",
+            checking: "Checking...",
+            shareButton: "Share",
+            sharing: "Sharing...",
+            closeButton: "Close",
+            cancelButton: "Cancel",
+            invalidFormat: "Some emails have an invalid format. Please fix or remove them.",
+            emailsNotFound: "These emails have no account:",
+            checkSuccess: "All emails are valid. You can share now.",
+            checkError: "Unable to check emails. Please try again.",
+            shareError: "Unable to share the flashcard set. Please try again.",
+            shareSuccess: "Flashcard set shared successfully!",
         },
     },
 };
