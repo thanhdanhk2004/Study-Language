@@ -229,6 +229,8 @@ type TranslationValue = {
         emailPlaceholder: string;
         hint: string;
         removeEmail: string;
+        messageLabel: string;
+        messagePlaceholder: string;
         checkButton: string;
         checking: string;
         shareButton: string;
@@ -463,6 +465,8 @@ const translations: Record<Language, TranslationValue> = {
             emailPlaceholder: "nhapemail@vidu.com",
             hint: "Nhấn Enter, dấu phẩy hoặc khoảng trắng để thêm email. Người nhận cần có tài khoản trong hệ thống.",
             removeEmail: "Xóa email",
+            messageLabel: "Lời nhắn (không bắt buộc)",
+            messagePlaceholder: "Nhập lời nhắn gửi kèm cho người nhận...",
             checkButton: "Kiểm tra email",
             checking: "Đang kiểm tra...",
             shareButton: "Chia sẻ",
@@ -695,6 +699,8 @@ const translations: Record<Language, TranslationValue> = {
             emailPlaceholder: "name@example.com",
             hint: "Press Enter, comma or space to add an email. Recipients must have an account in the system.",
             removeEmail: "Remove email",
+            messageLabel: "Message (optional)",
+            messagePlaceholder: "Add a note for the recipients...",
             checkButton: "Check emails",
             checking: "Checking...",
             shareButton: "Share",

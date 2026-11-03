@@ -37,11 +37,11 @@ namespace Flashcard.Infractructure.Repositories
 
 
 
-        public Task<bool> ShareFlashcardSetAsync(int flashcardSetId, string shareWithEmail, string? message, int permissionId)
+        public async Task<bool> ShareFlashcardSetAsync(int flashcardSetId, string shareWithEmail, string? message, int permissionId)
         {
-            _context.Database.ExecuteSqlAsync($"Call AddFlashcardSetShare({flashcardSetId}, {shareWithEmail}, {message}, {permissionId})");
+            await _context.Database.ExecuteSqlAsync($"Call addflashcardsetshare({flashcardSetId}, {shareWithEmail}, {message}, {permissionId})");
 
-            return Task.FromResult(true);
+            return true;
         }
     }
 }

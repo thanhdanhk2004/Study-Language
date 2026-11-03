@@ -20,6 +20,7 @@ type ShareFlashcardSetModalProps = {
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MESSAGE_MAX_LENGTH = 500;
 
 function parseEmails(raw: string) {
     return raw.split(/[\s,;]+/).map((item) => item.trim().toLowerCase()).filter(Boolean);
@@ -32,6 +33,7 @@ export default function ShareFlashcardSetModal({ flashcardSetId, onClose }: Shar
     const inputRef = useRef<HTMLInputElement>(null);
     const [emails, setEmails] = useState<string[]>([]);
     const [draft, setDraft] = useState("");
+    const [message, setMessage] = useState("");
     const [status, setStatus] = useState<CheckStatus>("idle");
     const [notFound, setNotFound] = useState<string[]>([]);
     const [error, setError] = useState("");
@@ -120,8 +122,8 @@ export default function ShareFlashcardSetModal({ flashcardSetId, onClose }: Shar
                 setStatus("valid");
                 return;
             }
-            const message = data?.error?.message ?? "";
-            const missing = message.includes(":") ? parseEmails(message.split(":").slice(1).join(":")) : [];
+            const errorMessage = data?.error?.message ?? "";
+            const missing = errorMessage.includes(":") ? parseEmails(errorMessage.split(":").slice(1).join(":")) : [];
             setStatus("invalid");
             setNotFound(missing);
             setError(missing.length ? `${text.emailsNotFound} ${missing.join(", ")}` : text.checkError);
@@ -141,6 +143,7 @@ export default function ShareFlashcardSetModal({ flashcardSetId, onClose }: Shar
             const { data } = await authApis().post<ShareApiResponse>(endpoints.shareFlashcardSet(flashcardSetId), {
                 flashcardSetID: flashcardSetId,
                 shareWithEmail: emails.join(","),
+                message: message.trim() || null,
             });
             if (data?.isSuccess === false) {
                 setError(data.error?.message || text.shareError);
@@ -257,6 +260,23 @@ export default function ShareFlashcardSetModal({ flashcardSetId, onClose }: Shar
                         </div>
                         <p id={`${fieldId}-hint`} className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
                             {text.hint}
+                        </p>
+
+                        <label htmlFor={`${fieldId}-message`} className="mt-4 block text-sm font-semibold text-slate-700 dark:text-slate-200">
+                            {text.messageLabel}
+                        </label>
+                        <textarea
+                            id={`${fieldId}-message`}
+                            value={message}
+                            onChange={(event) => setMessage(event.target.value)}
+                            disabled={isBusy}
+                            maxLength={MESSAGE_MAX_LENGTH}
+                            rows={3}
+                            placeholder={text.messagePlaceholder}
+                            className="mt-1.5 w-full resize-none rounded-md border border-slate-200 bg-white p-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                        />
+                        <p className="mt-1 text-right text-xs text-slate-500 dark:text-slate-400">
+                            {message.length}/{MESSAGE_MAX_LENGTH}
                         </p>
 
                         {error ? (
