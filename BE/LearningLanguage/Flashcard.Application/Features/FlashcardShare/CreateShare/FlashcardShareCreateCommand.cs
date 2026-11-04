@@ -12,5 +12,6 @@ namespace Flashcard.Application.Features.FlashcardShare.CreateShare
         public string ShareWithEmail { get; set; } = string.Empty;
         public string? Message { get; set; } = string.Empty;
         public int PermissionID { get; set; } = 1;
+        public int UserId { get; set; }
     }
 }

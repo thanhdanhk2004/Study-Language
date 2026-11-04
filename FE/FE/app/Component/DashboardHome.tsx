@@ -1,6 +1,7 @@
 import {
     BookOpen,
     Brain,
+    Eye,
     Flame,
     Gamepad2,
     GraduationCap,
@@ -9,7 +10,9 @@ import {
     Layers3,
     LibraryBig,
     Mic2,
+    Pencil,
     Plus,
+    ShieldCheck,
     Sparkles,
     Trophy,
     Upload,
@@ -50,7 +53,49 @@ type FlashcardSetsApiResponse = {
     };
 };
 
+type SharedFlashcardSet = {
+    shareId: number;
+    flashcardSetId: number;
+    flashcardSetName?: string;
+    flashcardSetDescription?: string | null;
+    ownerName?: string | null;
+    permissionId?: number;
+    permissionName?: string;
+    message?: string | null;
+    totalCards?: number;
+    learnedCards?: number;
+};
+
+type SharedFlashcardSetsApiResponse = {
+    isSuccess?: boolean;
+    value?: {
+        flashcardSets?: SharedFlashcardSet[];
+        totalItem?: number;
+    };
+};
+
+type DashboardTab = "mine" | "shared";
+
 const FLASHCARD_SETS_PAGE_SIZE = 10;
+const SHARED_SETS_PAGE_SIZE = 10;
+const SEEN_SHARES_STORAGE_KEY = "seenSharedFlashcardShareIds";
+
+function readSeenShareIds(): number[] {
+    try {
+        const parsed: unknown = JSON.parse(localStorage.getItem(SEEN_SHARES_STORAGE_KEY) ?? "[]");
+        return Array.isArray(parsed) ? parsed.filter((id): id is number => typeof id === "number") : [];
+    } catch {
+        return [];
+    }
+}
+
+function writeSeenShareIds(ids: number[]) {
+    try {
+        localStorage.setItem(SEEN_SHARES_STORAGE_KEY, JSON.stringify(ids));
+    } catch {
+        // storage unavailable, the "new" marker simply won't persist
+    }
+}
 
 const SET_ICONS: Array<{ icon: LucideIcon; iconClass: string }> = [
     { icon: Layers3, iconClass: "bg-blue-600" },
@@ -71,8 +116,26 @@ export default function DashboardHome() {
     const [totalItems, setTotalItems] = useState(0);
     const [currentPage, setCurrentPage] = useState(1);
     const createdSetIdRef = useRef<number | null>(null);
+    const [activeTab, setActiveTab] = useState<DashboardTab>("mine");
+    const [sharedSets, setSharedSets] = useState<SharedFlashcardSet[]>([]);
+    const [sharedTotal, setSharedTotal] = useState(0);
+    const [sharedPage, setSharedPage] = useState(1);
+    const [sharedError, setSharedError] = useState(false);
+    const [seenShareIds, setSeenShareIds] = useState<number[]>([]);
 
     const totalPages = Math.max(1, Math.ceil(totalItems / FLASHCARD_SETS_PAGE_SIZE));
+    const sharedTotalPages = Math.max(1, Math.ceil(sharedTotal / SHARED_SETS_PAGE_SIZE));
+    const newSharedCount = sharedSets.filter((set) => !seenShareIds.includes(set.shareId)).length;
+
+    function openSharedSet(set: SharedFlashcardSet) {
+        const next = seenShareIds.includes(set.shareId) ? seenShareIds : [...seenShareIds, set.shareId];
+        if (next !== seenShareIds) {
+            setSeenShareIds(next);
+            writeSeenShareIds(next);
+        }
+        startPageLoading();
+        router.push(`/flashcard-set/${set.flashcardSetId}`);
+    }
 
     const reviews = [
         { question: t.dashboard.review1Question, category: t.dashboard.review1Category, status: t.dashboard.overdue, statusClass: "bg-rose-100 text-rose-700" },
@@ -121,6 +184,33 @@ export default function DashboardHome() {
         fetchFlashcardSets();
     }, [currentPage, isLogin]);
 
+    useEffect(() => {
+        if (!isLogin) {
+            return;
+        }
+
+        const fetchSharedSets = async () => {
+            try {
+                const response = await authApis().get<SharedFlashcardSetsApiResponse>(endpoints.getSharedFlashcardSets, {
+                    params: {
+                        page: sharedPage,
+                        pageSize: SHARED_SETS_PAGE_SIZE,
+                    },
+                });
+                const value = response.data?.value;
+                setSharedSets(value?.flashcardSets ?? []);
+                setSharedTotal(value?.totalItem ?? 0);
+                setSeenShareIds(readSeenShareIds());
+                setSharedError(response.data?.isSuccess === false);
+            } catch {
+                setSharedSets([]);
+                setSharedTotal(0);
+                setSharedError(true);
+            }
+        };
+        fetchSharedSets();
+    }, [sharedPage, isLogin]);
+
 
     return (
         <div className="min-h-full bg-[#f7f8fc] px-4 py-6 text-slate-900 sm:px-6 lg:px-10 dark:bg-slate-950 dark:text-slate-100">
@@ -161,6 +251,58 @@ export default function DashboardHome() {
                 <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(290px,0.9fr)]">
                     <section className="flex min-h-[30rem] flex-col rounded-lg border border-slate-100 bg-white p-5 shadow-sm dark:border-slate-800 dark:bg-slate-900">
                         <h2 className="text-base font-bold text-center">{t.dashboard.flashcardSetsTitle}</h2>
+                        <div role="tablist" aria-label={t.dashboard.flashcardSetsTitle} className="mt-3 grid grid-cols-2 gap-1 rounded-lg bg-slate-100 p-1 dark:bg-slate-800">
+                            <TabButton id="tab-mine" panelId="panel-sets" selected={activeTab === "mine"} onSelect={() => setActiveTab("mine")}>
+                                {t.dashboard.mineTab}
+                            </TabButton>
+                            <TabButton id="tab-shared" panelId="panel-sets" selected={activeTab === "shared"} onSelect={() => setActiveTab("shared")}>
+                                {t.dashboard.sharedTab}
+                                {newSharedCount > 0 ? (
+                                    <span aria-hidden="true" className="ml-1.5 inline-flex min-w-5 items-center justify-center rounded-full bg-blue-600 px-1.5 text-xs font-semibold text-white">
+                                        {newSharedCount}
+                                    </span>
+                                ) : null}
+                            </TabButton>
+                        </div>
+                        <p role="status" aria-live="polite" className="sr-only">
+                            {newSharedCount > 0 ? t.dashboard.sharedNewCount.replace("{count}", String(newSharedCount)) : ""}
+                        </p>
+                        <div id="panel-sets" role="tabpanel" aria-labelledby={activeTab === "mine" ? "tab-mine" : "tab-shared"} className="flex flex-1 flex-col">
+                        {activeTab === "shared" ? (
+                            <>
+                                {sharedError ? (
+                                    <p role="alert" className="mt-4 text-center text-sm text-red-600 dark:text-red-400">{t.dashboard.sharedLoadError}</p>
+                                ) : sharedSets.length > 0 ? (
+                                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                                        {sharedSets.map((set) => (
+                                            <SharedSetCard
+                                                key={set.shareId}
+                                                set={set}
+                                                isNew={!seenShareIds.includes(set.shareId)}
+                                                onOpen={() => openSharedSet(set)}
+                                                labels={t.dashboard}
+                                            />
+                                        ))}
+                                    </div>
+                                ) : (
+                                    <div className="mt-6 text-center">
+                                        <p className="text-sm font-medium text-slate-700 dark:text-slate-200">{t.dashboard.sharedEmpty}</p>
+                                        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t.dashboard.sharedEmptyHint}</p>
+                                    </div>
+                                )}
+                                {sharedTotalPages > 1 ? (
+                                    <Pagination
+                                        currentPage={sharedPage}
+                                        totalPages={sharedTotalPages}
+                                        onPageChange={setSharedPage}
+                                        previousLabel={t.dashboard.paginationPrevious}
+                                        nextLabel={t.dashboard.paginationNext}
+                                        className="mt-auto pt-4"
+                                    />
+                                ) : null}
+                            </>
+                        ) : (
+                        <>
                         {flashcardSets.length > 0 ? (
                             <div className="mt-3 grid gap-3 sm:grid-cols-2">
                                 {flashcardSets.map((set, index) => {
@@ -198,7 +340,10 @@ export default function DashboardHome() {
                             </div>
                         ) : (
 
-                            <p className="mt-3 text-center text-sm text-slate-500 dark:text-slate-400">{t.dashboard.noFlashcardSets}</p>
+                            <div className="mt-3 flex flex-col items-center gap-3">
+                                <p className="text-center text-sm text-slate-500 dark:text-slate-400">{t.dashboard.noFlashcardSets}</p>
+                                <button type="button" onClick={() => setIsCreateModalOpen(true)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"><Plus size={16} />{t.dashboard.createButton}</button>
+                            </div>
                         )}
 
                         {totalPages > 1 ? (
@@ -211,6 +356,9 @@ export default function DashboardHome() {
                                 className="mt-auto pt-4"
                             />
                         ) : null}
+                        </>
+                        )}
+                        </div>
                     </section>
 
                     <div className="space-y-5">
@@ -229,4 +377,88 @@ function StatCard({ icon: Icon, iconClass, label, value, footer, progress = fals
 
 function QuickAction({ icon: Icon, label }: { icon: LucideIcon; label: string }) {
     return <button type="button" className="flex min-h-20 flex-col items-center justify-center gap-2 rounded-md border border-slate-100 text-xs font-semibold transition-colors hover:border-blue-200 hover:bg-blue-50 dark:border-slate-800 dark:hover:bg-slate-800"><Icon size={18} className="text-blue-600" />{label}</button>;
+}
+
+function TabButton({ id, panelId, selected, onSelect, children }: { id: string; panelId: string; selected: boolean; onSelect: () => void; children: React.ReactNode }) {
+    return (
+        <button
+            type="button"
+            role="tab"
+            id={id}
+            aria-selected={selected}
+            aria-controls={panelId}
+            onClick={onSelect}
+            className={`inline-flex min-h-11 items-center justify-center rounded-md px-3 text-sm font-semibold transition-colors focus-visible:outline-2 focus-visible:outline-blue-600 ${selected
+                ? "bg-white text-slate-900 shadow-sm dark:bg-slate-900 dark:text-white"
+                : "text-slate-600 hover:text-slate-900 dark:text-slate-300 dark:hover:text-white"
+                }`}
+        >
+            {children}
+        </button>
+    );
+}
+
+type DashboardLabels = ReturnType<typeof useLanguage>["t"]["dashboard"];
+
+function permissionBadge(permissionName: string | undefined, labels: DashboardLabels): { icon: LucideIcon; label: string; className: string } {
+    switch (permissionName?.toLowerCase()) {
+        case "writer":
+            return { icon: Pencil, label: labels.permissionWriter, className: "bg-blue-50 text-blue-800 dark:bg-blue-500/15 dark:text-blue-200" };
+        case "admin":
+            return { icon: ShieldCheck, label: labels.permissionAdmin, className: "bg-violet-50 text-violet-800 dark:bg-violet-500/15 dark:text-violet-200" };
+        default:
+            return { icon: Eye, label: permissionName?.toLowerCase() === "viewer" || !permissionName ? labels.permissionViewer : permissionName, className: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-200" };
+    }
+}
+
+function SharedSetCard({ set, isNew, onOpen, labels }: { set: SharedFlashcardSet; isNew: boolean; onOpen: () => void; labels: DashboardLabels }) {
+    const badge = permissionBadge(set.permissionName, labels);
+    const BadgeIcon = badge.icon;
+    const total = set.totalCards ?? 0;
+    const learned = Math.min(set.learnedCards ?? 0, total);
+    const percent = total > 0 ? Math.round((learned / total) * 100) : 0;
+    const message = set.message?.trim();
+
+    return (
+        <button
+            type="button"
+            onClick={onOpen}
+            className="group flex w-full flex-col gap-2 rounded-lg border border-slate-100 bg-white p-3 text-left transition-colors hover:border-blue-200 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-600 dark:border-slate-800 dark:bg-slate-900 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/10"
+        >
+            <span className="flex items-start justify-between gap-2">
+                <span className="min-w-0">
+                    <span className="block truncate text-sm font-medium">{set.flashcardSetName || "Untitled set"}</span>
+                    {set.ownerName ? (
+                        <span className="mt-0.5 block truncate text-xs text-slate-500 dark:text-slate-400">{labels.sharedBy.replace("{name}", set.ownerName)}</span>
+                    ) : null}
+                </span>
+                {isNew ? (
+                    <span className="shrink-0 rounded-full bg-blue-600 px-2 py-0.5 text-xs font-semibold text-white">{labels.newBadge}</span>
+                ) : null}
+            </span>
+
+            {message ? (
+                <span className="line-clamp-1 text-xs italic text-slate-600 dark:text-slate-300">“{message}”</span>
+            ) : null}
+
+            <span className="flex items-center justify-between gap-2">
+                <span className={`inline-flex items-center gap-1 rounded-full px-2 py-0.5 text-xs font-semibold ${badge.className}`}>
+                    <BadgeIcon size={12} aria-hidden="true" />{badge.label}
+                </span>
+                <span className="text-xs text-slate-500 dark:text-slate-400">
+                    {labels.learnedProgress.replace("{learned}", String(learned)).replace("{total}", String(total))}
+                </span>
+            </span>
+            <span
+                role="progressbar"
+                aria-valuemin={0}
+                aria-valuemax={100}
+                aria-valuenow={percent}
+                aria-label={labels.learnedProgress.replace("{learned}", String(learned)).replace("{total}", String(total))}
+                className="block h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"
+            >
+                <span className="block h-full rounded-full bg-violet-600" style={{ width: `${percent}%` }} />
+            </span>
+        </button>
+    );
 }

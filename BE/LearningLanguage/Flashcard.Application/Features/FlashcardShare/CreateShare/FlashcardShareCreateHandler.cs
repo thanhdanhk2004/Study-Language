@@ -33,11 +33,12 @@ namespace Flashcard.Application.Features.FlashcardShare.CreateShare
                 return ResultBase<bool>.Failure(new Error("Invalid email address"));
             }
 
-            string resultCheckEmail = await _flashcardSetShareRepository.CheckEmailExistsAsync(request.ShareWithEmail);
-            if (!string.IsNullOrEmpty(resultCheckEmail))
+                       var permissions = await _flashcardSetShareRepository.GetSharePermissionsAsync();
+            if (!permissions.Any(p => p.SharePermissionId == request.PermissionID))
             {
-                return ResultBase<bool>.Failure(new Error($"The following emails do not exist: {resultCheckEmail}"));
+                return ResultBase<bool>.Failure(new Error("Invalid permission"));
             }
+
             var result = await _flashcardSetShareRepository.ShareFlashcardSetAsync(request.FlashcardSetID, request.ShareWithEmail, request.Message, request.PermissionID);
             await EnqueueShareEmailAsync(request, cancellationToken);
 
@@ -46,7 +47,7 @@ namespace Flashcard.Application.Features.FlashcardShare.CreateShare
 
         private async Task EnqueueShareEmailAsync(FlashcardShareCreateCommand request, CancellationToken cancellation)
         {
-            var flashcardSet = await _flashcardsetRepository.GetFlashcardSetAsync(request.FlashcardSetID);
+            var flashcardSet = await _flashcardsetRepository.GetFlashcardSetAsync(request.FlashcardSetID, request.UserId);
             string setName = flashcardSet?.FlashcardSetName ?? "Flashcard Set";
             var subject = $"You have been invited to collaborate on the flashcard set: {setName}";
             var link = $"{_frontendUrlProvider.BaseUrl.TrimEnd('/')}/flashcard-sets/{request.FlashcardSetID}";

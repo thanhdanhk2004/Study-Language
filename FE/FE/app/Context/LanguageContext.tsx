@@ -91,6 +91,18 @@ type TranslationValue = {
         recentActivity: string;
         flashcardSetsTitle: string;
         noFlashcardSets: string;
+        mineTab: string;
+        sharedTab: string;
+        sharedEmpty: string;
+        sharedEmptyHint: string;
+        sharedBy: string;
+        newBadge: string;
+        permissionViewer: string;
+        permissionWriter: string;
+        permissionAdmin: string;
+        learnedProgress: string;
+        sharedLoadError: string;
+        sharedNewCount: string;
         cardsCountLabel: string;
         paginationPrevious: string;
         paginationNext: string;
@@ -231,6 +243,10 @@ type TranslationValue = {
         removeEmail: string;
         messageLabel: string;
         messagePlaceholder: string;
+        permissionLabel: string;
+        permissionLoading: string;
+        permissionLoadError: string;
+        permissionRetry: string;
         checkButton: string;
         checking: string;
         shareButton: string;
@@ -327,6 +343,18 @@ const translations: Record<Language, TranslationValue> = {
             recentActivity: "Hoạt động gần đây",
             flashcardSetsTitle: "Bộ thẻ ghi nhớ của bạn",
             noFlashcardSets: "Bạn chưa có bộ thẻ ghi nhớ nào. Hãy tạo bộ đầu tiên!",
+            mineTab: "Của tôi",
+            sharedTab: "Được chia sẻ",
+            sharedEmpty: "Chưa có ai chia sẻ bộ thẻ cho bạn.",
+            sharedEmptyHint: "Khi có người chia sẻ, bộ thẻ sẽ xuất hiện ở đây.",
+            sharedBy: "Chia sẻ bởi {name}",
+            newBadge: "Mới",
+            permissionViewer: "Chỉ xem",
+            permissionWriter: "Chỉnh sửa",
+            permissionAdmin: "Quản trị",
+            learnedProgress: "{learned}/{total} thẻ đã thuộc",
+            sharedLoadError: "Không thể tải các bộ thẻ được chia sẻ. Vui lòng thử lại.",
+            sharedNewCount: "{count} bộ thẻ mới được chia sẻ với bạn",
             cardsCountLabel: "{count} thẻ",
             paginationPrevious: "Trước",
             paginationNext: "Sau",
@@ -467,6 +495,10 @@ const translations: Record<Language, TranslationValue> = {
             removeEmail: "Xóa email",
             messageLabel: "Lời nhắn (không bắt buộc)",
             messagePlaceholder: "Nhập lời nhắn gửi kèm cho người nhận...",
+            permissionLabel: "Quyền truy cập",
+            permissionLoading: "Đang tải quyền...",
+            permissionLoadError: "Không thể tải danh sách quyền.",
+            permissionRetry: "Thử lại",
             checkButton: "Kiểm tra email",
             checking: "Đang kiểm tra...",
             shareButton: "Chia sẻ",
@@ -561,6 +593,18 @@ const translations: Record<Language, TranslationValue> = {
             recentActivity: "Recent Activity",
             flashcardSetsTitle: "Your Flashcard Sets",
             noFlashcardSets: "You don't have any flashcard sets yet. Create your first one!",
+            mineTab: "Mine",
+            sharedTab: "Shared with me",
+            sharedEmpty: "Nobody has shared a flashcard set with you yet.",
+            sharedEmptyHint: "When someone shares a set, it will show up here.",
+            sharedBy: "Shared by {name}",
+            newBadge: "New",
+            permissionViewer: "View only",
+            permissionWriter: "Can edit",
+            permissionAdmin: "Admin",
+            learnedProgress: "{learned}/{total} cards learned",
+            sharedLoadError: "Unable to load shared flashcard sets. Please try again.",
+            sharedNewCount: "{count} new flashcard sets shared with you",
             cardsCountLabel: "{count} cards",
             paginationPrevious: "Previous",
             paginationNext: "Next",
@@ -701,6 +745,10 @@ const translations: Record<Language, TranslationValue> = {
             removeEmail: "Remove email",
             messageLabel: "Message (optional)",
             messagePlaceholder: "Add a note for the recipients...",
+            permissionLabel: "Access level",
+            permissionLoading: "Loading permissions...",
+            permissionLoadError: "Unable to load the permission list.",
+            permissionRetry: "Retry",
             checkButton: "Check emails",
             checking: "Checking...",
             shareButton: "Share",

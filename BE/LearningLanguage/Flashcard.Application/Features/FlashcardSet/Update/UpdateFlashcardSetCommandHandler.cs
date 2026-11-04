@@ -17,7 +17,7 @@ namespace Flashcard.Application.Features.FlashcardSet.Update
             {
                 if (request.FlashcardSetId <= 0)
                     return Result.Failure(new Error("Invalid FlashcardSetId"));
-                var flashcardSet = await _flashcardSetRepository.GetFlashcardSetAsync(request.FlashcardSetId);
+                var flashcardSet = await _flashcardSetRepository.GetFlashcardSetAsync(request.FlashcardSetId, request.UserId);
                 if (flashcardSet == null)
                     return Result.Failure(new Error("FlashcardSet not found"));
                 flashcardSet.UpdatedDate = DateTime.UtcNow;

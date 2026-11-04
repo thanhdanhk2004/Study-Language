@@ -62,6 +62,7 @@ namespace LanguageLearning.Api.Controller
             var queryList = new GetFlashcardSetQuery
             {
                 FlashcardSetId = flashcardSetId,
+                UserId = int.Parse(userId)
             };
             var result = await _meidatR.Send(queryList);
             return Ok(result);
@@ -76,6 +77,7 @@ namespace LanguageLearning.Api.Controller
             if (userId == null)
                 return Unauthorized();
             command.FlashcardSetId = flashcardSetId;
+            command.UserId = int.Parse(userId);
             var result = await _meidatR.Send(command);
             return Ok(result);
         }
