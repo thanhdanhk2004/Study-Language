@@ -20,6 +20,7 @@ namespace Flashcard.Infractructure
 
             services.AddSingleton<Email.EmailChanelQueue>();
             services.AddSingleton<IEmailQueue>(sp => sp.GetRequiredService<EmailChanelQueue>());
+            services.AddSingleton<IFrontendUrlProvider, FrontendUrlProvider>();
             services.AddHostedService<EmailSenderBackgroundService>();
             return services;
         }

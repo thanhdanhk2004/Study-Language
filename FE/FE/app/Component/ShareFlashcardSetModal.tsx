@@ -12,6 +12,17 @@ type ShareApiResponse = {
     error?: { message?: string } | null;
 };
 
+type SharePermission = {
+    sharePermissionId: number;
+    permissionName: string;
+};
+
+type PermissionsApiResponse = {
+    isSuccess?: boolean;
+    value?: SharePermission[] | null;
+    error?: { message?: string } | null;
+};
+
 type CheckStatus = "idle" | "valid" | "invalid";
 
 type ShareFlashcardSetModalProps = {
@@ -20,6 +31,23 @@ type ShareFlashcardSetModalProps = {
 };
 
 const EMAIL_PATTERN = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+const MESSAGE_MAX_LENGTH = 500;
+
+function permissionDisplayName(
+    permissionName: string,
+    labels: { permissionViewer: string; permissionWriter: string; permissionAdmin: string }
+) {
+    switch (permissionName.toLowerCase()) {
+        case "viewer":
+            return labels.permissionViewer;
+        case "writer":
+            return labels.permissionWriter;
+        case "admin":
+            return labels.permissionAdmin;
+        default:
+            return permissionName;
+    }
+}
 
 function parseEmails(raw: string) {
     return raw.split(/[\s,;]+/).map((item) => item.trim().toLowerCase()).filter(Boolean);
@@ -28,21 +56,56 @@ function parseEmails(raw: string) {
 export default function ShareFlashcardSetModal({ flashcardSetId, onClose }: ShareFlashcardSetModalProps) {
     const { t } = useLanguage();
     const text = t.shareModal;
+    const permissionLabels = t.dashboard;
     const fieldId = useId();
     const inputRef = useRef<HTMLInputElement>(null);
     const [emails, setEmails] = useState<string[]>([]);
     const [draft, setDraft] = useState("");
+    const [message, setMessage] = useState("");
     const [status, setStatus] = useState<CheckStatus>("idle");
     const [notFound, setNotFound] = useState<string[]>([]);
     const [error, setError] = useState("");
     const [isChecking, setIsChecking] = useState(false);
     const [isSharing, setIsSharing] = useState(false);
     const [isShared, setIsShared] = useState(false);
+    const [permissions, setPermissions] = useState<SharePermission[]>([]);
+    const [permissionId, setPermissionId] = useState<number | null>(null);
+    const [isLoadingPermissions, setIsLoadingPermissions] = useState(true);
+    const [permissionsFailed, setPermissionsFailed] = useState(false);
+    const [permissionsReloadKey, setPermissionsReloadKey] = useState(0);
     const isBusy = isChecking || isSharing;
 
     const hasInvalidFormat = emails.some((email) => !EMAIL_PATTERN.test(email));
     const canCheck = (emails.length > 0 || draft.trim() !== "") && !hasInvalidFormat && !isBusy;
-    const canShare = status === "valid" && emails.length > 0 && draft.trim() === "" && !isBusy;
+    const canShare = status === "valid" && emails.length > 0 && draft.trim() === "" && permissionId !== null && !isBusy;
+
+    useEffect(() => {
+        let cancelled = false;
+        async function loadPermissions() {
+            setIsLoadingPermissions(true);
+            setPermissionsFailed(false);
+            try {
+                const { data } = await authApis().get<PermissionsApiResponse>(endpoints.getSharePermissions);
+                if (cancelled) return;
+                const list = data?.isSuccess && Array.isArray(data.value) ? data.value : [];
+                if (list.length === 0) {
+                    setPermissionsFailed(true);
+                    return;
+                }
+                setPermissions(list);
+                // Default to the first (least privileged) permission so sharing never grants more than intended.
+                setPermissionId((current) => current ?? list[0].sharePermissionId);
+            } catch {
+                if (!cancelled) setPermissionsFailed(true);
+            } finally {
+                if (!cancelled) setIsLoadingPermissions(false);
+            }
+        }
+        loadPermissions();
+        return () => {
+            cancelled = true;
+        };
+    }, [permissionsReloadKey]);
 
     useEffect(() => {
         function handleKeyDown(event: globalThis.KeyboardEvent) {
@@ -120,8 +183,8 @@ export default function ShareFlashcardSetModal({ flashcardSetId, onClose }: Shar
                 setStatus("valid");
                 return;
             }
-            const message = data?.error?.message ?? "";
-            const missing = message.includes(":") ? parseEmails(message.split(":").slice(1).join(":")) : [];
+            const errorMessage = data?.error?.message ?? "";
+            const missing = errorMessage.includes(":") ? parseEmails(errorMessage.split(":").slice(1).join(":")) : [];
             setStatus("invalid");
             setNotFound(missing);
             setError(missing.length ? `${text.emailsNotFound} ${missing.join(", ")}` : text.checkError);
@@ -141,6 +204,8 @@ export default function ShareFlashcardSetModal({ flashcardSetId, onClose }: Shar
             const { data } = await authApis().post<ShareApiResponse>(endpoints.shareFlashcardSet(flashcardSetId), {
                 flashcardSetID: flashcardSetId,
                 shareWithEmail: emails.join(","),
+                message: message.trim() || null,
+                permissionID: permissionId,
             });
             if (data?.isSuccess === false) {
                 setError(data.error?.message || text.shareError);
@@ -257,6 +322,55 @@ export default function ShareFlashcardSetModal({ flashcardSetId, onClose }: Shar
                         </div>
                         <p id={`${fieldId}-hint`} className="mt-1.5 text-xs text-slate-500 dark:text-slate-400">
                             {text.hint}
+                        </p>
+
+                        <label htmlFor={`${fieldId}-permission`} className="mt-4 block text-sm font-semibold text-slate-700 dark:text-slate-200">
+                            {text.permissionLabel}
+                        </label>
+                        <select
+                            id={`${fieldId}-permission`}
+                            value={permissionId ?? ""}
+                            onChange={(event) => setPermissionId(Number(event.target.value))}
+                            disabled={isBusy || isLoadingPermissions || permissions.length === 0}
+                            className="mt-1.5 w-full rounded-md border border-slate-200 bg-white p-2 text-sm text-slate-900 outline-none focus:ring-2 focus:ring-blue-500 disabled:cursor-not-allowed disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                        >
+                            {permissions.length === 0 ? (
+                                <option value="">{isLoadingPermissions ? text.permissionLoading : text.permissionLoadError}</option>
+                            ) : null}
+                            {permissions.map((permission) => (
+                                <option key={permission.sharePermissionId} value={permission.sharePermissionId}>
+                                    {permissionDisplayName(permission.permissionName, permissionLabels)}
+                                </option>
+                            ))}
+                        </select>
+                        {permissionsFailed ? (
+                            <p role="alert" className="mt-1.5 flex items-center gap-2 text-xs text-red-600 dark:text-red-400">
+                                {text.permissionLoadError}
+                                <button
+                                    type="button"
+                                    onClick={() => setPermissionsReloadKey((key) => key + 1)}
+                                    className="font-semibold underline hover:no-underline"
+                                >
+                                    {text.permissionRetry}
+                                </button>
+                            </p>
+                        ) : null}
+
+                        <label htmlFor={`${fieldId}-message`} className="mt-4 block text-sm font-semibold text-slate-700 dark:text-slate-200">
+                            {text.messageLabel}
+                        </label>
+                        <textarea
+                            id={`${fieldId}-message`}
+                            value={message}
+                            onChange={(event) => setMessage(event.target.value)}
+                            disabled={isBusy}
+                            maxLength={MESSAGE_MAX_LENGTH}
+                            rows={3}
+                            placeholder={text.messagePlaceholder}
+                            className="mt-1.5 w-full resize-none rounded-md border border-slate-200 bg-white p-2 text-sm text-slate-900 outline-none placeholder:text-slate-400 focus:ring-2 focus:ring-blue-500 disabled:opacity-50 dark:border-slate-700 dark:bg-slate-950 dark:text-white"
+                        />
+                        <p className="mt-1 text-right text-xs text-slate-500 dark:text-slate-400">
+                            {message.length}/{MESSAGE_MAX_LENGTH}
                         </p>
 
                         {error ? (

@@ -56,11 +56,7 @@ namespace Flashcard.Application.Features.FlashcardShare.CheckMail
                     return Task.FromResult(ResultBase<bool>.Failure(new Error($"The following emails are invalid: {string.Join(",", invalid)}")));
                 }
 
-                string resultCheckEmail = _flashcardSetShareRepository.CheckEmailExistsAsync(string.Join(",", emails)).Result;
-                if(!string.IsNullOrEmpty(resultCheckEmail))
-                {
-                    return Task.FromResult(ResultBase<bool>.Failure(new Error($"The following emails do not exist: {resultCheckEmail}")));
-                }
+                
                 return Task.FromResult(ResultBase<bool>.Success(true));
             }
             catch(Exception ex)

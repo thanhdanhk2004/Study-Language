@@ -9,6 +9,7 @@ namespace Flashcard.Infractructure.Repositories
     public class FlashcardSetRepository : IFlashcardsetRepository
     {
         private readonly AppDbContext _context;
+       
         public FlashcardSetRepository(AppDbContext context)
         {
             _context = context;
@@ -65,13 +66,14 @@ namespace Flashcard.Infractructure.Repositories
             return count;
         }
 
-        public async Task<FlashcardSet> GetFlashcardSetAsync(int flashcardSetId)
+        public async Task<FlashcardSet> GetFlashcardSetAsync(int flashcardSetId, int UserId)
         {
             if (flashcardSetId <= 0)
             {
                 throw new ArgumentException("Flashcard set ID must be greater than zero.", nameof(flashcardSetId));
             }
-            var flashcardSet = await _context.FlashcardSets.FirstOrDefaultAsync(f => f.FlashcardSetId == flashcardSetId);
+            var flashcardSet = await _context.FlashcardSets.FirstOrDefaultAsync(f => f.FlashcardSetId == flashcardSetId && f.UserId == UserId);
+
             return flashcardSet;
         }
 

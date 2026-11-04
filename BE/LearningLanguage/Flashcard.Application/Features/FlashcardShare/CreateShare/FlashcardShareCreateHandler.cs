@@ -11,13 +11,15 @@ namespace Flashcard.Application.Features.FlashcardShare.CreateShare
         private readonly IFlashcardSetShareRepository _flashcardSetShareRepository;
         private readonly IEmailQueue _emailQueue;
         private readonly IFlashcardsetRepository _flashcardsetRepository;
+        private readonly IFrontendUrlProvider _frontendUrlProvider;
 
 
-        public FlashcardShareCreateHandler(IFlashcardSetShareRepository flashcardSetShareRepository, IEmailQueue emailQueue, IFlashcardsetRepository flashcardsetRepository)
+        public FlashcardShareCreateHandler(IFlashcardSetShareRepository flashcardSetShareRepository, IEmailQueue emailQueue, IFlashcardsetRepository flashcardsetRepository, IFrontendUrlProvider frontendUrlProvider)
         {
             _flashcardSetShareRepository = flashcardSetShareRepository;
             _emailQueue = emailQueue;
             _flashcardsetRepository = flashcardsetRepository;
+            _frontendUrlProvider = frontendUrlProvider;
         }
         public async Task<ResultBase<bool>> Handle(FlashcardShareCreateCommand request, CancellationToken cancellationToken)
         {
@@ -31,11 +33,12 @@ namespace Flashcard.Application.Features.FlashcardShare.CreateShare
                 return ResultBase<bool>.Failure(new Error("Invalid email address"));
             }
 
-            string resultCheckEmail = await _flashcardSetShareRepository.CheckEmailExistsAsync(request.ShareWithEmail);
-            if (!string.IsNullOrEmpty(resultCheckEmail))
+                       var permissions = await _flashcardSetShareRepository.GetSharePermissionsAsync();
+            if (!permissions.Any(p => p.SharePermissionId == request.PermissionID))
             {
-                return ResultBase<bool>.Failure(new Error($"The following emails do not exist: {resultCheckEmail}"));
+                return ResultBase<bool>.Failure(new Error("Invalid permission"));
             }
+
             var result = await _flashcardSetShareRepository.ShareFlashcardSetAsync(request.FlashcardSetID, request.ShareWithEmail, request.Message, request.PermissionID);
             await EnqueueShareEmailAsync(request, cancellationToken);
 
@@ -44,10 +47,11 @@ namespace Flashcard.Application.Features.FlashcardShare.CreateShare
 
         private async Task EnqueueShareEmailAsync(FlashcardShareCreateCommand request, CancellationToken cancellation)
         {
-            var flashcardSet = await _flashcardsetRepository.GetFlashcardSetAsync(request.FlashcardSetID);
+            var flashcardSet = await _flashcardsetRepository.GetFlashcardSetAsync(request.FlashcardSetID, request.UserId);
             string setName = flashcardSet?.FlashcardSetName ?? "Flashcard Set";
             var subject = $"You have been invited to collaborate on the flashcard set: {setName}";
-            var body = BuildShareEmailBody(setName, request.Message);
+            var link = $"{_frontendUrlProvider.BaseUrl.TrimEnd('/')}/flashcard-sets/{request.FlashcardSetID}";
+            var body = BuildShareEmailBody(setName, request.Message, link);
 
             var recipientEmail = request.ShareWithEmail.Split(',',
                 StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries);
@@ -59,41 +63,103 @@ namespace Flashcard.Application.Features.FlashcardShare.CreateShare
             }
         }
 
-        private static string BuildShareEmailBody(string setName, string? message)
+        private static string BuildShareEmailBody(string setName, string? message, string link)
         {
             var safeSetName = WebUtility.HtmlEncode(setName);
+            var safeLink = WebUtility.HtmlEncode(link);
             var messageBlock = string.IsNullOrWhiteSpace(message)
                 ? ""
                 : $"""
-                   <div style="border-left:3px solid #8b5cf6;background:#f5f3ff;border-radius:6px;padding:12px 16px;margin:0 0 20px;">
-                     <p style="margin:0;color:#4c1d95;font-size:14px;font-style:italic;line-height:1.5;">"{WebUtility.HtmlEncode(message)}"</p>
-                   </div>
+                   <tr>
+                     <td style="padding:0 24px;">
+                       <div style="height:1px;line-height:1px;font-size:1px;background-color:#ddd6fe;">&nbsp;</div>
+                     </td>
+                   </tr>
+                   <tr>
+                     <td style="padding:18px 24px 22px;">
+                       <p style="margin:0 0 6px;color:#7c3aed;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">Lời nhắn</p>
+                       <p style="margin:0;color:#4c1d95;font-size:15px;line-height:1.6;font-style:italic;">“{WebUtility.HtmlEncode(message)}”</p>
+                     </td>
+                   </tr>
                    """;
 
             return $"""
-                <div style="font-family:Segoe UI,Arial,Helvetica,sans-serif;background-color:#f4f6f8;padding:32px 16px;">
-                  <div style="max-width:480px;margin:0 auto;background:#ffffff;border-radius:12px;overflow:hidden;box-shadow:0 2px 10px rgba(0,0,0,0.08);">
-                    <div style="background:linear-gradient(135deg,#6366f1,#8b5cf6);padding:28px 32px;">
-                      <p style="margin:0;color:#e0e7ff;font-size:12px;font-weight:600;letter-spacing:1px;text-transform:uppercase;">Study Language</p>
-                      <h1 style="margin:10px 0 0;color:#ffffff;font-size:21px;font-weight:700;">📚 Bạn vừa được chia sẻ flashcard!</h1>
-                    </div>
-                    <div style="padding:28px 32px;">
-                      <p style="margin:0 0 16px;color:#374151;font-size:15px;line-height:1.6;">
-                        Ai đó vừa chia sẻ cho bạn bộ flashcard sau:
-                      </p>
-                      <div style="background:#f9fafb;border:1px solid #e5e7eb;border-radius:8px;padding:16px 20px;margin-bottom:20px;">
-                        <p style="margin:0;color:#4f46e5;font-size:18px;font-weight:700;">{safeSetName}</p>
-                      </div>
-                      {messageBlock}
-                      <p style="margin:0;color:#6b7280;font-size:13px;line-height:1.6;">
-                        Đăng nhập vào ứng dụng Study Language để bắt đầu học ngay nhé.
-                      </p>
-                    </div>
-                    <div style="background:#f9fafb;padding:16px 32px;text-align:center;border-top:1px solid #f0f0f0;">
-                      <p style="margin:0;color:#9ca3af;font-size:12px;">Email này được gửi tự động từ hệ thống Study Language.</p>
-                    </div>
-                  </div>
+                <div style="display:none;max-height:0;overflow:hidden;opacity:0;color:transparent;font-size:1px;line-height:1px;">
+                  Bạn vừa nhận được một bộ flashcard mới trên Study Language. Vào học ngay nhé!
                 </div>
+
+                <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#eef0f7;font-family:'Segoe UI',Roboto,Arial,Helvetica,sans-serif;">
+                  <tr>
+                    <td align="center" style="padding:40px 16px;">
+
+                      <table role="presentation" width="560" cellpadding="0" cellspacing="0" border="0" style="width:100%;max-width:560px;background-color:#ffffff;border-radius:16px;overflow:hidden;box-shadow:0 8px 30px rgba(79,70,229,0.12);">
+
+                        <tr>
+                          <td align="center" bgcolor="#6366f1" style="background-color:#6366f1;background-image:linear-gradient(135deg,#4f46e5 0%,#7c3aed 100%);padding:40px 32px 36px;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                              <tr>
+                                <td align="center" style="background-color:rgba(255,255,255,0.18);border-radius:999px;padding:6px 16px;color:#ffffff;font-size:11px;font-weight:700;letter-spacing:2px;text-transform:uppercase;">
+                                  Study Language
+                                </td>
+                              </tr>
+                            </table>
+                            <div style="font-size:48px;line-height:1;margin:24px 0 12px;">📚</div>
+                            <h1 style="margin:0;color:#ffffff;font-size:24px;line-height:1.3;font-weight:700;">Bạn vừa được chia sẻ flashcard!</h1>
+                            <p style="margin:10px 0 0;color:#e0e7ff;font-size:14px;line-height:1.5;">Một bộ thẻ mới đang chờ bạn khám phá</p>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td style="padding:36px 40px 8px;">
+                            <p style="margin:0 0 20px;color:#374151;font-size:15px;line-height:1.7;">
+                              Xin chào 👋,<br>
+                              Ai đó vừa chia sẻ cho bạn bộ flashcard sau:
+                            </p>
+
+                            <table role="presentation" width="100%" cellpadding="0" cellspacing="0" border="0" style="background-color:#f5f3ff;border:1px solid #ddd6fe;border-radius:12px;">
+                              <tr>
+                                <td style="padding:22px 24px;">
+                                  <p style="margin:0 0 6px;color:#7c3aed;font-size:11px;font-weight:700;letter-spacing:1.5px;text-transform:uppercase;">Bộ flashcard</p>
+                                  <p style="margin:0;color:#312e81;font-size:20px;line-height:1.4;font-weight:700;">{safeSetName}</p>
+                                </td>
+                              </tr>
+                              {messageBlock}
+                            </table>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td align="center" style="padding:28px 40px 12px;">
+                            <table role="presentation" cellpadding="0" cellspacing="0" border="0">
+                              <tr>
+                                <td align="center" bgcolor="#4f46e5" style="background-color:#4f46e5;border-radius:10px;">
+                                  <a href="{safeLink}" target="_blank" style="display:inline-block;padding:14px 36px;color:#ffffff;font-size:15px;font-weight:700;text-decoration:none;border-radius:10px;">Bắt đầu học ngay →</a>
+                                </td>
+                              </tr>
+                            </table>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td style="padding:12px 40px 36px;">
+                            <p style="margin:0;color:#6b7280;font-size:13px;line-height:1.7;text-align:center;">
+                              Hoặc đăng nhập vào ứng dụng <strong style="color:#4f46e5;">Study Language</strong> để xem bộ thẻ này.
+                            </p>
+                          </td>
+                        </tr>
+
+                        <tr>
+                          <td align="center" bgcolor="#f9fafb" style="background-color:#f9fafb;border-top:1px solid #eceef3;padding:22px 32px;">
+                            <p style="margin:0 0 4px;color:#6b7280;font-size:12px;font-weight:600;">Study Language</p>
+                            <p style="margin:0;color:#9ca3af;font-size:12px;line-height:1.6;">Email này được gửi tự động từ hệ thống Study Language.<br>Vui lòng không trả lời trực tiếp email này.</p>
+                          </td>
+                        </tr>
+
+                      </table>
+
+                    </td>
+                  </tr>
+                </table>
                 """;
         }
     }
