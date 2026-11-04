@@ -34,7 +34,7 @@ var _context = new AppDbContext();
 //Connect Database
 builder.Services.AddDbContext<AppDbContext>(options =>
 {
-    options.UseNpgsql(builder.Configuration.GetConnectionString("DefaultConnection"))
+    options.UseSqlServer(builder.Configuration.GetConnectionString("DefaultConnection"))
     .ConfigureWarnings(warnings =>
                warnings.Ignore(RelationalEventId.PendingModelChangesWarning));
     options.UseQueryTrackingBehavior(QueryTrackingBehavior.NoTracking);

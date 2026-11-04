@@ -1,4 +1,5 @@
-﻿using Flashcard.Domain.IRepositories;
+﻿using Flashcard.Domain.Entities;
+using Flashcard.Domain.IRepositories;
 using LanguageLearning.Persistence.Persistence;
 using Microsoft.EntityFrameworkCore;
 using System;
@@ -37,11 +38,38 @@ namespace Flashcard.Infractructure.Repositories
 
 
 
-        public Task<bool> ShareFlashcardSetAsync(int flashcardSetId, string shareWithEmail, string? message, int permissionId)
+        public async Task<bool> ShareFlashcardSetAsync(int flashcardSetId, string shareWithEmail, string? message, int permissionId)
         {
-            _context.Database.ExecuteSqlAsync($"Call AddFlashcardSetShare({flashcardSetId}, {shareWithEmail}, {message}, {permissionId})");
+            var emails = shareWithEmail
+                        .Split(',', StringSplitOptions.RemoveEmptyEntries | StringSplitOptions.TrimEntries)
+                        .Select(e => e.ToLowerInvariant())
+                        .Distinct()
+                        .ToList();
 
-            return Task.FromResult(true);
+            var userIds = await _context.Users
+                .Where(u => emails.Contains(u.Email!))
+                .Select(u => u.UserId)
+                .ToListAsync();
+
+            // Bỏ qua những user đã được share set này (unique index FlashcardSetId + UserId)
+            var sharedUserIds = await _context.FlashcardSetShares
+                .Where(s => s.FlashcardSetId == flashcardSetId && userIds.Contains(s.UserId))
+                .Select(s => s.UserId)
+                .ToListAsync();
+
+            var newShares = userIds.Except(sharedUserIds)
+                .Select(userId => new FlashcardSetShare
+                {
+                    FlashcardSetId = flashcardSetId,
+                    UserId = userId,
+                    Message = message,
+                    SharePermissionId = permissionId
+                });
+
+            _context.FlashcardSetShares.AddRange(newShares);
+            await _context.SaveChangesAsync();
+
+            return true;
         }
     }
 }

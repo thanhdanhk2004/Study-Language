@@ -13,7 +13,7 @@ namespace LanguageLearning.Persistence.Configuration
             builder.HasKey(fss => fss.FlashcardSetShareId);
             builder.Property(fss => fss.UserId).IsRequired();
             builder.Property(fss => fss.Message).HasMaxLength(500);
-            builder.Property(fss => fss.CreateDate).IsRequired().HasDefaultValueSql("NOW()");
+            builder.Property(fss => fss.CreateDate).IsRequired().HasDefaultValueSql("SYSUTCDATETIME()");
             builder.HasIndex(fss => new { fss.FlashcardSetId, fss.UserId }).IsUnique();
 
             builder.HasOne(fss => fss.FlashcardSet)

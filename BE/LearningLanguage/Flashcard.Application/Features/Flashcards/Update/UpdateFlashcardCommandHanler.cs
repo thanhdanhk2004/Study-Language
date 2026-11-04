@@ -26,7 +26,7 @@ namespace Flashcard.Application.Features.Flashcards.Update
                 flashcard.Mean = request.Meaning;
                 flashcard.Example = request.Example;
                 flashcard.Image = request.Image;
-                flashcard.UpdatedDate = DateTime.Now;
+                flashcard.UpdatedDate = DateTime.UtcNow;
                 flashcard.StatusFlashcard = request.Status == "published" ? Domain.Enums.StatusFlashcard.Published : Domain.Enums.StatusFlashcard.Draft;
 
                 bool result = await _flashcardRepository.UpdateFlashcardAsync(flashcard);

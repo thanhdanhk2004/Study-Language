@@ -14,16 +14,15 @@ services:
       - db
 
   db:
-    image: postgres:15-alpine
+    image: mcr.microsoft.com/mssql/server:2022-latest
     restart: unless-stopped
     environment:
-      POSTGRES_USER: postgres
-      POSTGRES_PASSWORD: postgres
-      POSTGRES_DB: learninglanguage
+      ACCEPT_EULA: "Y"
+      MSSQL_SA_PASSWORD: "Example@123"
     ports:
-      - "5432:5432"
+      - "1433:1433"
     volumes:
-      - db_data:/var/lib/postgresql/data
+      - db_data:/var/opt/mssql
 
 volumes:
   db_data: {}
