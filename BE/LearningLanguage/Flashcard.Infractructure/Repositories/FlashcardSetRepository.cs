@@ -78,6 +78,45 @@ namespace Flashcard.Infractructure.Repositories
         }
 
 
+        public async Task<List<int>> GetLanguageIdsAsync(IReadOnlyCollection<int> flashcardSetIds)
+        {
+            return await _context.FlashcardSets
+                .Where(f => flashcardSetIds.Contains(f.FlashcardSetId))
+                .Select(f => f.LanguageID)
+                .Distinct()
+                .ToListAsync();
+        }
+
+        public async Task<int> CreateMergedFlashcardSetAsync(FlashcardSet newSet, IReadOnlyList<int> sourceSetIds)
+        {
+            if (newSet == null)
+                throw new ArgumentNullException(nameof(newSet));
+
+            var sourceCards = await _context.Flashcards
+                .Where(f => sourceSetIds.Contains(f.FlashcardSetId))
+                .AsNoTracking()
+                .ToListAsync();
+
+            // Keep the order the user picked the sets in, then the original card order inside each set.
+            var order = sourceSetIds.Select((id, index) => (id, index)).ToDictionary(x => x.id, x => x.index);
+            newSet.Flashcards = sourceCards
+                .OrderBy(f => order[f.FlashcardSetId])
+                .ThenBy(f => f.FlashcardId)
+                .Select(f => new Flashcard.Domain.Entities.Flashcard
+                {
+                    Vobcabulary = f.Vobcabulary,
+                    Mean = f.Mean,
+                    Example = f.Example,
+                    Image = f.Image,
+                    StatusFlashcard = f.StatusFlashcard
+                })
+                .ToList();
+
+            _context.FlashcardSets.Add(newSet);
+            await _context.SaveChangesAsync();
+            return newSet.FlashcardSetId;
+        }
+
         public async Task<bool> UpdateFlashcardSetAsync(FlashcardSet flashcardSet)
         {
             if (flashcardSet == null)

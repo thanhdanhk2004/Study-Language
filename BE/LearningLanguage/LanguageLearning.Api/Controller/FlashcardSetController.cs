@@ -2,6 +2,7 @@
 using Flashcard.Application.Features.FlashcardSet.Delete;
 using Flashcard.Application.Features.FlashcardSet.Get;
 using Flashcard.Application.Features.FlashcardSet.GetList;
+using Flashcard.Application.Features.FlashcardSet.Merge;
 using Flashcard.Application.Features.FlashcardSet.Update;
 using Flashcard.Application.Features.FlashcardProgress.Get;
 using MediatR;
@@ -30,6 +31,19 @@ namespace LanguageLearning.Api.Controller
                 return Unauthorized();
             flashcardSetCommand.UserID = int.Parse(userId);
             var result = await _meidatR.Send(flashcardSetCommand);
+            return Ok(result);
+        }
+
+        [HttpPost]
+        [Authorize]
+        [Route("/flashcard-sets/merge")]
+        public async Task<IActionResult> MergeFlashcardSets([FromBody] MergeFlashcardSetsCommand command)
+        {
+            var userId = User.FindFirst(ClaimTypes.NameIdentifier)?.Value;
+            if (userId == null)
+                return Unauthorized();
+            command.UserId = int.Parse(userId);
+            var result = await _meidatR.Send(command);
             return Ok(result);
         }
 
@@ -92,7 +106,8 @@ namespace LanguageLearning.Api.Controller
                 return Unauthorized();
             var command = new DeleteFlashcardSetCommand
             {
-                FlashcardSetId = flashcardSetId
+                FlashcardSetId = flashcardSetId,
+                UserId = int.Parse(userId)
             };
             var result = await _meidatR.Send(command);
             return Ok(result);

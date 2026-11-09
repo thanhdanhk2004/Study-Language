@@ -18,6 +18,7 @@ export const endpoints = {
     'createFlashcardSet': `${API_BASE_URL}/flashcard-set`,
     'getFlashcardSets': `${API_BASE_URL}/flashcard-sets`,
     'getSharedFlashcardSets': `${API_BASE_URL}/flashcard-sets/shared`,
+    'mergeFlashcardSets': `${API_BASE_URL}/flashcard-sets/merge`,
     'getFlashcardSet': (flashcardSetId: string | number) => `${API_BASE_URL}/flashcard-set/${flashcardSetId}`,
     'updateFlashcardSet': (flashcardSetId: string | number) => `${API_BASE_URL}/flashcard-set/${flashcardSetId}`,
     'getLanguages': `${API_BASE_URL}/language`,

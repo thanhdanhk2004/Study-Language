@@ -9,5 +9,6 @@ namespace Flashcard.Application.Features.Flashcards.Delete
         {
             get; set;
         }
+        public int UserId { get; set; }
     }
 }

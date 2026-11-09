@@ -21,7 +21,11 @@ namespace Flashcard.Application.Features.FlashcardSet.Delete
             {
                 if (request.FlashcardSetId <= 0)
                     return Result.Failure(new Error("Invalid FlashcardSetId"));
-                
+
+                // Only the owner may delete a set; shared users (even Admin) may not.
+                if (!await Common.FlashcardAccess.IsOwnerAsync(_flashcardSetRepository, request.FlashcardSetId, request.UserId))
+                    return Result.Failure(new Error("DeleteFlashcardSetCommandHandler.Handle", "Flashcard set not found or you do not have permission to delete it"));
+
                 await _flashcardSetRepository.DeleteFlashcardSetAsync(request.FlashcardSetId);
                 return Result.Success();
             }

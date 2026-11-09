@@ -10,9 +10,13 @@ namespace Flashcard.Application.Features.Flashcards.Get
     public class GetFlashcardQueryHandler : IRequestHandler<GetFlashcardQuery, ResultBase<GetFlashcardResponse>>
     {
         private readonly IFlashcardRepository _flashcardRepository;
-        public GetFlashcardQueryHandler(IFlashcardRepository flashcardRepository)
+        private readonly IFlashcardsetRepository _flashcardsetRepository;
+        private readonly IFlashcardSetShareRepository _flashcardSetShareRepository;
+        public GetFlashcardQueryHandler(IFlashcardRepository flashcardRepository, IFlashcardsetRepository flashcardsetRepository, IFlashcardSetShareRepository flashcardSetShareRepository)
         {
             _flashcardRepository = flashcardRepository;
+            _flashcardsetRepository = flashcardsetRepository;
+            _flashcardSetShareRepository = flashcardSetShareRepository;
         }
         public async Task<ResultBase<GetFlashcardResponse>> Handle(GetFlashcardQuery request, CancellationToken cancellationToken)
         {
@@ -25,6 +29,11 @@ namespace Flashcard.Application.Features.Flashcards.Get
                 var flashcard = await _flashcardRepository.GetFlashcardAsync(request.FlashcardId);
                 if (flashcard == null)
                 {
+                    return ResultBase<GetFlashcardResponse>.Failure(new Error("GetFlashcardQueryHandler.Handle", "Flashcard not found"));
+                }
+                if (!await Common.FlashcardAccess.CanViewAsync(_flashcardsetRepository, _flashcardSetShareRepository, flashcard.FlashcardSetId, request.UserId))
+                {
+                    // Same message as "not found" so ids of other users' cards are not revealed.
                     return ResultBase<GetFlashcardResponse>.Failure(new Error("GetFlashcardQueryHandler.Handle", "Flashcard not found"));
                 }
                 var response = new GetFlashcardResponse

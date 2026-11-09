@@ -7,14 +7,21 @@ namespace Flashcard.Application.Features.Flashcards.Create
     public class CreateFlashcardCommandHandler : IRequestHandler<CreateFlashcardCommand, ResultBase<int>>
     {
         private readonly IFlashcardRepository _flashcardRepository;
-        public CreateFlashcardCommandHandler(IFlashcardRepository flashcardRepository)
+        private readonly IFlashcardsetRepository _flashcardsetRepository;
+        private readonly IFlashcardSetShareRepository _flashcardSetShareRepository;
+        public CreateFlashcardCommandHandler(IFlashcardRepository flashcardRepository, IFlashcardsetRepository flashcardsetRepository, IFlashcardSetShareRepository flashcardSetShareRepository)
         {
             _flashcardRepository = flashcardRepository;
+            _flashcardsetRepository = flashcardsetRepository;
+            _flashcardSetShareRepository = flashcardSetShareRepository;
         }
         public async Task<ResultBase<int>> Handle(CreateFlashcardCommand request, CancellationToken cancellationToken)
         {
             if (request == null)
                 return ResultBase<int>.Failure(new Error("Request is null"));
+
+            if (!await Common.FlashcardAccess.CanEditAsync(_flashcardsetRepository, _flashcardSetShareRepository, request.FlashcardSetId, request.UserId))
+                return ResultBase<int>.Failure(new Error("You do not have permission to add flashcards to this set"));
 
             Domain.Entities.Flashcard flashcard = new Domain.Entities.Flashcard
             {

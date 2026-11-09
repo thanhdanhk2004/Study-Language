@@ -10,9 +10,13 @@ namespace Flashcard.Application.Features.Flashcards.Delete
     public class DeleteFlashcardCommandHandler : IRequestHandler<DeleteFlashcardCommand, Result>
     {
         private readonly IFlashcardRepository _flashcardRepository;
-        public DeleteFlashcardCommandHandler(IFlashcardRepository flashcardRepository)
+        private readonly IFlashcardsetRepository _flashcardsetRepository;
+        private readonly IFlashcardSetShareRepository _flashcardSetShareRepository;
+        public DeleteFlashcardCommandHandler(IFlashcardRepository flashcardRepository, IFlashcardsetRepository flashcardsetRepository, IFlashcardSetShareRepository flashcardSetShareRepository)
         {
             _flashcardRepository = flashcardRepository;
+            _flashcardsetRepository = flashcardsetRepository;
+            _flashcardSetShareRepository = flashcardSetShareRepository;
         }
         public async Task<Result> Handle(DeleteFlashcardCommand request, CancellationToken cancellationToken)
         {
@@ -21,6 +25,15 @@ namespace Flashcard.Application.Features.Flashcards.Delete
                 if(request.FlashcardId <= 0)
                 {
                     return Result.Failure(new Error("DeleteFlashcardCommandHandler", "Invalid FlashcardId"));
+                }
+                var flashcard = await _flashcardRepository.GetFlashcardAsync(request.FlashcardId);
+                if (flashcard == null)
+                {
+                    return Result.Failure(new Error("DeleteFlashcardCommandHandler", "Flashcard not found"));
+                }
+                if (!await Common.FlashcardAccess.CanEditAsync(_flashcardsetRepository, _flashcardSetShareRepository, flashcard.FlashcardSetId, request.UserId))
+                {
+                    return Result.Failure(new Error("DeleteFlashcardCommandHandler", "You do not have permission to delete this flashcard"));
                 }
                 bool result = await _flashcardRepository.DeleteFlashcardAsync(request.FlashcardId);
                 if(!result)

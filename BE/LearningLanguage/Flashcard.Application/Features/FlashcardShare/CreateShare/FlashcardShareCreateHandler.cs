@@ -33,13 +33,23 @@ namespace Flashcard.Application.Features.FlashcardShare.CreateShare
                 return ResultBase<bool>.Failure(new Error("Invalid email address"));
             }
 
-                       var permissions = await _flashcardSetShareRepository.GetSharePermissionsAsync();
+            // Only the owner of the set may share it.
+            if (!await Common.FlashcardAccess.IsOwnerAsync(_flashcardsetRepository, request.FlashcardSetID, request.UserId))
+            {
+                return ResultBase<bool>.Failure(new Error("Flashcard set not found or you do not have permission to share it"));
+            }
+
+            var permissions = await _flashcardSetShareRepository.GetSharePermissionsAsync();
             if (!permissions.Any(p => p.SharePermissionId == request.PermissionID))
             {
                 return ResultBase<bool>.Failure(new Error("Invalid permission"));
             }
 
             var result = await _flashcardSetShareRepository.ShareFlashcardSetAsync(request.FlashcardSetID, request.ShareWithEmail, request.Message, request.PermissionID);
+            if (!result)
+            {
+                return ResultBase<bool>.Failure(new Error("Failed to share flashcard set"));
+            }
             await EnqueueShareEmailAsync(request, cancellationToken);
 
             return ResultBase<bool>.Success(true);

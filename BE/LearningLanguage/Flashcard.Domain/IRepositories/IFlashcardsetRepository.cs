@@ -9,5 +9,12 @@ namespace Flashcard.Domain.IRepositories
         Task<int> CreateFlashcardSetAsync(Flashcard.Domain.Entities.FlashcardSet flashcardSet);
         Task<bool> UpdateFlashcardSetAsync(Flashcard.Domain.Entities.FlashcardSet flashcardSet);
         Task<bool> DeleteFlashcardSetAsync(int flashcardSetId);
+        Task<List<int>> GetLanguageIdsAsync(IReadOnlyCollection<int> flashcardSetIds);
+        /// <summary>
+        /// Saves <paramref name="newSet"/> together with copies of every flashcard of the source sets
+        /// (in the order of <paramref name="sourceSetIds"/>, then by flashcard id) in a single save, so it is all-or-nothing.
+        /// Source sets and their flashcards are left untouched; progress is not copied.
+        /// </summary>
+        Task<int> CreateMergedFlashcardSetAsync(Flashcard.Domain.Entities.FlashcardSet newSet, IReadOnlyList<int> sourceSetIds);
     }
 }

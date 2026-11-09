@@ -260,6 +260,42 @@ type TranslationValue = {
         shareError: string;
         shareSuccess: string;
     };
+    mergeModal: {
+        openButton: string;
+        selectionHint: string;
+        selectSetLabel: string;
+        selectionCount: string;
+        selectionCards: string;
+        selectionNeedMore: string;
+        clearSelection: string;
+        exitSelection: string;
+        continueButton: string;
+        title: string;
+        nameLabel: string;
+        namePlaceholder: string;
+        nameRequired: string;
+        descriptionLabel: string;
+        descriptionPlaceholder: string;
+        orderLabel: string;
+        sharedMarker: string;
+        moveUp: string;
+        moveDown: string;
+        removeSet: string;
+        languageLabel: string;
+        languageAuto: string;
+        languageLoadError: string;
+        note: string;
+        totalCards: string;
+        mergeButton: string;
+        merging: string;
+        closeButton: string;
+        cancelButton: string;
+        minSets: string;
+        maxSets: string;
+        setNotFound: string;
+        languageMismatch: string;
+        mergeError: string;
+    };
 };
 
 const translations: Record<Language, TranslationValue> = {
@@ -512,6 +548,42 @@ const translations: Record<Language, TranslationValue> = {
             shareError: "Không thể chia sẻ bộ flashcard. Vui lòng thử lại.",
             shareSuccess: "Đã chia sẻ bộ flashcard thành công!",
         },
+        mergeModal: {
+            openButton: "Gộp bộ thẻ",
+            selectionHint: "Chọn ít nhất 2 bộ thẻ để gộp. Bạn có thể chọn qua nhiều trang và cả tab “Được chia sẻ”.",
+            selectSetLabel: "Chọn bộ thẻ {name}",
+            selectionCount: "Đã chọn {count} bộ",
+            selectionCards: "{count} thẻ",
+            selectionNeedMore: "Chọn thêm ít nhất 1 bộ để gộp",
+            clearSelection: "Bỏ chọn tất cả",
+            exitSelection: "Hủy",
+            continueButton: "Gộp",
+            title: "Gộp bộ thẻ",
+            nameLabel: "Tên bộ mới",
+            namePlaceholder: "Nhập tên cho bộ thẻ gộp",
+            nameRequired: "Vui lòng nhập tên cho bộ thẻ mới.",
+            descriptionLabel: "Mô tả (không bắt buộc)",
+            descriptionPlaceholder: "Nhập mô tả cho bộ thẻ mới...",
+            orderLabel: "Các bộ sẽ được gộp (theo thứ tự)",
+            sharedMarker: "Được chia sẻ",
+            moveUp: "Chuyển lên",
+            moveDown: "Chuyển xuống",
+            removeSet: "Bỏ bộ này",
+            languageLabel: "Ngôn ngữ của bộ mới",
+            languageAuto: "Tự động theo các bộ gốc",
+            languageLoadError: "Không thể tải danh sách ngôn ngữ. Bạn vẫn có thể để tự động.",
+            note: "Các bộ gốc được giữ nguyên. Tiến độ học không được sao chép sang bộ mới.",
+            totalCards: "Tổng cộng {count} thẻ.",
+            mergeButton: "Gộp bộ thẻ",
+            merging: "Đang gộp...",
+            closeButton: "Đóng",
+            cancelButton: "Hủy",
+            minSets: "Cần ít nhất 2 bộ thẻ để gộp.",
+            maxSets: "Chỉ có thể gộp tối đa 20 bộ cùng lúc.",
+            setNotFound: "Một trong các bộ đã chọn không còn truy cập được. Hãy bỏ bộ đó và thử lại.",
+            languageMismatch: "Các bộ đã chọn dùng nhiều ngôn ngữ khác nhau. Hãy chọn ngôn ngữ cho bộ mới.",
+            mergeError: "Không thể gộp các bộ thẻ. Vui lòng thử lại.",
+        },
     },
     en: {
         header: {
@@ -761,6 +833,42 @@ const translations: Record<Language, TranslationValue> = {
             checkError: "Unable to check emails. Please try again.",
             shareError: "Unable to share the flashcard set. Please try again.",
             shareSuccess: "Flashcard set shared successfully!",
+        },
+        mergeModal: {
+            openButton: "Merge sets",
+            selectionHint: "Select at least 2 flashcard sets to merge. You can pick across pages and from the “Shared with me” tab.",
+            selectSetLabel: "Select flashcard set {name}",
+            selectionCount: "{count} sets selected",
+            selectionCards: "{count} cards",
+            selectionNeedMore: "Select at least 1 more set to merge",
+            clearSelection: "Clear selection",
+            exitSelection: "Cancel",
+            continueButton: "Merge",
+            title: "Merge flashcard sets",
+            nameLabel: "New set name",
+            namePlaceholder: "Enter a name for the merged set",
+            nameRequired: "Please enter a name for the new set.",
+            descriptionLabel: "Description (optional)",
+            descriptionPlaceholder: "Add a description for the new set...",
+            orderLabel: "Sets to merge (in order)",
+            sharedMarker: "Shared",
+            moveUp: "Move up",
+            moveDown: "Move down",
+            removeSet: "Remove this set",
+            languageLabel: "Language of the new set",
+            languageAuto: "Automatic, from the source sets",
+            languageLoadError: "Unable to load languages. You can still leave this on automatic.",
+            note: "The original sets are kept as they are. Learning progress is not copied to the new set.",
+            totalCards: "{count} cards in total.",
+            mergeButton: "Merge sets",
+            merging: "Merging...",
+            closeButton: "Close",
+            cancelButton: "Cancel",
+            minSets: "You need at least 2 sets to merge.",
+            maxSets: "You can merge at most 20 sets at once.",
+            setNotFound: "One of the selected sets is no longer accessible. Remove it and try again.",
+            languageMismatch: "The selected sets use different languages. Please choose a language for the new set.",
+            mergeError: "Unable to merge the flashcard sets. Please try again.",
         },
     },
 };

@@ -10,14 +10,23 @@ namespace Flashcard.Application.Features.FlashcardProgress.Get
     public class GetFlashcardProgressQueryHandler : IRequestHandler<GetFlashcardProgressQuery, ResultBase<GetFlashcardProgressQueryResponse>>
     {
         private readonly IFlashcardProgressRepository _flashcardProgressRepository;
-        public GetFlashcardProgressQueryHandler(IFlashcardProgressRepository flashcardProgressRepository)
+        private readonly IFlashcardsetRepository _flashcardsetRepository;
+        private readonly IFlashcardSetShareRepository _flashcardSetShareRepository;
+        public GetFlashcardProgressQueryHandler(IFlashcardProgressRepository flashcardProgressRepository, IFlashcardsetRepository flashcardsetRepository, IFlashcardSetShareRepository flashcardSetShareRepository)
         {
             _flashcardProgressRepository = flashcardProgressRepository;
+            _flashcardsetRepository = flashcardsetRepository;
+            _flashcardSetShareRepository = flashcardSetShareRepository;
         }
         public async Task<ResultBase<GetFlashcardProgressQueryResponse>> Handle(GetFlashcardProgressQuery request, CancellationToken cancellationToken)
         {
             try
             {
+                if (!await Common.FlashcardAccess.CanViewAsync(_flashcardsetRepository, _flashcardSetShareRepository, request.FlashcardSetId, request.UserId))
+                {
+                    return ResultBase<GetFlashcardProgressQueryResponse>.Failure(new Error("Flashcard set not found"));
+                }
+
                 Dictionary<string, int> infors = await _flashcardProgressRepository.GetInfoFlashcardProgressAsync(request.FlashcardSetId, request.UserId);
                 GetFlashcardProgressQueryResponse result = new GetFlashcardProgressQueryResponse
                 {

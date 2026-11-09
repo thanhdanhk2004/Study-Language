@@ -32,6 +32,7 @@ namespace LanguageLearning.Api.Controller
 
             var query = new GetFlashcardQuery();
             query.FlashcardId = flashcardId;
+            query.UserId = int.Parse(userId);
             var result = await _mediator.Send(query);
             return Ok(result);
         }
@@ -61,6 +62,7 @@ namespace LanguageLearning.Api.Controller
 
             if (string.IsNullOrEmpty(userId))
                 return Unauthorized();
+            command.UserId = int.Parse(userId);
             var result = await _mediator.Send(command);
             return Ok(result);
         }
@@ -76,6 +78,7 @@ namespace LanguageLearning.Api.Controller
                 return Unauthorized();
             var command = new DeleteFlashcardCommand();
             command.FlashcardId = flashcardId;
+            command.UserId = int.Parse(userId);
             var result = await _mediator.Send(command);
             return Ok(result);
         }
@@ -89,6 +92,7 @@ namespace LanguageLearning.Api.Controller
 
             if (string.IsNullOrEmpty(userId))
                 return Unauthorized();
+            command.UserId = int.Parse(userId);
             var result = await _mediator.Send(command);
             return Ok(result);
         }

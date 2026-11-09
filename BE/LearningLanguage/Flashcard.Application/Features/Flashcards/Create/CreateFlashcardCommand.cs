@@ -13,5 +13,6 @@ namespace Flashcard.Application.Features.Flashcards.Create
         {
             get; set;
         }
+        public int UserId { get; set; }
     }
 }

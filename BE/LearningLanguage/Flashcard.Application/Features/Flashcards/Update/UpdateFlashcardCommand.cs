@@ -11,5 +11,6 @@ namespace Flashcard.Application.Features.Flashcards.Update
         public string Example { get; set; } = string.Empty;
         public string Image { get; set; } = string.Empty;
         public string Status { get; set; }
+        public int UserId { get; set; }
     }
 }

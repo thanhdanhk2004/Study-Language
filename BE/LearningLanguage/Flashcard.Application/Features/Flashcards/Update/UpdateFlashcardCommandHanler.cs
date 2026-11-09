@@ -7,9 +7,13 @@ namespace Flashcard.Application.Features.Flashcards.Update
     public class UpdateFlashcardCommandHandler : IRequestHandler<UpdateFlashcardCommand, Result>
     {
         private readonly IFlashcardRepository _flashcardRepository;
-        public UpdateFlashcardCommandHandler(IFlashcardRepository flashcardRepository)
+        private readonly IFlashcardsetRepository _flashcardsetRepository;
+        private readonly IFlashcardSetShareRepository _flashcardSetShareRepository;
+        public UpdateFlashcardCommandHandler(IFlashcardRepository flashcardRepository, IFlashcardsetRepository flashcardsetRepository, IFlashcardSetShareRepository flashcardSetShareRepository)
         {
             _flashcardRepository = flashcardRepository;
+            _flashcardsetRepository = flashcardsetRepository;
+            _flashcardSetShareRepository = flashcardSetShareRepository;
         }
 
         public async Task<Result> Handle(UpdateFlashcardCommand request, CancellationToken cancellationToken)
@@ -21,6 +25,14 @@ namespace Flashcard.Application.Features.Flashcards.Update
                     return (Result.Failure(new Error("UpdateFlashcardCommandHandler.Handle", "Request is null")));
                 }
                 var flashcard = await _flashcardRepository.GetFlashcardAsync(request.FlashcardId);
+                if (flashcard == null)
+                {
+                    return (Result.Failure(new Error("UpdateFlashcardCommandHandler.Handle", "Flashcard not found")));
+                }
+                if (!await Common.FlashcardAccess.CanEditAsync(_flashcardsetRepository, _flashcardSetShareRepository, flashcard.FlashcardSetId, request.UserId))
+                {
+                    return (Result.Failure(new Error("UpdateFlashcardCommandHandler.Handle", "You do not have permission to edit this flashcard")));
+                }
 
                 flashcard.Vobcabulary = request.Vobcabulary;
                 flashcard.Mean = request.Meaning;
