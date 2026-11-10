@@ -401,12 +401,13 @@ export default function DashboardHome() {
                                                     onKeyDown: (event: ReactKeyboardEvent) => selectionKeyDown(event, candidate),
                                                 }
                                                 : {})}
-                                            className={`group flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors hover:border-blue-200 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-600 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/10 ${selected
+                                            className={`group relative flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors hover:border-blue-200 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-600 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/10 ${selected
                                                 ? "border-blue-500 bg-blue-50 dark:border-blue-500/60 dark:bg-blue-500/10"
                                                 : "border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900"
                                                 }`}
                                         >
                                             {selectionMode ? <SelectIndicator selected={selected} /> : null}
+                                            <NameTooltip text={`${name}${isDraft ? " (Draft)" : ""}`} />
                                             <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-white transition-transform group-hover:scale-105 ${iconClass}`}>
                                                 <Icon size={18} />
                                             </span>
@@ -558,6 +559,17 @@ function permissionBadge(permissionName: string | undefined, labels: DashboardLa
     }
 }
 
+function NameTooltip({ text }: { text: string }) {
+    return (
+        <span
+            role="tooltip"
+            className="pointer-events-none absolute bottom-full left-3 z-20 mb-2 w-max max-w-xs whitespace-normal break-words rounded-md bg-slate-900 px-2.5 py-1.5 text-xs font-medium text-white opacity-0 shadow-lg transition-opacity delay-150 group-hover:opacity-100 group-focus-visible:opacity-100 dark:bg-slate-700"
+        >
+            {text}
+        </span>
+    );
+}
+
 function SharedSetCard({ set, isNew, onOpen, labels, selectionMode, selected, selectLabel, onToggle }: {
     set: SharedFlashcardSet;
     isNew: boolean;
@@ -580,11 +592,12 @@ function SharedSetCard({ set, isNew, onOpen, labels, selectionMode, selected, se
             type="button"
             onClick={selectionMode ? onToggle : onOpen}
             {...(selectionMode ? { role: "checkbox", "aria-checked": selected, "aria-label": selectLabel } : {})}
-            className={`group flex w-full flex-col gap-2 rounded-lg border p-3 text-left transition-colors hover:border-blue-200 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-600 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/10 ${selected
+            className={`group relative flex w-full flex-col gap-2 rounded-lg border p-3 text-left transition-colors hover:border-blue-200 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-600 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/10 ${selected
                 ? "border-blue-500 bg-blue-50 dark:border-blue-500/60 dark:bg-blue-500/10"
                 : "border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900"
                 }`}
         >
+            <NameTooltip text={set.flashcardSetName || "Untitled set"} />
             <span className="flex items-start justify-between gap-2">
                 {selectionMode ? <SelectIndicator selected={selected} /> : null}
                 <span className="min-w-0 flex-1">

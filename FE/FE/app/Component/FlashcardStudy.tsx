@@ -475,14 +475,26 @@ export default function FlashcardStudy() {
             <div className="mx-auto max-w-6xl">
                 {totalCards !== 0 && (
                     <div className="mb-6 flex flex-wrap items-center justify-center gap-3 sm:relative">
-                        <h1 className="text-2xl font-bold tracking-normal text-blue-600 sm:px-32">{setInfo?.name}</h1>
-                        <button
-                            type="button"
-                            onClick={() => setIsShareOpen(true)}
-                            className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 sm:absolute sm:right-0 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
-                        >
-                            <Share2 size={16} />{t.shareModal.openButton}
-                        </button>
+                        <h1 className="text-2xl font-bold tracking-normal text-blue-600 lg:px-60">{setInfo?.name}</h1>
+                        <div className="flex items-center gap-2 lg:absolute lg:right-0">
+                            <button
+                                type="button"
+                                onClick={() => {
+                                    startPageLoading();
+                                    router.push(`/flashcard-sets/edit/${flashcardSetId}`);
+                                }}
+                                className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                            >
+                                <Pencil size={16} />{t.flashcardStudy.editSet}
+                            </button>
+                            <button
+                                type="button"
+                                onClick={() => setIsShareOpen(true)}
+                                className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800"
+                            >
+                                <Share2 size={16} />{t.shareModal.openButton}
+                            </button>
+                        </div>
                     </div>
                 )}
 

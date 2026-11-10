@@ -140,6 +140,17 @@ export default function AddFlashcardWords() {
     const imageInputRef = useRef<HTMLInputElement | null>(null);
     const [isSavingSetInfo, setIsSavingSetInfo] = useState(false);
     const syncedSnapshotsRef = useRef<Map<string, string>>(new Map());
+    const focusCardIdRef = useRef<string | null>(null);
+
+    // After "Add card", focus the new card's first input so the user can type right away.
+    useEffect(() => {
+        const id = focusCardIdRef.current;
+        if (!id) return;
+        focusCardIdRef.current = null;
+        const input = document.querySelector<HTMLInputElement>(`[data-card-id="${id}"] input`);
+        input?.focus();
+        input?.scrollIntoView({ block: "center", behavior: "smooth" });
+    }, [cards]);
 
     const draftStorageKey = Number.isNaN(flashcardSetId) ? "" : getDraftStorageKey(flashcardSetId);
 
@@ -277,6 +288,7 @@ export default function AddFlashcardWords() {
 
     function handleAddCard() {
         const newCard = createEmptyCard();
+        focusCardIdRef.current = newCard.id;
         setCards((prev) => [...prev, newCard]);
         setActiveId(newCard.id);
     }
@@ -485,13 +497,6 @@ export default function AddFlashcardWords() {
 
                 <div className="mt-4 flex flex-wrap items-center justify-between gap-2">
                     <div className="flex flex-wrap items-center gap-2">
-                        <button
-                            type="button"
-                            onClick={handleAddCard}
-                            className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
-                        >
-                            <Plus size={16} />{t.flashcardWords.addCard}
-                        </button>
                         <button type="button" className="inline-flex items-center gap-2 rounded-md border border-slate-200 bg-white px-3.5 py-2 text-sm font-semibold text-slate-700 hover:bg-slate-50 dark:border-slate-700 dark:bg-slate-900 dark:text-slate-200 dark:hover:bg-slate-800">
                             <FileSpreadsheet size={16} />{t.flashcardWords.importFromExcel}
                         </button>
@@ -507,6 +512,7 @@ export default function AddFlashcardWords() {
                             return (
                                 <article
                                     key={card.id}
+                                    data-card-id={card.id}
                                     onFocus={() => setActiveId(card.id)}
                                     className={`rounded-xl border p-5 transition-colors ${isActive
                                         ? "border-indigo-200 bg-indigo-50/60 dark:border-indigo-500/40 dark:bg-indigo-500/10"
@@ -619,10 +625,18 @@ export default function AddFlashcardWords() {
                             );
                         })}
 
-                        <div className="flex items-center justify-between px-1 text-xs text-slate-400">
-                            <span>{t.flashcardWords.cardsCountLabel.replace("{count}", String(cards.length))}</span>
-
+                        <div className="flex justify-center">
+                            <button
+                                type="button"
+                                onClick={handleAddCard}
+                                className="inline-flex items-center gap-2 rounded-md bg-blue-600 px-3.5 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"
+                            >
+                                <Plus size={16} />{t.flashcardWords.addCard}
+                            </button>
                         </div>
+                        <p className="px-1 text-xs text-slate-400">
+                            {t.flashcardWords.cardsCountLabel.replace("{count}", String(cards.length))}
+                        </p>
                     </div>
 
                     <div className="space-y-4 lg:sticky lg:top-24 lg:self-start">

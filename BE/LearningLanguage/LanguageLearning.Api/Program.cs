@@ -19,7 +19,6 @@ using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
 using Microsoft.IdentityModel.Tokens;
-using PracticeTest.Infractructure;
 using Speaking.Application.Features.StartConversation;
 using Speaking.Infractructure;
 using System.Text;
@@ -54,7 +53,6 @@ builder.Services.AddUserInfrastructure();
 builder.Services.AddFlashcardInfrastructure(builder.Configuration);
 builder.Services.AddSpeakingInfrastructure(builder.Configuration);
 builder.Services.AddLanguageDependency();
-builder.Services.PracticeTestInfrastructure();
 builder.Services.AddMediatR(cfg =>
 {
     cfg.RegisterServicesFromAssembly(typeof(LoginCommand).Assembly);

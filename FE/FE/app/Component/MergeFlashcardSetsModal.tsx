@@ -258,25 +258,7 @@ export default function MergeFlashcardSetsModal({ sets, onSetsChange, onClose, o
                     ))}
                 </ol>
 
-                <label htmlFor={`${fieldId}-language`} className="mt-4 block text-sm font-semibold text-slate-700 dark:text-slate-200">
-                    {text.languageLabel}
-                </label>
-                <select
-                    id={`${fieldId}-language`}
-                    value={languageId}
-                    onChange={(event) => {
-                        setLanguageId(event.target.value);
-                        if (hasLanguageIssue) setError("");
-                    }}
-                    disabled={isSubmitting}
-                    aria-invalid={hasLanguageIssue ? true : undefined}
-                    className={`${inputClass} ${hasLanguageIssue ? "border-red-400" : "border-slate-200 dark:border-slate-700"}`}
-                >
-                    <option value="">{text.languageAuto}</option>
-                    {languageOptions.map((option) => (
-                        <option key={option.value} value={option.value}>{option.label}</option>
-                    ))}
-                </select>
+
                 {languageLoadFailed ? (
                     <p className="mt-1 text-xs text-slate-500 dark:text-slate-400">{text.languageLoadError}</p>
                 ) : null}

@@ -11,16 +11,6 @@
     <Project Path="Identity.Infractructure/Identity.Infractructure.csproj" Id="79167c2c-cf33-470f-9b64-e8826946f04f" />
   </Folder>
 
-  <Folder Name="/Modules/Listening/">
-    <Project Path="Listening.Infractructure/Listening.Infractructure.csproj" Id="625db767-02fe-4a00-9819-18a8a7250fb5" />
-    <Project Path="ListeningApplication/Listening.Application.csproj" Id="cc1a69c3-9168-476d-b0a5-9ec846b4171d" />
-    <Project Path="ListeningDomain/Listening.Domain.csproj" Id="07d7e28a-a703-4e38-8adf-c7776b0643a5" />
-  </Folder>
-  <Folder Name="/Modules/PracticeTest/">
-    <Project Path="PracticeTest.Domain/PracticeTest.Domain.csproj" Id="871fba78-8a1b-43ab-a75b-9962e8134d15" />
-    <Project Path="PracticeTest.Infractructure/PracticeTest.Infractructure.csproj" Id="52d94e9d-e4bd-4fd2-8e2a-52b777f8f43b" />
-    <Project Path="PracticeTestA.Application/PracticeTestA.Application.csproj" Id="54216bec-9ef3-4145-aae4-66ed28bafc8e" />
-  </Folder>
   <Folder Name="/Modules/Speaking/">
     <Project Path="Speaking.Application/Speaking.Application.csproj" Id="14506f59-b681-4867-9652-3e18c8a52435" />
     <Project Path="Speaking.Domain/Speaking.Domain.csproj" Id="a64aaf11-43bc-4f09-a434-c57fce24f3c6" />

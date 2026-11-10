@@ -218,6 +218,7 @@ type TranslationValue = {
         cardStarred: string;
         playPronunciation: string;
         editCard: string;
+        editSet: string;
         imageLabel: string;
         changeImage: string;
         requiredFieldsError: string;
@@ -506,6 +507,7 @@ const translations: Record<Language, TranslationValue> = {
             cardStarred: "Thẻ dấu sao",
             playPronunciation: "Nghe phát âm",
             editCard: "Chỉnh sửa thẻ",
+            editSet: "Chỉnh sửa",
             imageLabel: "Hình ảnh",
             changeImage: "Đổi hình ảnh",
             requiredFieldsError: "Vui lòng nhập từ vựng và nghĩa.",
@@ -792,6 +794,7 @@ const translations: Record<Language, TranslationValue> = {
             cardStarred: "Card starred",
             playPronunciation: "Play pronunciation",
             editCard: "Edit card",
+            editSet: "Edit",
             imageLabel: "Image",
             changeImage: "Change image",
             requiredFieldsError: "Please enter the word and its meaning.",
