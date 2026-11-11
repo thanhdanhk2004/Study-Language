@@ -28,7 +28,6 @@ namespace DashboardInfractructure.Repositories
                 var sets = _context.FlashcardSets
                     .Where(s => s.UserId == userId && s.StatusFlashcard != StatusFlashcard.Deleted);
 
-                // Days on which the user learned at least one card (one row per user per day).
                 var studyDays = (await _context.StudyActivities
                         .Where(sa => sa.UserId == userId && sa.TotalFlashcards > 0)
                         .Select(sa => sa.Date)
@@ -36,8 +35,7 @@ namespace DashboardInfractructure.Repositories
                     .Select(DateOnly.FromDateTime)
                     .ToHashSet();
 
-                // Streak = consecutive days counted back from today. If the user has not studied
-                // yet today, the streak is still alive and is counted back from yesterday.
+               
                 var today = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7)); // Vietnam time (UTC+7)
                 var day = studyDays.Contains(today) ? today : today.AddDays(-1);
                 int currentStreak = 0;

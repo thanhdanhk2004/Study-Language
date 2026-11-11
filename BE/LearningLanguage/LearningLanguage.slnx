@@ -1,5 +1,10 @@
 <Solution>
   <Folder Name="/Modules/" />
+  <Folder Name="/Modules/Dashboard/">
+    <Project Path="DashboardApplication/DashboardApplication.csproj" Id="a08000c7-3921-4836-b54d-855f7a263211" />
+    <Project Path="DashboardDomain/DashboardDomain.csproj" Id="6868ed2e-d836-4797-bcb1-a4477087e13b" />
+    <Project Path="DashboardInfractructure/DashboardInfractructure.csproj" Id="a2ce0c11-2f97-4f91-905a-49e2e2a8a030" />
+  </Folder>
   <Folder Name="/Modules/Flashcard/">
     <Project Path="Flashcard.Application/Flashcard.Application.csproj" Id="2c740fd4-8684-48d4-a526-2570e35489fb" />
     <Project Path="Flashcard.Domain/Flashcard.Domain.csproj" Id="b28b5ab7-92de-42cf-b1d4-c79fd29cdee2" />
