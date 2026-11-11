@@ -35,6 +35,7 @@ export const endpoints = {
     'speakingConversations': `${API_BASE_URL}/speaking/conversations`,
     'sendSpeakingTurn': (conversationId: string | number) => `${API_BASE_URL}/speaking/conversations/${conversationId}/turns`,
     'endSpeakingConversation': (conversationId: string | number) => `${API_BASE_URL}/speaking/conversations/${conversationId}/end`,
+    'getDashboard': `${API_BASE_URL}/dashboard`,
 }
 
 // Backend keeps the refresh token in an HttpOnly cookie; it only ever returns the access token in the body.

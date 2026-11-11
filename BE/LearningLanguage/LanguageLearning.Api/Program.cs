@@ -1,3 +1,4 @@
+using DashboardApplication.Feature.Get;
 using DashboardInfractructure;
 using Flashcard.Application.Features.Flashcards.Create;
 using Flashcard.Application.Features.Flashcards.Delete;
@@ -72,6 +73,7 @@ builder.Services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssembly(typeof(StartConversationCommand).Assembly);
     cfg.RegisterServicesFromAssembly(typeof(FlashcardShareCheckMailCommand).Assembly);
     cfg.RegisterServicesFromAssembly(typeof(FlashcardShareCreateCommand).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(DashboardQuery).Assembly);
 });
 
 

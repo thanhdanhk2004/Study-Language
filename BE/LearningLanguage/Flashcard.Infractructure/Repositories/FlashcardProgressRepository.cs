@@ -1,13 +1,8 @@
-﻿using Flashcard.Domain.Entities;
+﻿using DashboardDomain.Entities;
+using Flashcard.Domain.Entities;
 using Flashcard.Domain.IRepositories;
 using LanguageLearning.Persistence.Persistence;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
-using System.Threading.Tasks;
-using System.Linq;
-using DashboardDomain.Entities;
 
 namespace Flashcard.Infractructure.Repositories
 {
@@ -23,15 +18,36 @@ namespace Flashcard.Infractructure.Repositories
         {
             try
             {
-                if(flashcardProgress == null)
+                if (flashcardProgress == null)
                 {
                     throw new ArgumentNullException(nameof(flashcardProgress), "Flashcard progress cannot be null.");
                 }
+
+                if (flashcardProgress.IsLearned)
+                {
+                    var studyActivity = await _context.StudyActivities.FirstOrDefaultAsync(sa => sa.UserId == flashcardProgress.UserId && sa.Date.Date == DateTime.Now.Date);
+                    if (studyActivity == null)
+                    {
+                        StudyActivity obj = new StudyActivity
+                        {
+                            UserId = flashcardProgress.UserId,
+                            Date = DateTime.Now,
+                            TotalFlashcards = 1
+                        };
+                        _context.StudyActivities.Add(obj);
+                    }
+                    else
+                    {
+                        studyActivity.TotalFlashcards++;
+                        _context.StudyActivities.Update(studyActivity);
+                    }
+                }
+
                 _context.FlashcardProgresses.Add(flashcardProgress);
                 await _context.SaveChangesAsync();
                 return true;
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 throw new Exception($"An error occurred while creating flashcard progress: {ex.Message}", ex);
             }
@@ -41,7 +57,7 @@ namespace Flashcard.Infractructure.Repositories
         {
             try
             {
-                if(flashcardId <= 0)
+                if (flashcardId <= 0)
                 {
                     throw new ArgumentException("Flashcard ID must be greater than zero.", nameof(flashcardId));
                 }
@@ -57,7 +73,7 @@ namespace Flashcard.Infractructure.Repositories
         {
             try
             {
-                if(flashcardSetId <= 0)
+                if (flashcardSetId <= 0)
                 {
                     throw new ArgumentException("Flashcard Set ID must be greater than zero.", nameof(flashcardSetId));
                 }
@@ -81,9 +97,9 @@ namespace Flashcard.Infractructure.Repositories
                 dicFlashcardProgress["TotalUnlearnedFlashcards"] = totalFlashcards - learnedFlashcards;
                 dicFlashcardProgress["TotalStartedFlashcards"] = starredFlashcards;
                 return dicFlashcardProgress;
-                    
+
             }
-            catch(Exception ex)
+            catch (Exception ex)
             {
                 throw new Exception($"An error occurred while retrieving flashcard progress: {ex.Message}", ex);
             }
@@ -101,7 +117,7 @@ namespace Flashcard.Infractructure.Repositories
                 if (flashcardProgress.IsLearned)
                 {
                     var studyActivity = await _context.StudyActivities.FirstOrDefaultAsync(sa => sa.UserId == flashcardProgress.UserId && sa.Date.Date == DateTime.Now.Date);
-                    if(studyActivity == null)
+                    if (studyActivity == null)
                     {
                         StudyActivity obj = new StudyActivity
                         {

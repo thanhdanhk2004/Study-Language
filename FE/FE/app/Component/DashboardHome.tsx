@@ -16,7 +16,6 @@ import {
     Plus,
     ShieldCheck,
     Sparkles,
-    Trophy,
     Upload,
     type LucideIcon,
 } from "lucide-react";
@@ -35,6 +34,18 @@ type ProfileApiResponse = {
     value?: {
         fullName?: string;
     };
+};
+
+type DashboardStats = {
+    totalFlashcards: number;
+    totalFlashcardSets: number;
+    totalFlashcardSetsStudied: number;
+    currentStreak: number;
+};
+
+type DashboardApiResponse = {
+    isSuccess?: boolean;
+    value?: DashboardStats;
 };
 
 type FlashcardSet = {
@@ -125,6 +136,12 @@ export default function DashboardHome() {
     const [sharedPage, setSharedPage] = useState(1);
     const [sharedError, setSharedError] = useState(false);
     const [seenShareIds, setSeenShareIds] = useState<number[]>([]);
+    const [stats, setStats] = useState<DashboardStats | null>(null);
+
+    const currentStreak = stats?.currentStreak ?? 0;
+    const studiedPercent = stats && stats.totalFlashcardSets > 0
+        ? Math.round((stats.totalFlashcardSetsStudied / stats.totalFlashcardSets) * 100)
+        : 0;
 
     const totalPages = Math.max(1, Math.ceil(totalItems / FLASHCARD_SETS_PAGE_SIZE));
     const sharedTotalPages = Math.max(1, Math.ceil(sharedTotal / SHARED_SETS_PAGE_SIZE));
@@ -197,6 +214,22 @@ export default function DashboardHome() {
             }
         };
         fetchProfile();
+    }, [isLogin]);
+
+    useEffect(() => {
+        if (!isLogin) {
+            return;
+        }
+
+        const fetchStats = async () => {
+            try {
+                const response = await authApis().get<DashboardApiResponse>(endpoints.getDashboard);
+                setStats(response.data?.isSuccess ? response.data.value ?? null : null);
+            } catch {
+                setStats(null);
+            }
+        };
+        fetchStats();
     }, [isLogin]);
 
     useEffect(() => {
@@ -294,10 +327,10 @@ export default function DashboardHome() {
                 />
 
                 <section className="mt-5 grid gap-4 sm:grid-cols-2 xl:grid-cols-4">
-                    <StatCard icon={LibraryBig} iconClass="bg-blue-100 text-blue-600" label={t.dashboard.totalFlashcards} value="0" footer={t.dashboard.viewLibrary} />
-                    <StatCard icon={Flame} iconClass="bg-emerald-100 text-emerald-600" label={t.dashboard.learningStreak} value="0 days" footer={t.dashboard.lastStudied} />
-                    <StatCard icon={Brain} iconClass="bg-violet-100 text-violet-600" label={t.dashboard.masteryLevel} value="67%" progress />
-                    <StatCard icon={Trophy} iconClass="bg-amber-100 text-amber-600" label={t.dashboard.totalPoints} value="0" footer={t.dashboard.viewRewards} />
+                    <StatCard icon={Layers3} iconClass="bg-amber-100 text-amber-600" label={t.dashboard.totalSets} value={String(stats?.totalFlashcardSets ?? 0)} footer={t.dashboard.viewLibrary} />
+                    <StatCard icon={LibraryBig} iconClass="bg-violet-100 text-violet-600" label={t.dashboard.studiedSets} value={`${stats?.totalFlashcards ?? 0}`} />
+                    <StatCard icon={Brain} iconClass="bg-blue-100 text-blue-600" label={t.dashboard.totalFlashcards} value={String(stats?.totalFlashcardSetsStudied ?? 0)} footer={t.dashboard.viewLibrary} />
+                    <StatCard icon={Flame} iconClass="bg-emerald-100 text-emerald-600" label={t.dashboard.learningStreak} value={`${currentStreak} ${t.dashboard.daysUnit}`} footer={currentStreak > 0 ? t.dashboard.streakKeepGoing : t.dashboard.streakStart} />
                 </section>
 
                 <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,1.8fr)_minmax(290px,0.9fr)]">
@@ -320,125 +353,125 @@ export default function DashboardHome() {
                             {newSharedCount > 0 ? t.dashboard.sharedNewCount.replace("{count}", String(newSharedCount)) : ""}
                         </p>
                         <div id="panel-sets" role="tabpanel" aria-labelledby={activeTab === "mine" ? "tab-mine" : "tab-shared"} className="flex flex-1 flex-col">
-                        {activeTab === "shared" ? (
-                            <>
-                                {sharedError ? (
-                                    <p role="alert" className="mt-4 text-center text-sm text-red-600 dark:text-red-400">{t.dashboard.sharedLoadError}</p>
-                                ) : sharedSets.length > 0 ? (
-                                    <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                                        {sharedSets.map((set) => (
-                                            <SharedSetCard
-                                                key={set.shareId}
-                                                set={set}
-                                                isNew={!seenShareIds.includes(set.shareId)}
-                                                onOpen={() => openSharedSet(set)}
-                                                labels={t.dashboard}
-                                                selectionMode={selectionMode}
-                                                selected={selectedIds.has(set.flashcardSetId)}
-                                                selectLabel={t.mergeModal.selectSetLabel.replace("{name}", set.flashcardSetName || "Untitled set")}
-                                                onToggle={() => toggleSelected({
-                                                    id: set.flashcardSetId,
-                                                    name: set.flashcardSetName || "Untitled set",
-                                                    totalCards: set.totalCards,
-                                                    isShared: true,
-                                                })}
-                                            />
-                                        ))}
-                                    </div>
-                                ) : (
-                                    <div className="mt-6 text-center">
-                                        <p className="text-sm font-medium text-slate-700 dark:text-slate-200">{t.dashboard.sharedEmpty}</p>
-                                        <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t.dashboard.sharedEmptyHint}</p>
-                                    </div>
-                                )}
-                                {sharedTotalPages > 1 ? (
-                                    <Pagination
-                                        currentPage={sharedPage}
-                                        totalPages={sharedTotalPages}
-                                        onPageChange={setSharedPage}
-                                        previousLabel={t.dashboard.paginationPrevious}
-                                        nextLabel={t.dashboard.paginationNext}
-                                        className="mt-auto pt-4"
-                                    />
-                                ) : null}
-                            </>
-                        ) : (
-                        <>
-                        {flashcardSets.length > 0 ? (
-                            <div className="mt-3 grid gap-3 sm:grid-cols-2">
-                                {flashcardSets.map((set, index) => {
-                                    const { icon: Icon, iconClass } = SET_ICONS[index % SET_ICONS.length];
-                                    const name = set.flashcardSetName || "Untitled set";
-                                    const status = set.flashcardSetStatus ?? "unknown";
-                                    const cardsCount = set.cardsCount ?? set.totalCards ?? set.wordCount;
-                                    const meta = set.flashcardSetDescription || (cardsCount !== undefined ? t.dashboard.cardsCountLabel.replace("{count}", String(cardsCount)) : "");
-                                    const setId = set.flashcardSetId ?? set.id;
-                                    const isDraft = status?.toLowerCase() === "draft";
-                                    const candidate: MergeCandidate | null = setId === undefined ? null : { id: setId, name, totalCards: cardsCount, isShared: false };
-                                    const selected = setId !== undefined && selectedIds.has(setId);
-                                    return (
-                                        <article
-                                            key={setId ?? `${name}-${index}`}
-                                            onClick={() => {
-                                                if (setId === undefined) return;
-                                                if (selectionMode) {
-                                                    if (candidate) toggleSelected(candidate);
-                                                    return;
-                                                }
-                                                startPageLoading();
-                                                if (isDraft) {
-                                                    router.push(`/flashcard-sets/edit/${setId}`);
-                                                } else {
-                                                    router.push(`/flashcard-set/${setId}`);
-                                                }
-                                            }}
-                                            {...(selectionMode && candidate
-                                                ? {
-                                                    role: "checkbox",
-                                                    "aria-checked": selected,
-                                                    "aria-label": t.mergeModal.selectSetLabel.replace("{name}", name),
-                                                    tabIndex: 0,
-                                                    onKeyDown: (event: ReactKeyboardEvent) => selectionKeyDown(event, candidate),
-                                                }
-                                                : {})}
-                                            className={`group relative flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors hover:border-blue-200 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-600 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/10 ${selected
-                                                ? "border-blue-500 bg-blue-50 dark:border-blue-500/60 dark:bg-blue-500/10"
-                                                : "border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900"
-                                                }`}
-                                        >
-                                            {selectionMode ? <SelectIndicator selected={selected} /> : null}
-                                            <NameTooltip text={`${name}${isDraft ? " (Draft)" : ""}`} />
-                                            <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-white transition-transform group-hover:scale-105 ${iconClass}`}>
-                                                <Icon size={18} />
-                                            </span>
-                                            <div className="min-w-0">
-                                                <h3 className="truncate text-sm font-medium">{name} {isDraft ? "(Draft)" : ""}</h3>
-                                                {meta ? <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{meta}</p> : null}
-                                            </div>
-                                        </article>
-                                    );
-                                })}
-                            </div>
-                        ) : (
+                            {activeTab === "shared" ? (
+                                <>
+                                    {sharedError ? (
+                                        <p role="alert" className="mt-4 text-center text-sm text-red-600 dark:text-red-400">{t.dashboard.sharedLoadError}</p>
+                                    ) : sharedSets.length > 0 ? (
+                                        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                                            {sharedSets.map((set) => (
+                                                <SharedSetCard
+                                                    key={set.shareId}
+                                                    set={set}
+                                                    isNew={!seenShareIds.includes(set.shareId)}
+                                                    onOpen={() => openSharedSet(set)}
+                                                    labels={t.dashboard}
+                                                    selectionMode={selectionMode}
+                                                    selected={selectedIds.has(set.flashcardSetId)}
+                                                    selectLabel={t.mergeModal.selectSetLabel.replace("{name}", set.flashcardSetName || "Untitled set")}
+                                                    onToggle={() => toggleSelected({
+                                                        id: set.flashcardSetId,
+                                                        name: set.flashcardSetName || "Untitled set",
+                                                        totalCards: set.totalCards,
+                                                        isShared: true,
+                                                    })}
+                                                />
+                                            ))}
+                                        </div>
+                                    ) : (
+                                        <div className="mt-6 text-center">
+                                            <p className="text-sm font-medium text-slate-700 dark:text-slate-200">{t.dashboard.sharedEmpty}</p>
+                                            <p className="mt-1 text-sm text-slate-500 dark:text-slate-400">{t.dashboard.sharedEmptyHint}</p>
+                                        </div>
+                                    )}
+                                    {sharedTotalPages > 1 ? (
+                                        <Pagination
+                                            currentPage={sharedPage}
+                                            totalPages={sharedTotalPages}
+                                            onPageChange={setSharedPage}
+                                            previousLabel={t.dashboard.paginationPrevious}
+                                            nextLabel={t.dashboard.paginationNext}
+                                            className="mt-auto pt-4"
+                                        />
+                                    ) : null}
+                                </>
+                            ) : (
+                                <>
+                                    {flashcardSets.length > 0 ? (
+                                        <div className="mt-3 grid gap-3 sm:grid-cols-2">
+                                            {flashcardSets.map((set, index) => {
+                                                const { icon: Icon, iconClass } = SET_ICONS[index % SET_ICONS.length];
+                                                const name = set.flashcardSetName || "Untitled set";
+                                                const status = set.flashcardSetStatus ?? "unknown";
+                                                const cardsCount = set.cardsCount ?? set.totalCards ?? set.wordCount;
+                                                const meta = set.flashcardSetDescription || (cardsCount !== undefined ? t.dashboard.cardsCountLabel.replace("{count}", String(cardsCount)) : "");
+                                                const setId = set.flashcardSetId ?? set.id;
+                                                const isDraft = status?.toLowerCase() === "draft";
+                                                const candidate: MergeCandidate | null = setId === undefined ? null : { id: setId, name, totalCards: cardsCount, isShared: false };
+                                                const selected = setId !== undefined && selectedIds.has(setId);
+                                                return (
+                                                    <article
+                                                        key={setId ?? `${name}-${index}`}
+                                                        onClick={() => {
+                                                            if (setId === undefined) return;
+                                                            if (selectionMode) {
+                                                                if (candidate) toggleSelected(candidate);
+                                                                return;
+                                                            }
+                                                            startPageLoading();
+                                                            if (isDraft) {
+                                                                router.push(`/flashcard-sets/edit/${setId}`);
+                                                            } else {
+                                                                router.push(`/flashcard-set/${setId}`);
+                                                            }
+                                                        }}
+                                                        {...(selectionMode && candidate
+                                                            ? {
+                                                                role: "checkbox",
+                                                                "aria-checked": selected,
+                                                                "aria-label": t.mergeModal.selectSetLabel.replace("{name}", name),
+                                                                tabIndex: 0,
+                                                                onKeyDown: (event: ReactKeyboardEvent) => selectionKeyDown(event, candidate),
+                                                            }
+                                                            : {})}
+                                                        className={`group relative flex cursor-pointer items-start gap-3 rounded-lg border p-3 transition-colors hover:border-blue-200 hover:bg-blue-50 focus-visible:outline-2 focus-visible:outline-blue-600 dark:hover:border-blue-500/40 dark:hover:bg-blue-500/10 ${selected
+                                                            ? "border-blue-500 bg-blue-50 dark:border-blue-500/60 dark:bg-blue-500/10"
+                                                            : "border-slate-100 bg-white dark:border-slate-800 dark:bg-slate-900"
+                                                            }`}
+                                                    >
+                                                        {selectionMode ? <SelectIndicator selected={selected} /> : null}
+                                                        <NameTooltip text={`${name}${isDraft ? " (Draft)" : ""}`} />
+                                                        <span className={`flex h-10 w-10 shrink-0 items-center justify-center rounded-md text-white transition-transform group-hover:scale-105 ${iconClass}`}>
+                                                            <Icon size={18} />
+                                                        </span>
+                                                        <div className="min-w-0">
+                                                            <h3 className="truncate text-sm font-medium">{name} {isDraft ? "(Draft)" : ""}</h3>
+                                                            {meta ? <p className="mt-0.5 truncate text-xs text-slate-500 dark:text-slate-400">{meta}</p> : null}
+                                                        </div>
+                                                    </article>
+                                                );
+                                            })}
+                                        </div>
+                                    ) : (
 
-                            <div className="mt-3 flex flex-col items-center gap-3">
-                                <p className="text-center text-sm text-slate-500 dark:text-slate-400">{t.dashboard.noFlashcardSets}</p>
-                                <button type="button" onClick={() => setIsCreateModalOpen(true)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"><Plus size={16} />{t.dashboard.createButton}</button>
-                            </div>
-                        )}
+                                        <div className="mt-3 flex flex-col items-center gap-3">
+                                            <p className="text-center text-sm text-slate-500 dark:text-slate-400">{t.dashboard.noFlashcardSets}</p>
+                                            <button type="button" onClick={() => setIsCreateModalOpen(true)} className="inline-flex min-h-11 items-center justify-center gap-2 rounded-md bg-blue-600 px-4 py-2 text-sm font-semibold text-white shadow-sm transition-colors hover:bg-blue-700"><Plus size={16} />{t.dashboard.createButton}</button>
+                                        </div>
+                                    )}
 
-                        {totalPages > 1 ? (
-                            <Pagination
-                                currentPage={currentPage}
-                                totalPages={totalPages}
-                                onPageChange={setCurrentPage}
-                                previousLabel={t.dashboard.paginationPrevious}
-                                nextLabel={t.dashboard.paginationNext}
-                                className="mt-auto pt-4"
-                            />
-                        ) : null}
-                        </>
-                        )}
+                                    {totalPages > 1 ? (
+                                        <Pagination
+                                            currentPage={currentPage}
+                                            totalPages={totalPages}
+                                            onPageChange={setCurrentPage}
+                                            previousLabel={t.dashboard.paginationPrevious}
+                                            nextLabel={t.dashboard.paginationNext}
+                                            className="mt-auto pt-4"
+                                        />
+                                    ) : null}
+                                </>
+                            )}
                         </div>
                     </section>
 
@@ -519,8 +552,8 @@ function SelectIndicator({ selected }: { selected: boolean }) {
     );
 }
 
-function StatCard({ icon: Icon, iconClass, label, value, footer, progress = false }: { icon: LucideIcon; iconClass: string; label: string; value: string; footer?: string; progress?: boolean }) {
-    return <section className="rounded-lg border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div className="flex items-start gap-3"><span className={`flex h-8 w-8 items-center justify-center rounded-md ${iconClass}`}><Icon size={17} /></span><div><p className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p><p className="mt-0.5 text-xl font-bold">{value}</p></div></div>{progress ? <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"><span className="block h-full w-2/3 rounded-full bg-violet-600" /></div> : <p className="mt-3 text-xs font-semibold text-blue-600">{footer}{footer?.startsWith("View") ? " →" : ""}</p>}</section>;
+function StatCard({ icon: Icon, iconClass, label, value, footer, progress }: { icon: LucideIcon; iconClass: string; label: string; value: string; footer?: string; progress?: number }) {
+    return <section className="rounded-lg border border-slate-100 bg-white p-4 shadow-sm dark:border-slate-800 dark:bg-slate-900"><div className="flex items-start gap-3"><span className={`flex h-8 w-8 items-center justify-center rounded-md ${iconClass}`}><Icon size={17} /></span><div><p className="text-xs font-medium text-slate-500 dark:text-slate-400">{label}</p><p className="mt-0.5 text-xl font-bold">{value}</p></div></div>{progress !== undefined ? <div className="mt-3 h-1.5 overflow-hidden rounded-full bg-slate-200 dark:bg-slate-700"><span className="block h-full rounded-full bg-violet-600 transition-[width]" style={{ width: `${progress}%` }} /></div> : <p className="mt-3 text-xs font-semibold text-blue-600">{footer}{footer?.startsWith("View") ? " →" : ""}</p>}</section>;
 }
 
 function QuickAction({ icon: Icon, label }: { icon: LucideIcon; label: string }) {

@@ -88,6 +88,11 @@ type TranslationValue = {
         masteryLevel: string;
         totalPoints: string;
         viewRewards: string;
+        daysUnit: string;
+        streakKeepGoing: string;
+        streakStart: string;
+        studiedSets: string;
+        totalSets: string;
         recentActivity: string;
         flashcardSetsTitle: string;
         noFlashcardSets: string;
@@ -377,6 +382,11 @@ const translations: Record<Language, TranslationValue> = {
             masteryLevel: "Mức độ thành thạo",
             totalPoints: "Tổng điểm",
             viewRewards: "Xem phần thưởng",
+            daysUnit: "ngày",
+            streakKeepGoing: "Giữ vững phong độ nhé!",
+            streakStart: "Học hôm nay để bắt đầu chuỗi",
+            studiedSets: "Tổng số thẻ",
+            totalSets: "Tổng số bộ thẻ",
             recentActivity: "Hoạt động gần đây",
             flashcardSetsTitle: "Bộ thẻ ghi nhớ của bạn",
             noFlashcardSets: "Bạn chưa có bộ thẻ ghi nhớ nào. Hãy tạo bộ đầu tiên!",
@@ -664,6 +674,11 @@ const translations: Record<Language, TranslationValue> = {
             masteryLevel: "Mastery Level",
             totalPoints: "Total Points",
             viewRewards: "View Rewards",
+            daysUnit: "days",
+            streakKeepGoing: "Keep it up!",
+            streakStart: "Study today to start a streak",
+            studiedSets: "Total Flashcards",
+            totalSets: "Total Sets",
             recentActivity: "Recent Activity",
             flashcardSetsTitle: "Your Flashcard Sets",
             noFlashcardSets: "You don't have any flashcard sets yet. Create your first one!",

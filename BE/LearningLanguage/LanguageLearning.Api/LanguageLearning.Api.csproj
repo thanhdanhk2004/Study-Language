@@ -31,6 +31,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\DashboardApplication\DashboardApplication.csproj" />
     <ProjectReference Include="..\DashboardInfractructure\DashboardInfractructure.csproj" />
     <ProjectReference Include="..\Flashcard.Application\Flashcard.Application.csproj" />
     <ProjectReference Include="..\Flashcard.Infractructure\Flashcard.Infractructure.csproj" />

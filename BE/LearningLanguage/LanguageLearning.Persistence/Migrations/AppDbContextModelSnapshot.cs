@@ -22,6 +22,28 @@ namespace LanguageLearning.Persistence.Migrations
 
             SqlServerModelBuilderExtensions.UseIdentityColumns(modelBuilder);
 
+            modelBuilder.Entity("DashboardDomain.Entities.StudyActivity", b =>
+                {
+                    b.Property<int>("StudyActivityId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("StudyActivityId"));
+
+                    b.Property<DateTime>("Date")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("TotalFlashcards")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("StudyActivityId");
+
+                    b.ToTable("StudyActivities", (string)null);
+                });
+
             modelBuilder.Entity("Flashcard.Domain.Entities.Flashcard", b =>
                 {
                     b.Property<int>("FlashcardId")

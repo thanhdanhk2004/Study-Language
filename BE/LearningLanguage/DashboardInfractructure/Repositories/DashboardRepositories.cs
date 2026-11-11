@@ -3,9 +3,6 @@ using DashboardDomain.IRepositories;
 using Flashcard.Domain.Enums;
 using LanguageLearning.Persistence.Persistence;
 using Microsoft.EntityFrameworkCore;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace DashboardInfractructure.Repositories
 {
@@ -35,7 +32,7 @@ namespace DashboardInfractructure.Repositories
                     .Select(DateOnly.FromDateTime)
                     .ToHashSet();
 
-               
+
                 var today = DateOnly.FromDateTime(DateTime.UtcNow.AddHours(7)); // Vietnam time (UTC+7)
                 var day = studyDays.Contains(today) ? today : today.AddDays(-1);
                 int currentStreak = 0;
@@ -53,12 +50,9 @@ namespace DashboardInfractructure.Repositories
                         f.FlashcardSet.UserId == userId
                         && f.FlashcardSet.StatusFlashcard != StatusFlashcard.Deleted
                         && f.StatusFlashcard != StatusFlashcard.Deleted),
-                    TotalFlashcardSetsStudied = await _context.FlashcardProgresses
-                        .Where(p => p.UserId == userId && p.IsLearned
-                                 && p.Flashcard.FlashcardSet.UserId == userId)
-                        .Select(p => p.Flashcard.FlashcardSetId)
-                        .Distinct()
-                        .CountAsync()
+                    TotalFlashcardSetsStudied = _context.StudyActivities
+                        .Where(sa => sa.UserId == userId && sa.TotalFlashcards > 0 && sa.Date.Date == DateTime.Now.Date)
+                        .Select(sa => sa.TotalFlashcards).FirstOrDefault()
                 };
             }
             catch (Exception ex)
