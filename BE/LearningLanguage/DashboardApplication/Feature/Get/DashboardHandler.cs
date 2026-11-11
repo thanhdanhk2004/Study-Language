@@ -1,9 +1,6 @@
 ﻿using DashboardDomain.IRepositories;
 using MediatR;
 using SharedKernel.Result;
-using System;
-using System.Collections.Generic;
-using System.Text;
 
 namespace DashboardApplication.Feature.Get
 {
