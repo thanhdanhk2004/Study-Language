@@ -32,6 +32,7 @@ namespace LanguageLearning.Persistence.Persistence
         public virtual DbSet<Speaking.Domain.Entities.CharacterVoices> CharacterVoices { get; set; }
         public virtual DbSet<FlashcardSetShare> FlashcardSetShares { get; set; }
         public virtual DbSet<SharePermission> SharePermissions { get; set; }
+        public virtual DbSet<DashboardDomain.Entities.StudyActivity> StudyActivities { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfiguration(new UserConfiguration());
@@ -53,6 +54,7 @@ namespace LanguageLearning.Persistence.Persistence
             modelBuilder.ApplyConfiguration(new CharacterVoicesConfiguration());
             modelBuilder.ApplyConfiguration(new FlashcardSetShareConfiguration());
             modelBuilder.ApplyConfiguration(new SharePermissionConfiguration());
+            modelBuilder.ApplyConfiguration(new StudyActivityConfiguration());
         }
 
     }

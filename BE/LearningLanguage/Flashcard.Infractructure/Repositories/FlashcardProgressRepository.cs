@@ -7,6 +7,7 @@ using System.Collections.Generic;
 using System.Text;
 using System.Threading.Tasks;
 using System.Linq;
+using DashboardDomain.Entities;
 
 namespace Flashcard.Infractructure.Repositories
 {
@@ -96,6 +97,27 @@ namespace Flashcard.Infractructure.Repositories
                 {
                     throw new ArgumentNullException(nameof(flashcardProgress), "Flashcard progress cannot be null.");
                 }
+
+                if (flashcardProgress.IsLearned)
+                {
+                    var studyActivity = await _context.StudyActivities.FirstOrDefaultAsync(sa => sa.UserId == flashcardProgress.UserId && sa.Date.Date == DateTime.Now.Date);
+                    if(studyActivity == null)
+                    {
+                        StudyActivity obj = new StudyActivity
+                        {
+                            UserId = flashcardProgress.UserId,
+                            Date = DateTime.Now,
+                            TotalFlashcards = 1
+                        };
+                        _context.StudyActivities.Add(obj);
+                    }
+                    else
+                    {
+                        studyActivity.TotalFlashcards++;
+                        _context.StudyActivities.Update(studyActivity);
+                    }
+                }
+
                 _context.FlashcardProgresses.Update(flashcardProgress);
                 await _context.SaveChangesAsync();
                 return true;

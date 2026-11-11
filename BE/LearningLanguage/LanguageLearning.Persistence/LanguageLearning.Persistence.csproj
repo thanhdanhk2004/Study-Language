@@ -20,6 +20,7 @@
   </ItemGroup>
 
   <ItemGroup>
+    <ProjectReference Include="..\DashboardDomain\DashboardDomain.csproj" />
     <ProjectReference Include="..\Flashcard.Domain\Flashcard.Domain.csproj" />
     <ProjectReference Include="..\Identity.Domain\Identity.Domain.csproj" />
 

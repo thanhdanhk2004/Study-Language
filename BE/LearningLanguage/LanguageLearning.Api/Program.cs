@@ -1,3 +1,4 @@
+using DashboardInfractructure;
 using Flashcard.Application.Features.Flashcards.Create;
 using Flashcard.Application.Features.Flashcards.Delete;
 using Flashcard.Application.Features.Flashcards.GetList;
@@ -53,6 +54,7 @@ builder.Services.AddUserInfrastructure();
 builder.Services.AddFlashcardInfrastructure(builder.Configuration);
 builder.Services.AddSpeakingInfrastructure(builder.Configuration);
 builder.Services.AddLanguageDependency();
+builder.Services.DashboardInfrastructure(builder.Configuration);
 builder.Services.AddMediatR(cfg =>
 {
     cfg.RegisterServicesFromAssembly(typeof(LoginCommand).Assembly);
