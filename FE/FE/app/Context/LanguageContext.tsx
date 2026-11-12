@@ -302,6 +302,63 @@ type TranslationValue = {
         languageMismatch: string;
         mergeError: string;
     };
+    listening: {
+        title: string;
+        subtitle: string;
+        demoBanner: string;
+        stepUpload: string;
+        stepReview: string;
+        stepPractice: string;
+        dropTitle: string;
+        dropHint: string;
+        chooseFile: string;
+        removeFile: string;
+        titleLabel: string;
+        titlePlaceholder: string;
+        audioLanguage: string;
+        ratioLabel: string;
+        ratioEasy: string;
+        ratioMedium: string;
+        ratioHard: string;
+        previewLabel: string;
+        preferContent: string;
+        analyze: string;
+        analyzing: string;
+        errNoFile: string;
+        errNoTitle: string;
+        errType: string;
+        errSize: string;
+        errDuration: string;
+        errNoBlanks: string;
+        saveError: string;
+        reviewSummary: string;
+        reviewHint: string;
+        reroll: string;
+        backButton: string;
+        startPractice: string;
+        editSentence: string;
+        saveSentence: string;
+        cancelEdit: string;
+        playSentence: string;
+        pauseSentence: string;
+        sentenceOf: string;
+        scoreLabel: string;
+        speedLabel: string;
+        hintButton: string;
+        checkButton: string;
+        nextSentence: string;
+        seeResult: string;
+        errFillOne: string;
+        allCorrect: string;
+        someWrong: string;
+        resultTitle: string;
+        resultSummary: string;
+        hintsUsed: string;
+        reviewWords: string;
+        noMistakes: string;
+        retry: string;
+        newExercise: string;
+    };
 };
 
 const translations: Record<Language, TranslationValue> = {
@@ -596,6 +653,63 @@ const translations: Record<Language, TranslationValue> = {
             languageMismatch: "Các bộ đã chọn dùng nhiều ngôn ngữ khác nhau. Hãy chọn ngôn ngữ cho bộ mới.",
             mergeError: "Không thể gộp các bộ thẻ. Vui lòng thử lại.",
         },
+        listening: {
+            title: "Nghe chép chính tả",
+            subtitle: "Tải lên một đoạn audio, hệ thống sẽ đục lỗ các từ để bạn nghe và điền lại.",
+            demoBanner: "Chế độ demo: backend chưa sẵn sàng nên transcript là văn bản mẫu, không phải nội dung audio thật.",
+            stepUpload: "1. Tải audio",
+            stepReview: "2. Kiểm tra đục lỗ",
+            stepPractice: "3. Làm bài",
+            dropTitle: "Kéo thả file audio vào đây",
+            dropHint: "{types} · tối đa {minutes} phút · {mb} MB",
+            chooseFile: "Chọn file",
+            removeFile: "Bỏ file",
+            titleLabel: "Tên bài",
+            titlePlaceholder: "Ví dụ: Tokyo travel podcast",
+            audioLanguage: "Ngôn ngữ trong audio",
+            ratioLabel: "Tỉ lệ từ bị đục lỗ",
+            ratioEasy: "Dễ",
+            ratioMedium: "Vừa",
+            ratioHard: "Khó",
+            previewLabel: "Xem trước một câu mẫu",
+            preferContent: "Ưu tiên đục danh từ, động từ, tính từ (bỏ qua a, the, of...)",
+            analyze: "Phân tích audio",
+            analyzing: "Đang phân tích...",
+            errNoFile: "Hãy chọn một file audio.",
+            errNoTitle: "Hãy nhập tên bài.",
+            errType: "Định dạng không được hỗ trợ. Hãy dùng {types}.",
+            errSize: "File quá lớn. Tối đa {mb} MB.",
+            errDuration: "Audio dài quá {minutes} phút. Hãy cắt ngắn rồi thử lại.",
+            errNoBlanks: "Bài chưa có lỗ nào. Hãy bấm vào một từ để đục lỗ.",
+            saveError: "Không lưu được thay đổi. Vui lòng thử lại.",
+            reviewSummary: "Đã tách {sentences} câu · {blanks} lỗ",
+            reviewHint: "Bấm vào một từ để bật hoặc tắt lỗ. Nếu transcript nghe sai, hãy sửa câu trước khi làm bài.",
+            reroll: "Đục lại ngẫu nhiên",
+            backButton: "Quay lại",
+            startPractice: "Bắt đầu làm bài",
+            editSentence: "Sửa câu",
+            saveSentence: "Lưu câu",
+            cancelEdit: "Hủy",
+            playSentence: "Phát câu",
+            pauseSentence: "Dừng",
+            sentenceOf: "Câu {current} / {total}",
+            scoreLabel: "Điểm",
+            speedLabel: "Tốc độ",
+            hintButton: "Gợi ý (−1 điểm)",
+            checkButton: "Kiểm tra",
+            nextSentence: "Câu tiếp theo",
+            seeResult: "Xem kết quả",
+            errFillOne: "Điền ít nhất một ô trước khi kiểm tra.",
+            allCorrect: "Chính xác cả {count} ô.",
+            someWrong: "Đúng {correct}/{total} ô. Đáp án: {answers}",
+            resultTitle: "Hoàn thành bài",
+            resultSummary: "Bạn điền đúng {score}/{total} ô.",
+            hintsUsed: "Đã dùng {count} gợi ý.",
+            reviewWords: "Từ cần ôn lại",
+            noMistakes: "Không có từ nào sai, rất tốt!",
+            retry: "Làm lại bài này",
+            newExercise: "Tạo bài mới",
+        },
     },
     en: {
         header: {
@@ -887,6 +1001,63 @@ const translations: Record<Language, TranslationValue> = {
             setNotFound: "One of the selected sets is no longer accessible. Remove it and try again.",
             languageMismatch: "The selected sets use different languages. Please choose a language for the new set.",
             mergeError: "Unable to merge the flashcard sets. Please try again.",
+        },
+        listening: {
+            title: "Listening dictation",
+            subtitle: "Upload an audio clip and the app blanks out some words for you to listen to and fill in.",
+            demoBanner: "Demo mode: the backend is not ready, so the transcript is sample text, not your real audio.",
+            stepUpload: "1. Upload audio",
+            stepReview: "2. Check blanks",
+            stepPractice: "3. Practice",
+            dropTitle: "Drag and drop an audio file here",
+            dropHint: "{types} · up to {minutes} min · {mb} MB",
+            chooseFile: "Choose file",
+            removeFile: "Remove file",
+            titleLabel: "Title",
+            titlePlaceholder: "Example: Tokyo travel podcast",
+            audioLanguage: "Audio language",
+            ratioLabel: "Share of words to blank out",
+            ratioEasy: "Easy",
+            ratioMedium: "Medium",
+            ratioHard: "Hard",
+            previewLabel: "Preview on a sample sentence",
+            preferContent: "Prefer nouns, verbs and adjectives (skip a, the, of...)",
+            analyze: "Analyze audio",
+            analyzing: "Analyzing...",
+            errNoFile: "Choose an audio file.",
+            errNoTitle: "Enter a title.",
+            errType: "This format is not supported. Use {types}.",
+            errSize: "The file is too large. The limit is {mb} MB.",
+            errDuration: "The audio is longer than {minutes} minutes. Trim it and try again.",
+            errNoBlanks: "There are no blanks yet. Click a word to blank it out.",
+            saveError: "Unable to save your changes. Please try again.",
+            reviewSummary: "{sentences} sentences · {blanks} blanks",
+            reviewHint: "Click a word to turn its blank on or off. If the transcript sounds wrong, fix the sentence before you practice.",
+            reroll: "Re-roll blanks",
+            backButton: "Back",
+            startPractice: "Start practice",
+            editSentence: "Edit sentence",
+            saveSentence: "Save sentence",
+            cancelEdit: "Cancel",
+            playSentence: "Play sentence",
+            pauseSentence: "Pause",
+            sentenceOf: "Sentence {current} / {total}",
+            scoreLabel: "Score",
+            speedLabel: "Speed",
+            hintButton: "Hint (−1 point)",
+            checkButton: "Check",
+            nextSentence: "Next sentence",
+            seeResult: "See result",
+            errFillOne: "Fill in at least one blank before checking.",
+            allCorrect: "All {count} blanks are correct.",
+            someWrong: "{correct}/{total} correct. Answers: {answers}",
+            resultTitle: "Exercise complete",
+            resultSummary: "You filled in {score}/{total} blanks correctly.",
+            hintsUsed: "{count} hints used.",
+            reviewWords: "Words to review",
+            noMistakes: "No mistakes. Well done!",
+            retry: "Try this exercise again",
+            newExercise: "New exercise",
         },
     },
 };

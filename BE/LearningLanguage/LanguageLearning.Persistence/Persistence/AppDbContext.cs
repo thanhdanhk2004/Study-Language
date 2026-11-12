@@ -33,6 +33,11 @@ namespace LanguageLearning.Persistence.Persistence
         public virtual DbSet<FlashcardSetShare> FlashcardSetShares { get; set; }
         public virtual DbSet<SharePermission> SharePermissions { get; set; }
         public virtual DbSet<DashboardDomain.Entities.StudyActivity> StudyActivities { get; set; }
+        public virtual DbSet<Listening.Domain.Enitites.ListeningExercise> ListeningExercises { get; set; }
+        public virtual DbSet<Listening.Domain.Enitites.ListeningSentence> ListeningSentences { get; set; }
+        public virtual DbSet<Listening.Domain.Enitites.ListeningBlank> ListeningBlanks { get; set; }
+        public virtual DbSet<Listening.Domain.Enitites.ListeningAttempt> ListeningAttempts { get; set; }
+        public virtual DbSet<Listening.Domain.Enitites.ListeningUsage> ListeningUsages { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfiguration(new UserConfiguration());
@@ -55,6 +60,11 @@ namespace LanguageLearning.Persistence.Persistence
             modelBuilder.ApplyConfiguration(new FlashcardSetShareConfiguration());
             modelBuilder.ApplyConfiguration(new SharePermissionConfiguration());
             modelBuilder.ApplyConfiguration(new StudyActivityConfiguration());
+            modelBuilder.ApplyConfiguration(new ListeningExerciseConfiguration());
+            modelBuilder.ApplyConfiguration(new ListeningSentenceConfiguration());
+            modelBuilder.ApplyConfiguration(new ListeningBlankConfiguration());
+            modelBuilder.ApplyConfiguration(new ListeningAttemptConfiguration());
+            modelBuilder.ApplyConfiguration(new ListeningUsageConfiguration());
         }
 
     }
