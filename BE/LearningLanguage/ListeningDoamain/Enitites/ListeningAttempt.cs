@@ -10,6 +10,7 @@ namespace Listening.Domain.Enitites
         public int AttemptId { get; set; }
         public int UserId { get; set; }
         public int Score { get; set; }
+        public int TotalBlanks { get; set; }
         public DateTime AttemptedFinishAt { get; set; }
         public int ExerciseId { get; set; }
         public ListeningExercise ListeningExercise { get; set; }

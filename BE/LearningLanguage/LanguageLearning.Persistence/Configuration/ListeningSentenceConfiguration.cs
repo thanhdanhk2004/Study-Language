@@ -13,6 +13,8 @@ namespace LanguageLearning.Persistence.Configuration
             builder.HasKey(e => e.SentenceId);
             builder.Property(e => e.Text).IsRequired();
             builder.Property(e => e.OrderNo).IsRequired();
+            builder.HasIndex(e => new { e.ExerciseId, e.OrderNo }).IsUnique();
+            builder.Property(e => e.ExerciseId).IsRequired();
 
             builder.HasOne(e => e.ListeningExercise)
                 .WithMany(e => e.ListeningSentences)

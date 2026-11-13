@@ -25,7 +25,7 @@ const AUDIO_LANGUAGES = [
 ];
 
 type UploadStepProps = {
-    onAnalyzed: (exercise: ListeningExercise, preferContentWords: boolean) => void;
+    onAnalyzed: (exercise: ListeningExercise, preferContentWords: boolean, reviewFirst: boolean) => void;
 };
 
 function fileExtension(name: string): string {
@@ -47,6 +47,8 @@ export default function UploadStep({ onAnalyzed }: UploadStepProps) {
     const [languageCode, setLanguageCode] = useState("en");
     const [ratio, setRatio] = useState(50);
     const [preferContentWords, setPreferContentWords] = useState(true);
+    // Off by default: reviewing shows the whole transcript, which defeats the point of a dictation.
+    const [reviewFirst, setReviewFirst] = useState(false);
     const [isDragging, setIsDragging] = useState(false);
     const [isReading, setIsReading] = useState(false);
     const [isAnalyzing, setIsAnalyzing] = useState(false);
@@ -128,7 +130,7 @@ export default function UploadStep({ onAnalyzed }: UploadStepProps) {
                 blankRatio: ratio,
                 preferContentWords,
             });
-            onAnalyzed(exercise, preferContentWords);
+            onAnalyzed(exercise, preferContentWords, reviewFirst);
         } catch (err) {
             setError(listeningErrorMessage(err));
             setIsAnalyzing(false);
@@ -309,6 +311,22 @@ export default function UploadStep({ onAnalyzed }: UploadStepProps) {
                     />
                     {text.preferContent}
                 </label>
+
+                <div>
+                    <label className="flex items-center gap-2 text-sm text-gray-700 dark:text-slate-300">
+                        <input
+                            type="checkbox"
+                            checked={reviewFirst}
+                            aria-describedby="listening-review-hint"
+                            onChange={(event) => setReviewFirst(event.target.checked)}
+                            className="size-4 accent-indigo-600"
+                        />
+                        {text.reviewFirst}
+                    </label>
+                    <p id="listening-review-hint" className="mt-1 ml-6 text-xs text-gray-500 dark:text-slate-400">
+                        {text.reviewFirstHint}
+                    </p>
+                </div>
 
                 {error && (
                     <div

@@ -12,11 +12,13 @@ namespace LanguageLearning.Persistence.Configuration
             builder.ToTable("ListeningExercises");
             builder.HasKey(e => e.ExerciseId);
             builder.Property(e => e.Title).IsRequired().HasMaxLength(500);
-            builder.Property(e => e.FileHash).IsRequired();
+            builder.Property(e => e.FileHash).IsRequired().HasMaxLength(64);
+            builder.HasIndex(e => e.FileHash);
             builder.Property(e => e.BlankRatio).IsRequired();
             builder.Property(e => e.CreatedAt).HasDefaultValueSql("SYSUTCDATETIME()");
             builder.Property(e => e.DurationSeconds).IsRequired();
-            builder.Property(e => e.LanguageId).IsRequired();
+            builder.Property(e => e.LanguageCode).IsRequired().HasMaxLength(10);
+            builder.Property(e => e.AudioUrl).IsRequired();
         }
     }
 }

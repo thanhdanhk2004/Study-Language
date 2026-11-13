@@ -322,6 +322,8 @@ type TranslationValue = {
         ratioHard: string;
         previewLabel: string;
         preferContent: string;
+        reviewFirst: string;
+        reviewFirstHint: string;
         analyze: string;
         analyzing: string;
         errNoFile: string;
@@ -657,9 +659,9 @@ const translations: Record<Language, TranslationValue> = {
             title: "Nghe chép chính tả",
             subtitle: "Tải lên một đoạn audio, hệ thống sẽ đục lỗ các từ để bạn nghe và điền lại.",
             demoBanner: "Chế độ demo: backend chưa sẵn sàng nên transcript là văn bản mẫu, không phải nội dung audio thật.",
-            stepUpload: "1. Tải audio",
-            stepReview: "2. Kiểm tra đục lỗ",
-            stepPractice: "3. Làm bài",
+            stepUpload: "Tải audio",
+            stepReview: "Kiểm tra đục lỗ",
+            stepPractice: "Làm bài",
             dropTitle: "Kéo thả file audio vào đây",
             dropHint: "{types} · tối đa {minutes} phút · {mb} MB",
             chooseFile: "Chọn file",
@@ -673,6 +675,8 @@ const translations: Record<Language, TranslationValue> = {
             ratioHard: "Khó",
             previewLabel: "Xem trước một câu mẫu",
             preferContent: "Ưu tiên đục danh từ, động từ, tính từ (bỏ qua a, the, of...)",
+            reviewFirst: "Xem lại và chỉnh sửa trước khi làm bài",
+            reviewFirstHint: "Bạn sẽ thấy toàn bộ văn bản của audio, nên chỉ bật khi cần sửa lỗi nhận dạng.",
             analyze: "Phân tích audio",
             analyzing: "Đang phân tích...",
             errNoFile: "Hãy chọn một file audio.",
@@ -1006,9 +1010,9 @@ const translations: Record<Language, TranslationValue> = {
             title: "Listening dictation",
             subtitle: "Upload an audio clip and the app blanks out some words for you to listen to and fill in.",
             demoBanner: "Demo mode: the backend is not ready, so the transcript is sample text, not your real audio.",
-            stepUpload: "1. Upload audio",
-            stepReview: "2. Check blanks",
-            stepPractice: "3. Practice",
+            stepUpload: "Upload audio",
+            stepReview: "Check blanks",
+            stepPractice: "Practice",
             dropTitle: "Drag and drop an audio file here",
             dropHint: "{types} · up to {minutes} min · {mb} MB",
             chooseFile: "Choose file",
@@ -1022,6 +1026,8 @@ const translations: Record<Language, TranslationValue> = {
             ratioHard: "Hard",
             previewLabel: "Preview on a sample sentence",
             preferContent: "Prefer nouns, verbs and adjectives (skip a, the, of...)",
+            reviewFirst: "Review and edit before practicing",
+            reviewFirstHint: "You will see the full transcript, so turn this on only when you need to fix recognition errors.",
             analyze: "Analyze audio",
             analyzing: "Analyzing...",
             errNoFile: "Choose an audio file.",

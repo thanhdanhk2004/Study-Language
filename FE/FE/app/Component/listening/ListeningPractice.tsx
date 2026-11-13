@@ -10,7 +10,9 @@ import UploadStep from "./UploadStep";
 
 type Step = "upload" | "review" | "practice";
 
-const STEP_ORDER: Step[] = ["upload", "review", "practice"];
+// The review step is optional: it shows the whole transcript, so it only exists when the learner asked for it.
+const STEPS_WITH_REVIEW: Step[] = ["upload", "review", "practice"];
+const STEPS_WITHOUT_REVIEW: Step[] = ["upload", "practice"];
 
 function releaseAudio(exercise: ListeningExercise | null) {
     // In demo mode the audio is a blob URL created in this tab; with a real backend it is a server URL.
@@ -24,6 +26,7 @@ export default function ListeningPractice() {
     const [step, setStep] = useState<Step>("upload");
     const [exercise, setExercise] = useState<ListeningExercise | null>(null);
     const [preferContentWords, setPreferContentWords] = useState(true);
+    const [reviewEnabled, setReviewEnabled] = useState(false);
     // Bumped on every new run so PracticeStep remounts with fresh state.
     const [runId, setRunId] = useState(0);
 
@@ -32,13 +35,20 @@ export default function ListeningPractice() {
         review: text.stepReview,
         practice: text.stepPractice,
     };
-    const currentIndex = STEP_ORDER.indexOf(step);
+    const steps = reviewEnabled ? STEPS_WITH_REVIEW : STEPS_WITHOUT_REVIEW;
+    const currentIndex = steps.indexOf(step);
 
-    function handleAnalyzed(next: ListeningExercise, prefer: boolean) {
+    function handleAnalyzed(next: ListeningExercise, prefer: boolean, reviewFirst: boolean) {
         releaseAudio(exercise);
         setExercise(next);
         setPreferContentWords(prefer);
-        setStep("review");
+        setReviewEnabled(reviewFirst);
+        if (reviewFirst) {
+            setStep("review");
+        } else {
+            setRunId((current) => current + 1);
+            setStep("practice");
+        }
     }
 
     function handleNewExercise() {
@@ -65,7 +75,7 @@ export default function ListeningPractice() {
             )}
 
             <ol className="flex flex-wrap gap-2" aria-label="Steps">
-                {STEP_ORDER.map((id, position) => {
+                {steps.map((id, position) => {
                     const isCurrent = id === step;
                     const isReachable = exercise !== null && position < currentIndex;
                     const classes = `rounded-lg border px-3 py-1.5 text-sm ${
@@ -79,11 +89,11 @@ export default function ListeningPractice() {
                         <li key={id}>
                             {isReachable ? (
                                 <button type="button" onClick={() => setStep(id)} className={classes}>
-                                    {stepLabels[id]}
+                                    {position + 1}. {stepLabels[id]}
                                 </button>
                             ) : (
                                 <span aria-current={isCurrent ? "step" : undefined} className={`inline-block ${classes}`}>
-                                    {stepLabels[id]}
+                                    {position + 1}. {stepLabels[id]}
                                 </span>
                             )}
                         </li>

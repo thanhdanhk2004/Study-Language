@@ -16,6 +16,7 @@ namespace LanguageLearning.Persistence.Configuration
             builder.Property(e => e.UserId).IsRequired();
             builder.Property(e => e.Score).IsRequired();
             builder.Property(e => e.AttemptedFinishAt).HasDefaultValueSql("SYSUTCDATETIME()");
+            builder.Property(e => e.TotalBlanks).IsRequired();
 
             builder.HasOne(e => e.ListeningExercise)
                 .WithMany(e => e.ListeningAttempts)

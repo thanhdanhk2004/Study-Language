@@ -16,6 +16,11 @@
     <Project Path="Identity.Infractructure/Identity.Infractructure.csproj" Id="79167c2c-cf33-470f-9b64-e8826946f04f" />
   </Folder>
 
+  <Folder Name="/Modules/Listening/">
+    <Project Path="Listening.Infractructure/Listening.Infractructure.csproj" Id="5dd5fa55-abb4-4263-b679-b1c3021db7c8" />
+    <Project Path="ListeningApplication/Listening.Application.csproj" Id="7b5e469c-3ce0-4099-ad5f-4b2ad8064d4d" />
+    <Project Path="ListeningDoamain/Listening.Domain.csproj" Id="1e84ec90-b2ff-40bb-97f8-5326f6e15945" />
+  </Folder>
   <Folder Name="/Modules/Speaking/">
     <Project Path="Speaking.Application/Speaking.Application.csproj" Id="14506f59-b681-4867-9652-3e18c8a52435" />
     <Project Path="Speaking.Domain/Speaking.Domain.csproj" Id="a64aaf11-43bc-4f09-a434-c57fce24f3c6" />

@@ -13,6 +13,7 @@ namespace LanguageLearning.Persistence.Configuration
             builder.HasKey(e => e.BlankId);
             builder.Property(e => e.WordIndex).IsRequired();
             builder.Property(e => e.Answer).IsRequired();
+            builder.HasIndex(e => new { e.SentenceId, e.WordIndex }).IsUnique();
 
             builder.HasOne(e => e.ListeningSentence)
                 .WithMany(e => e.ListeningBlanks)
