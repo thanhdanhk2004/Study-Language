@@ -62,6 +62,7 @@ type TranslationValue = {
         listening: string;
         test: string;
         speaking: string;
+        writing: string;
     };
     profile: {
         fullName: string;
@@ -361,6 +362,76 @@ type TranslationValue = {
         retry: string;
         newExercise: string;
     };
+    writing: {
+        title: string;
+        subtitle: string;
+        demoBanner: string;
+        modeGroup: string;
+        modeOrder: string;
+        modeTranslate: string;
+        modeParagraph: string;
+        loading: string;
+        loadError: string;
+        retryLoad: string;
+        sentenceOf: string;
+        scoreLabel: string;
+        checkButton: string;
+        nextSentence: string;
+        seeResult: string;
+        orderInstruction: string;
+        orderAnswerArea: string;
+        orderWordBank: string;
+        orderEmpty: string;
+        errOrderEmpty: string;
+        hintButton: string;
+        hintText: string;
+        clearButton: string;
+        correct: string;
+        wrongOrder: string;
+        translateInstruction: string;
+        translateLabel: string;
+        translatePlaceholder: string;
+        errTranslateEmpty: string;
+        statusCorrect: string;
+        statusClose: string;
+        statusWrong: string;
+        matchLabel: string;
+        missingWords: string;
+        acceptedAnswers: string;
+        resultTitle: string;
+        resultSummary: string;
+        reviewSentences: string;
+        noMistakes: string;
+        newSet: string;
+        topicLabel: string;
+        newTopic: string;
+        topics: string[];
+        paragraphLabel: string;
+        paragraphPlaceholder: string;
+        wordCount: string;
+        wordRange: string;
+        quotaLabel: string;
+        quotaHint: string;
+        errParaEmpty: string;
+        errParaShort: string;
+        errParaLong: string;
+        errQuota: string;
+        submit: string;
+        grading: string;
+        overallScore: string;
+        critGrammar: string;
+        critVocabulary: string;
+        critCoherence: string;
+        critTask: string;
+        issuesTitle: string;
+        noIssues: string;
+        issueGrammar: string;
+        issueVocabulary: string;
+        issueSpelling: string;
+        issueStyle: string;
+        rewrittenTitle: string;
+        writeAnother: string;
+    };
 };
 
 const translations: Record<Language, TranslationValue> = {
@@ -415,6 +486,7 @@ const translations: Record<Language, TranslationValue> = {
             listening: "Nghe",
             test: "Bài kiểm tra",
             speaking: "Nói",
+            writing: "Viết",
         },
         profile: {
             fullName: "Họ và tên",
@@ -714,6 +786,83 @@ const translations: Record<Language, TranslationValue> = {
             retry: "Làm lại bài này",
             newExercise: "Tạo bài mới",
         },
+        writing: {
+            title: "Luyện viết",
+            subtitle: "Viết câu và đoạn văn, nhận kết quả chấm và gợi ý sửa ngay.",
+            demoBanner: "Chế độ demo: backend chưa sẵn sàng nên câu hỏi là dữ liệu mẫu và phần chấm đoạn văn chỉ dùng vài quy tắc đơn giản, không phải AI thật.",
+            modeGroup: "Chế độ luyện viết",
+            modeOrder: "Sắp xếp từ",
+            modeTranslate: "Dịch câu",
+            modeParagraph: "Viết đoạn (AI chấm)",
+            loading: "Đang tải câu...",
+            loadError: "Không tải được bài.",
+            retryLoad: "Thử lại",
+            sentenceOf: "Câu {current} / {total}",
+            scoreLabel: "Điểm",
+            checkButton: "Kiểm tra",
+            nextSentence: "Câu tiếp theo",
+            seeResult: "Xem kết quả",
+            orderInstruction: "Sắp xếp các từ thành câu hoàn chỉnh",
+            orderAnswerArea: "Câu của bạn",
+            orderWordBank: "Các từ có thể chọn",
+            orderEmpty: "Bấm vào từ bên dưới để đặt vào câu",
+            errOrderEmpty: "Hãy đặt ít nhất một từ vào câu trước.",
+            hintButton: "Gợi ý",
+            hintText: "Câu bắt đầu bằng: {words}",
+            clearButton: "Xoá hết",
+            correct: "Chính xác.",
+            wrongOrder: "Chưa đúng. Đáp án: {answer}",
+            translateInstruction: "Dịch câu sau",
+            translateLabel: "Câu dịch của bạn",
+            translatePlaceholder: "Nhập câu trả lời...",
+            errTranslateEmpty: "Nhập câu trả lời trước khi kiểm tra.",
+            statusCorrect: "Chính xác",
+            statusClose: "Gần đúng",
+            statusWrong: "Chưa đúng",
+            matchLabel: "Độ khớp {percent}%",
+            missingWords: "Thiếu",
+            acceptedAnswers: "Đáp án chấp nhận được",
+            resultTitle: "Hoàn thành bài",
+            resultSummary: "Bạn làm đúng {score}/{total} câu.",
+            reviewSentences: "Câu cần ôn lại",
+            noMistakes: "Không có câu nào sai, rất tốt!",
+            newSet: "Bộ câu mới",
+            topicLabel: "Đề bài",
+            newTopic: "Đổi đề",
+            topics: [
+                "Kể về chuyến đi chợ gần nhất của bạn.",
+                "Giới thiệu về một người bạn thân của bạn.",
+                "Mô tả một ngày cuối tuần lý tưởng.",
+                "Bạn muốn đi du lịch ở đâu và vì sao?",
+                "Kể về một món ăn bạn thích nấu hoặc thích ăn.",
+                "Mô tả thành phố hoặc nơi bạn đang sống.",
+            ],
+            paragraphLabel: "Bài viết của bạn",
+            paragraphPlaceholder: "Viết bằng ngôn ngữ bạn đang học...",
+            wordCount: "{count} / {max} từ",
+            wordRange: "Viết {min}–{max} từ",
+            quotaLabel: "Lượt chấm hôm nay: {used}/{limit}",
+            quotaHint: "Mỗi lần gửi chấm trừ 1 lượt",
+            errParaEmpty: "Hãy viết nội dung trước khi gửi chấm.",
+            errParaShort: "Bài viết cần ít nhất {min} từ.",
+            errParaLong: "Bài viết tối đa {max} từ.",
+            errQuota: "Bạn đã dùng hết {limit} lượt chấm hôm nay. Quay lại vào ngày mai nhé.",
+            submit: "Gửi chấm",
+            grading: "Đang chấm...",
+            overallScore: "Điểm tổng",
+            critGrammar: "Ngữ pháp",
+            critVocabulary: "Từ vựng",
+            critCoherence: "Mạch lạc",
+            critTask: "Đúng đề",
+            issuesTitle: "{count} điểm cần sửa",
+            noIssues: "Không phát hiện lỗi nào, rất tốt!",
+            issueGrammar: "Ngữ pháp",
+            issueVocabulary: "Từ vựng",
+            issueSpelling: "Chính tả",
+            issueStyle: "Văn phong",
+            rewrittenTitle: "Bản viết lại tự nhiên hơn",
+            writeAnother: "Viết bài khác",
+        },
     },
     en: {
         header: {
@@ -766,6 +915,7 @@ const translations: Record<Language, TranslationValue> = {
             listening: "Listening",
             test: "Test",
             speaking: "Speaking",
+            writing: "Writing",
         },
         profile: {
             fullName: "Full Name",
@@ -1064,6 +1214,83 @@ const translations: Record<Language, TranslationValue> = {
             noMistakes: "No mistakes. Well done!",
             retry: "Try this exercise again",
             newExercise: "New exercise",
+        },
+        writing: {
+            title: "Writing practice",
+            subtitle: "Write sentences and paragraphs and get instant grading and corrections.",
+            demoBanner: "Demo mode: the backend is not ready, so the sentences are sample data and paragraph grading uses a few simple rules instead of real AI.",
+            modeGroup: "Writing mode",
+            modeOrder: "Word order",
+            modeTranslate: "Translate",
+            modeParagraph: "Paragraph (AI graded)",
+            loading: "Loading sentences...",
+            loadError: "Couldn't load the exercise.",
+            retryLoad: "Try again",
+            sentenceOf: "Sentence {current} / {total}",
+            scoreLabel: "Score",
+            checkButton: "Check",
+            nextSentence: "Next sentence",
+            seeResult: "See result",
+            orderInstruction: "Put the words in order to make a sentence",
+            orderAnswerArea: "Your sentence",
+            orderWordBank: "Available words",
+            orderEmpty: "Tap a word below to add it to the sentence",
+            errOrderEmpty: "Add at least one word to the sentence first.",
+            hintButton: "Hint",
+            hintText: "The sentence starts with: {words}",
+            clearButton: "Clear",
+            correct: "Correct.",
+            wrongOrder: "Not quite. Answer: {answer}",
+            translateInstruction: "Translate this sentence",
+            translateLabel: "Your translation",
+            translatePlaceholder: "Type your answer...",
+            errTranslateEmpty: "Type an answer before checking.",
+            statusCorrect: "Correct",
+            statusClose: "Close",
+            statusWrong: "Not quite",
+            matchLabel: "{percent}% match",
+            missingWords: "Missing",
+            acceptedAnswers: "Accepted answers",
+            resultTitle: "Exercise complete",
+            resultSummary: "You got {score}/{total} sentences right.",
+            reviewSentences: "Sentences to review",
+            noMistakes: "No mistakes. Well done!",
+            newSet: "New set of sentences",
+            topicLabel: "Topic",
+            newTopic: "Change topic",
+            topics: [
+                "Tell us about your most recent trip to the market.",
+                "Introduce one of your close friends.",
+                "Describe your ideal weekend.",
+                "Where would you like to travel, and why?",
+                "Write about a dish you love to cook or eat.",
+                "Describe the city or place where you live.",
+            ],
+            paragraphLabel: "Your paragraph",
+            paragraphPlaceholder: "Write in the language you are learning...",
+            wordCount: "{count} / {max} words",
+            wordRange: "Write {min}–{max} words",
+            quotaLabel: "Gradings today: {used}/{limit}",
+            quotaHint: "Each submission uses 1 grading",
+            errParaEmpty: "Write something before submitting.",
+            errParaShort: "Your paragraph needs at least {min} words.",
+            errParaLong: "Your paragraph can have at most {max} words.",
+            errQuota: "You've used all {limit} gradings for today. Come back tomorrow.",
+            submit: "Submit for grading",
+            grading: "Grading...",
+            overallScore: "Overall score",
+            critGrammar: "Grammar",
+            critVocabulary: "Vocabulary",
+            critCoherence: "Coherence",
+            critTask: "On topic",
+            issuesTitle: "{count} things to fix",
+            noIssues: "No issues found. Well done!",
+            issueGrammar: "Grammar",
+            issueVocabulary: "Vocabulary",
+            issueSpelling: "Spelling",
+            issueStyle: "Style",
+            rewrittenTitle: "A more natural rewrite",
+            writeAnother: "Write another",
         },
     },
 };

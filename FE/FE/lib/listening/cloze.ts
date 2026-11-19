@@ -36,7 +36,7 @@ export function isStopWord(word: string): boolean {
 }
 
 // mulberry32: tiny seeded PRNG so "same seed => same blanks" (stable across re-renders and reloads).
-function seededRandom(seed: number): () => number {
+export function seededRandom(seed: number): () => number {
     let state = seed >>> 0;
     return () => {
         state = (state + 0x6d2b79f5) >>> 0;

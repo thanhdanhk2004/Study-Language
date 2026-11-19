@@ -13,6 +13,7 @@ import {
   Headphones,
   ClipboardCheck,
   Mic2,
+  PenLine,
   ChevronLeft,
   type LucideIcon,
 } from "lucide-react";
@@ -65,6 +66,12 @@ export default function Sidebar({ collapsed, onCollapsedChange }: SidebarProps) 
       label: t.sidebar.speaking,
       icon: Mic2,
       href: "/speaking",
+    },
+    {
+      id: "writing",
+      label: t.sidebar.writing,
+      icon: PenLine,
+      href: "/writing",
     },
   ];
 
