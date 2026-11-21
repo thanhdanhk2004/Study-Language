@@ -327,6 +327,9 @@ type TranslationValue = {
         reviewFirstHint: string;
         analyze: string;
         analyzing: string;
+        analyzingTitle: string;
+        analyzingHint: string;
+        cancelAnalyze: string;
         errNoFile: string;
         errNoTitle: string;
         errType: string;
@@ -361,6 +364,16 @@ type TranslationValue = {
         noMistakes: string;
         retry: string;
         newExercise: string;
+        historyButton: string;
+        historyTitle: string;
+        historyClose: string;
+        historyEmpty: string;
+        historyLoadError: string;
+        historyOpenError: string;
+        historyRetry: string;
+        historyNeverDone: string;
+        historyLastScore: string;
+        historyQuestions: string;
     };
     writing: {
         title: string;
@@ -751,6 +764,9 @@ const translations: Record<Language, TranslationValue> = {
             reviewFirstHint: "Bạn sẽ thấy toàn bộ văn bản của audio, nên chỉ bật khi cần sửa lỗi nhận dạng.",
             analyze: "Phân tích audio",
             analyzing: "Đang phân tích...",
+            analyzingTitle: "Đang phân tích audio",
+            analyzingHint: "Quá trình có thể mất vài phút tuỳ dung lượng file. Vui lòng không đóng hoặc rời khỏi trang này.",
+            cancelAnalyze: "Huỷ",
             errNoFile: "Hãy chọn một file audio.",
             errNoTitle: "Hãy nhập tên bài.",
             errType: "Định dạng không được hỗ trợ. Hãy dùng {types}.",
@@ -785,6 +801,16 @@ const translations: Record<Language, TranslationValue> = {
             noMistakes: "Không có từ nào sai, rất tốt!",
             retry: "Làm lại bài này",
             newExercise: "Tạo bài mới",
+            historyButton: "Lịch sử luyện nghe",
+            historyTitle: "Lịch sử luyện nghe",
+            historyClose: "Đóng",
+            historyEmpty: "Bạn chưa có bài nghe nào. Hãy tải một file audio lên để bắt đầu.",
+            historyLoadError: "Không tải được lịch sử.",
+            historyOpenError: "Không mở được bài này.",
+            historyRetry: "Thử lại",
+            historyNeverDone: "Chưa làm bài này",
+            historyLastScore: "Lần gần nhất: {score}/{total} ({count} lần làm)",
+            historyQuestions: "{count} câu",
         },
         writing: {
             title: "Luyện viết",
@@ -1180,6 +1206,9 @@ const translations: Record<Language, TranslationValue> = {
             reviewFirstHint: "You will see the full transcript, so turn this on only when you need to fix recognition errors.",
             analyze: "Analyze audio",
             analyzing: "Analyzing...",
+            analyzingTitle: "Analyzing your audio",
+            analyzingHint: "This can take a few minutes depending on the file size. Please don't close or leave this page.",
+            cancelAnalyze: "Cancel",
             errNoFile: "Choose an audio file.",
             errNoTitle: "Enter a title.",
             errType: "This format is not supported. Use {types}.",
@@ -1214,6 +1243,16 @@ const translations: Record<Language, TranslationValue> = {
             noMistakes: "No mistakes. Well done!",
             retry: "Try this exercise again",
             newExercise: "New exercise",
+            historyButton: "Listening history",
+            historyTitle: "Listening history",
+            historyClose: "Close",
+            historyEmpty: "You have no exercises yet. Upload an audio file to get started.",
+            historyLoadError: "Could not load your history.",
+            historyOpenError: "Could not open this exercise.",
+            historyRetry: "Try again",
+            historyNeverDone: "Not practised yet",
+            historyLastScore: "Latest: {score}/{total} ({count} attempts)",
+            historyQuestions: "{count} sentences",
         },
         writing: {
             title: "Writing practice",

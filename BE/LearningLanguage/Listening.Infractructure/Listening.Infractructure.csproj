@@ -9,6 +9,12 @@
   <ItemGroup>
     <ProjectReference Include="..\DashboardDomain\DashboardDomain.csproj" />
     <ProjectReference Include="..\LanguageLearning.Persistence\LanguageLearning.Persistence.csproj" />
+    <ProjectReference Include="..\ListeningDoamain\Listening.Domain.csproj" />
+  </ItemGroup>
+
+  <ItemGroup>
+    <PackageReference Include="Microsoft.Extensions.Http" Version="10.0.0" />
+    <PackageReference Include="Microsoft.Extensions.Options.ConfigurationExtensions" Version="10.0.0" />
   </ItemGroup>
 
 </Project>

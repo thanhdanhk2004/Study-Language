@@ -1,13 +1,15 @@
 "use client";
 
 import { FileAudio, FolderOpen, Loader2, UploadCloud, X } from "lucide-react";
-import { useMemo, useRef, useState, type ChangeEvent, type DragEvent, type KeyboardEvent } from "react";
+import { useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent, type KeyboardEvent } from "react";
+import { createPortal } from "react-dom";
 import { fillTemplate, formatTime, pickBlankIndexes, tokenize } from "../../../lib/listening/cloze";
 import {
     ACCEPTED_EXTENSIONS,
     MAX_DURATION_SEC,
     MAX_FILE_MB,
     analyzeAudio,
+    isAnalyzeCancelled,
     listeningErrorMessage,
     readAudioDuration,
     type ListeningExercise,
@@ -40,6 +42,9 @@ export default function UploadStep({ onAnalyzed }: UploadStepProps) {
     const { t } = useLanguage();
     const text = t.listening;
     const inputRef = useRef<HTMLInputElement>(null);
+    const dialogRef = useRef<HTMLDivElement>(null);
+    const cancelRef = useRef<HTMLButtonElement>(null);
+    const abortRef = useRef<AbortController | null>(null);
 
     const [file, setFile] = useState<File | null>(null);
     const [durationSec, setDurationSec] = useState(0);
@@ -53,6 +58,32 @@ export default function UploadStep({ onAnalyzed }: UploadStepProps) {
     const [isReading, setIsReading] = useState(false);
     const [isAnalyzing, setIsAnalyzing] = useState(false);
     const [error, setError] = useState("");
+
+    // Huỷ request đang chạy nếu component bị gỡ (huỷ một request đã xong thì không có tác dụng).
+    useEffect(() => () => abortRef.current?.abort(), []);
+
+    // Khi đang phân tích: khoá cuộn, đưa focus vào popup và chặn Tab để không thao tác được phần phía sau.
+    useEffect(() => {
+        if (!isAnalyzing) return;
+        const previouslyFocused = document.activeElement as HTMLElement | null;
+        const previousOverflow = document.body.style.overflow;
+        document.body.style.overflow = "hidden";
+        dialogRef.current?.focus();
+
+        const keepFocus = (event: globalThis.KeyboardEvent) => {
+            if (event.key === "Tab") {
+                event.preventDefault();
+                cancelRef.current?.focus();
+            }
+        };
+        document.addEventListener("keydown", keepFocus);
+
+        return () => {
+            document.removeEventListener("keydown", keepFocus);
+            document.body.style.overflow = previousOverflow;
+            previouslyFocused?.focus();
+        };
+    }, [isAnalyzing]);
 
     const acceptedTypes = ACCEPTED_EXTENSIONS.map((ext) => ext.toUpperCase()).join(", ");
 
@@ -121,20 +152,33 @@ export default function UploadStep({ onAnalyzed }: UploadStepProps) {
         }
         setError("");
         setIsAnalyzing(true);
+        const controller = new AbortController();
+        abortRef.current = controller;
         try {
-            const exercise = await analyzeAudio({
-                file,
-                title: title.trim(),
-                languageCode,
-                durationSec,
-                blankRatio: ratio,
-                preferContentWords,
-            });
+            const exercise = await analyzeAudio(
+                {
+                    file,
+                    title: title.trim(),
+                    languageCode,
+                    durationSec,
+                    blankRatio: ratio,
+                    preferContentWords,
+                },
+                controller.signal,
+            );
+            if (controller.signal.aborted) return; // đã huỷ trong lúc chờ, bỏ kết quả
             onAnalyzed(exercise, preferContentWords, reviewFirst);
         } catch (err) {
+            if (controller.signal.aborted || isAnalyzeCancelled(err)) return; // người dùng huỷ nên không báo lỗi
             setError(listeningErrorMessage(err));
             setIsAnalyzing(false);
         }
+    }
+
+    function handleCancel() {
+        abortRef.current?.abort();
+        abortRef.current = null;
+        setIsAnalyzing(false); // đóng popup ngay, không chờ request kết thúc
     }
 
     const ratioPresets = [
@@ -349,6 +393,38 @@ export default function UploadStep({ onAnalyzed }: UploadStepProps) {
                     </button>
                 </div>
             </div>
+
+            {isAnalyzing &&
+                createPortal(
+                    <div className="fixed inset-0 z-[100] flex items-center justify-center bg-slate-950/70 p-4 backdrop-blur-sm">
+                        <div
+                            ref={dialogRef}
+                            role="alertdialog"
+                            aria-modal="true"
+                            aria-labelledby="listening-analyzing-title"
+                            aria-describedby="listening-analyzing-hint"
+                            tabIndex={-1}
+                            className="w-full max-w-sm space-y-3 rounded-2xl border border-indigo-200 bg-white p-6 text-center shadow-xl outline-none dark:border-slate-700 dark:bg-slate-900"
+                        >
+                            <Loader2 className="mx-auto animate-spin text-indigo-600 dark:text-indigo-400" size={40} />
+                            <h2 id="listening-analyzing-title" className="text-lg font-semibold text-gray-900 dark:text-slate-100">
+                                {text.analyzingTitle}
+                            </h2>
+                            <p id="listening-analyzing-hint" className="text-sm text-gray-500 dark:text-slate-400">
+                                {text.analyzingHint}
+                            </p>
+                            <button
+                                ref={cancelRef}
+                                type="button"
+                                onClick={handleCancel}
+                                className="mt-2 inline-flex min-h-10 items-center rounded-lg border border-gray-300 px-4 text-sm font-medium text-gray-700 transition-colors hover:bg-gray-50 focus:outline-none focus-visible:ring-2 focus-visible:ring-indigo-500 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
+                            >
+                                {text.cancelAnalyze}
+                            </button>
+                        </div>
+                    </div>,
+                    document.body,
+                )}
         </div>
     );
 }

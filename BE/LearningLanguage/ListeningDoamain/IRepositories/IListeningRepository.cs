@@ -10,6 +10,7 @@ namespace Listening.Domain.IRepositories
     {
         Task<ListeningExercise> GetByIdAsync(int exerciseId, CancellationToken cancellationToken = default);
         Task<ListeningExercise> GetByFileHashAsync(string fileHash, CancellationToken cancellationToken = default);
+        Task<List<ExerciseSummary>> GetByUserAsync(int userId, int take, CancellationToken ct = default);
         Task<int> CreateAsync(ListeningExercise exercise, CancellationToken cancellationToken = default);
         Task ReplaceContentAsync(int exerciseId, string title, IReadOnlyList<SentenceUpdate> sentences, CancellationToken ct = default);
 

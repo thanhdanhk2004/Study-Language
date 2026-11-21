@@ -30,6 +30,36 @@ namespace Listening.Infractructure.Repositories
                 .OrderByDescending(e => e.CreatedAt)
                 .FirstOrDefaultAsync(cancellationToken);
 
+        // Danh sách bài của một người dùng (mới nhất trước) kèm thống kê lần làm gần nhất. Chỉ chiếu cột cần dùng,
+        // không Include câu/lỗ nên nhẹ.
+        public Task<List<ExerciseSummary>> GetByUserAsync(int userId, int take, CancellationToken ct = default)
+            => _context.ListeningExercises
+                .Where(e => e.UserId == userId)
+                .OrderByDescending(e => e.CreatedAt)
+                .Take(take)
+                .Select(e => new ExerciseSummary
+                {
+                    ExerciseId = e.ExerciseId,
+                    Title = e.Title,
+                    LanguageCode = e.LanguageCode,
+                    DurationSeconds = e.DurationSeconds,
+                    BlankRatio = e.BlankRatio,
+                    CreatedAt = e.CreatedAt,
+                    SentenceCount = e.ListeningSentences.Count,
+                    AttemptCount = e.ListeningAttempts.Count(a => a.UserId == userId),
+                    LastScore = e.ListeningAttempts
+                        .Where(a => a.UserId == userId)
+                        .OrderByDescending(a => a.AttemptedFinishAt)
+                        .Select(a => (int?)a.Score)
+                        .FirstOrDefault(),
+                    LastTotalBlanks = e.ListeningAttempts
+                        .Where(a => a.UserId == userId)
+                        .OrderByDescending(a => a.AttemptedFinishAt)
+                        .Select(a => (int?)a.TotalBlanks)
+                        .FirstOrDefault()
+                })
+                .ToListAsync(ct);
+
         // Add() gắn cả đồ thị (bài -> câu -> lỗ) là trạng thái Added nên 1 lần SaveChanges ghi tất cả.
         // Lưu ý: các câu/lỗ truyền vào phải là object MỚI (Id = 0), đừng dùng lại object đọc từ bài khác.
         public async Task<int> CreateAsync(ListeningExercise exercise, CancellationToken cancellationToken = default)

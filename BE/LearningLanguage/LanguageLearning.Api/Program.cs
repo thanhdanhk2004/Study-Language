@@ -17,9 +17,14 @@ using Identity.Domain.Entities;
 using Identity.Infractructure;
 using LanguageLearning.Persistence;
 using LanguageLearning.Persistence.Persistence;
+using Listening.Application.Features.CreateExercise;
+using Listening.Infractructure;
+using Listening.Infractructure.Options;
 using Microsoft.AspNetCore.Authentication.JwtBearer;
 using Microsoft.EntityFrameworkCore;
 using Microsoft.EntityFrameworkCore.Diagnostics;
+using Microsoft.Extensions.FileProviders;
+using Microsoft.Extensions.Options;
 using Microsoft.IdentityModel.Tokens;
 using Speaking.Application.Features.StartConversation;
 using Speaking.Infractructure;
@@ -54,6 +59,7 @@ builder.Services.AddIdentityInfrastructure();
 builder.Services.AddUserInfrastructure();
 builder.Services.AddFlashcardInfrastructure(builder.Configuration);
 builder.Services.AddSpeakingInfrastructure(builder.Configuration);
+builder.Services.AddListeningInfrastructure(builder.Configuration, builder.Environment.ContentRootPath);
 builder.Services.AddLanguageDependency();
 builder.Services.DashboardInfrastructure(builder.Configuration);
 builder.Services.AddMediatR(cfg =>
@@ -74,6 +80,7 @@ builder.Services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssembly(typeof(FlashcardShareCheckMailCommand).Assembly);
     cfg.RegisterServicesFromAssembly(typeof(FlashcardShareCreateCommand).Assembly);
     cfg.RegisterServicesFromAssembly(typeof(DashboardQuery).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(CreateExerciseCommand).Assembly);
 });
 
 
@@ -123,6 +130,15 @@ app.UseCors(builder =>
 });
 
 app.UseHttpsRedirection();
+
+// Phục vụ file audio của Listening (hỗ trợ Range nên tua được).
+var audioOptions = app.Services.GetRequiredService<IOptions<AudioStorageOptions>>().Value;
+Directory.CreateDirectory(audioOptions.RootPath);
+app.UseStaticFiles(new StaticFileOptions
+{
+    FileProvider = new PhysicalFileProvider(audioOptions.RootPath),
+    RequestPath = audioOptions.RequestPath
+});
 
 app.UseAuthentication();
 

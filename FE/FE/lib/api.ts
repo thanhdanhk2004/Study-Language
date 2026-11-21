@@ -37,6 +37,8 @@ export const endpoints = {
     'endSpeakingConversation': (conversationId: string | number) => `${API_BASE_URL}/speaking/conversations/${conversationId}/end`,
     'getDashboard': `${API_BASE_URL}/dashboard`,
     'createListeningExercise': `${API_BASE_URL}/listening/exercises`,
+    'getListeningExercises': `${API_BASE_URL}/listening/exercises`,
+    'getListeningExercise': (exerciseId: string | number) => `${API_BASE_URL}/listening/exercises/${exerciseId}`,
     'updateListeningExercise': (exerciseId: string | number) => `${API_BASE_URL}/listening/exercises/${exerciseId}`,
     'submitListeningAttempt': (exerciseId: string | number) => `${API_BASE_URL}/listening/exercises/${exerciseId}/attempts`,
     'getWritingSentences': `${API_BASE_URL}/writing/sentences`,

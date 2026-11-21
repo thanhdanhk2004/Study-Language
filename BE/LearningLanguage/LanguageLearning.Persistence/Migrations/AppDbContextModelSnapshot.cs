@@ -353,6 +353,168 @@ namespace LanguageLearning.Persistence.Migrations
                     b.ToTable("Role", (string)null);
                 });
 
+            modelBuilder.Entity("Listening.Domain.Enitites.ListeningAttempt", b =>
+                {
+                    b.Property<int>("AttemptId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("AttemptId"));
+
+                    b.Property<DateTime>("AttemptedFinishAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                    b.Property<int>("ExerciseId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("Score")
+                        .HasColumnType("int");
+
+                    b.Property<int>("TotalBlanks")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("AttemptId");
+
+                    b.HasIndex("ExerciseId");
+
+                    b.ToTable("ListeningAttempts", (string)null);
+                });
+
+            modelBuilder.Entity("Listening.Domain.Enitites.ListeningBlank", b =>
+                {
+                    b.Property<int>("BlankId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("BlankId"));
+
+                    b.Property<string>("Answer")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("SentenceId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("WordIndex")
+                        .HasColumnType("int");
+
+                    b.HasKey("BlankId");
+
+                    b.HasIndex("SentenceId", "WordIndex")
+                        .IsUnique();
+
+                    b.ToTable("ListeningBlanks", (string)null);
+                });
+
+            modelBuilder.Entity("Listening.Domain.Enitites.ListeningExercise", b =>
+                {
+                    b.Property<int>("ExerciseId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("ExerciseId"));
+
+                    b.Property<string>("AudioUrl")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("BlankRatio")
+                        .HasColumnType("int");
+
+                    b.Property<DateTime>("CreatedAt")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                    b.Property<int>("DurationSeconds")
+                        .HasColumnType("int");
+
+                    b.Property<string>("FileHash")
+                        .IsRequired()
+                        .HasMaxLength(64)
+                        .HasColumnType("nvarchar(64)");
+
+                    b.Property<string>("LanguageCode")
+                        .IsRequired()
+                        .HasMaxLength(10)
+                        .HasColumnType("nvarchar(10)");
+
+                    b.Property<string>("Title")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("ExerciseId");
+
+                    b.HasIndex("FileHash");
+
+                    b.ToTable("ListeningExercises", (string)null);
+                });
+
+            modelBuilder.Entity("Listening.Domain.Enitites.ListeningSentence", b =>
+                {
+                    b.Property<int>("SentenceId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SentenceId"));
+
+                    b.Property<double>("EndTime")
+                        .HasColumnType("float");
+
+                    b.Property<int>("ExerciseId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("OrderNo")
+                        .HasColumnType("int");
+
+                    b.Property<double>("StartTime")
+                        .HasColumnType("float");
+
+                    b.Property<string>("Text")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("SentenceId");
+
+                    b.HasIndex("ExerciseId", "OrderNo")
+                        .IsUnique();
+
+                    b.ToTable("ListeningSentences", (string)null);
+                });
+
+            modelBuilder.Entity("Listening.Domain.Enitites.ListeningUsage", b =>
+                {
+                    b.Property<int>("UsageId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UsageId"));
+
+                    b.Property<DateTime>("Date")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("datetime2")
+                        .HasDefaultValueSql("SYSUTCDATETIME()");
+
+                    b.Property<int>("TotalFile")
+                        .HasColumnType("int");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("UsageId");
+
+                    b.ToTable("ListeningUsages", (string)null);
+                });
+
             modelBuilder.Entity("SharedKernel.Entities.Language", b =>
                 {
                     b.Property<int>("LanguageID")
@@ -804,6 +966,39 @@ namespace LanguageLearning.Persistence.Migrations
                     b.Navigation("Account");
                 });
 
+            modelBuilder.Entity("Listening.Domain.Enitites.ListeningAttempt", b =>
+                {
+                    b.HasOne("Listening.Domain.Enitites.ListeningExercise", "ListeningExercise")
+                        .WithMany("ListeningAttempts")
+                        .HasForeignKey("ExerciseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ListeningExercise");
+                });
+
+            modelBuilder.Entity("Listening.Domain.Enitites.ListeningBlank", b =>
+                {
+                    b.HasOne("Listening.Domain.Enitites.ListeningSentence", "ListeningSentence")
+                        .WithMany("ListeningBlanks")
+                        .HasForeignKey("SentenceId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ListeningSentence");
+                });
+
+            modelBuilder.Entity("Listening.Domain.Enitites.ListeningSentence", b =>
+                {
+                    b.HasOne("Listening.Domain.Enitites.ListeningExercise", "ListeningExercise")
+                        .WithMany("ListeningSentences")
+                        .HasForeignKey("ExerciseId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("ListeningExercise");
+                });
+
             modelBuilder.Entity("Speaking.Domain.Entities.CharacterVoices", b =>
                 {
                     b.HasOne("Speaking.Domain.Entities.Characters", "Characters")
@@ -902,6 +1097,18 @@ namespace LanguageLearning.Persistence.Migrations
                     b.Navigation("AccountRoles");
 
                     b.Navigation("PermissionRoles");
+                });
+
+            modelBuilder.Entity("Listening.Domain.Enitites.ListeningExercise", b =>
+                {
+                    b.Navigation("ListeningAttempts");
+
+                    b.Navigation("ListeningSentences");
+                });
+
+            modelBuilder.Entity("Listening.Domain.Enitites.ListeningSentence", b =>
+                {
+                    b.Navigation("ListeningBlanks");
                 });
 
             modelBuilder.Entity("Speaking.Domain.Entities.Characters", b =>

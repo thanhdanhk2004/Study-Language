@@ -1,16 +1,11 @@
 import axios from "axios";
 import { authApis, endpoints } from "../api";
-import { pickBlankIndexes, tokenize } from "./cloze";
+import { prepareAudioForUpload } from "./audio";
+import { pickBlankIndexes } from "./cloze";
 
 export const MAX_DURATION_SEC = 300;
 export const MAX_FILE_MB = 25;
-export const ACCEPTED_EXTENSIONS = ["mp3", "wav", "m4a", "ogg", "webm"];
-
-/**
- * The backend for this feature is not built yet. While NEXT_PUBLIC_LISTENING_MOCK is not "false" the
- * service below fakes the Whisper analysis with a built-in sample transcript so the UI can be used.
- */
-export const USE_MOCK = process.env.NEXT_PUBLIC_LISTENING_MOCK !== "false";
+export const ACCEPTED_EXTENSIONS = ["mp3", "wav", "m4a", "ogg", "webm", "mp4"];
 
 export type ListeningSentence = {
     id: number;
@@ -32,6 +27,20 @@ export type ListeningExercise = {
     sentences: ListeningSentence[];
 };
 
+/** One row of the history list: a previously analysed exercise plus the learner's latest attempt. */
+export type ListeningHistoryItem = {
+    id: number;
+    title: string;
+    languageCode: string;
+    durationSec: number;
+    blankRatio: number;
+    createdAt: string;
+    sentenceCount: number;
+    attemptCount: number;
+    lastScore: number | null;
+    lastTotalBlanks: number | null;
+};
+
 export type AnalyzeInput = {
     file: File;
     title: string;
@@ -47,17 +56,6 @@ type ApiResult<T> = {
     error?: { code?: string; message?: string };
 };
 
-const MOCK_TRANSCRIPT = [
-    "The weather in Tokyo is usually warm during the summer months.",
-    "Many tourists visit the city to enjoy local food and culture.",
-    "She decided to take a long walk along the river.",
-    "The train was crowded, but everyone stayed calm and polite.",
-    "After lunch, we explored a quiet temple near the station.",
-    "He bought a small gift for his sister before leaving.",
-    "It started to rain, so we waited inside a tiny café.",
-    "The best part of the trip was meeting friendly people.",
-];
-
 export function listeningErrorMessage(err: unknown): string {
     if (axios.isAxiosError(err)) {
         if (err.response?.status === 401) return "Chưa đăng nhập hoặc phiên đã hết hạn.";
@@ -66,6 +64,11 @@ export function listeningErrorMessage(err: unknown): string {
         return apiError || err.message;
     }
     return err instanceof Error ? err.message : "Có lỗi xảy ra.";
+}
+
+/** True khi lỗi là do người dùng chủ động huỷ (axios cancel hoặc AbortError). */
+export function isAnalyzeCancelled(err: unknown): boolean {
+    return axios.isCancel(err) || (err instanceof DOMException && err.name === "AbortError");
 }
 
 export function readAudioDuration(file: File): Promise<number> {
@@ -88,7 +91,7 @@ export function readAudioDuration(file: File): Promise<number> {
     });
 }
 
-/** Re-picks blanks for every sentence. Used by "re-roll" and by the mock analysis. */
+/** Re-picks blanks for every sentence. Used by "re-roll" on the review screen. */
 export function applyBlanks(
     sentences: ListeningSentence[],
     options: { ratio: number; seed: number; preferContentWords: boolean },
@@ -103,53 +106,23 @@ export function applyBlanks(
     }));
 }
 
-function mockAnalyze(input: AnalyzeInput): ListeningExercise {
-    const wordCounts = MOCK_TRANSCRIPT.map((text) => tokenize(text).length);
-    const totalWords = wordCounts.reduce((sum, count) => sum + count, 0);
-    let cursor = 0;
-    const sentences: ListeningSentence[] = MOCK_TRANSCRIPT.map((text, index) => {
-        const length = (wordCounts[index] / totalWords) * input.durationSec;
-        const sentence: ListeningSentence = {
-            id: index + 1,
-            order: index + 1,
-            text,
-            startSec: cursor,
-            endSec: cursor + length,
-            blankIndexes: [],
-        };
-        cursor += length;
-        return sentence;
-    });
-
-    return {
-        id: Date.now(),
-        title: input.title,
-        languageCode: input.languageCode,
-        audioUrl: URL.createObjectURL(input.file),
-        durationSec: input.durationSec,
-        blankRatio: input.blankRatio,
-        sentences: applyBlanks(sentences, {
-            ratio: input.blankRatio,
-            seed: 0,
-            preferContentWords: input.preferContentWords,
-        }),
-    };
-}
-
-export async function analyzeAudio(input: AnalyzeInput): Promise<ListeningExercise> {
-    if (USE_MOCK) {
-        await new Promise((resolve) => setTimeout(resolve, 1400));
-        return mockAnalyze(input);
-    }
-
+export async function analyzeAudio(input: AnalyzeInput, signal?: AbortSignal): Promise<ListeningExercise> {
+    const audio = await prepareAudioForUpload(input.file);
+    // Bước chuyển WAV chạy local, không huỷ được giữa chừng nên kiểm tra lại ngay sau đó.
+    if (signal?.aborted) throw new DOMException("Aborted", "AbortError");
     const form = new FormData();
-    form.append("file", input.file, input.file.name);
+    form.append("file", audio, audio.name);
     form.append("title", input.title);
     form.append("languageCode", input.languageCode);
+    form.append("durationSec", String(Math.max(1, Math.ceil(input.durationSec))));
     form.append("blankRatio", String(input.blankRatio));
     form.append("preferContentWords", String(input.preferContentWords));
 
-    const response = await authApis().post<ApiResult<ListeningExercise>>(endpoints.createListeningExercise, form);
+    // authApis() mặc định gửi JSON; phải ghi đè để axios giữ nguyên FormData (BE yêu cầu multipart/form-data).
+    const response = await authApis().post<ApiResult<ListeningExercise>>(endpoints.createListeningExercise, form, {
+        headers: { "Content-Type": "multipart/form-data" },
+        signal,
+    });
     if (!response.data?.isSuccess || !response.data.value) {
         throw new Error(response.data?.error?.message || "Không phân tích được audio.");
     }
@@ -158,14 +131,30 @@ export async function analyzeAudio(input: AnalyzeInput): Promise<ListeningExerci
 
 /** Persists the edits made on the review screen (fixed transcript text, toggled blanks). */
 export async function saveExercise(exercise: ListeningExercise): Promise<void> {
-    if (USE_MOCK) return;
     await authApis().put(endpoints.updateListeningExercise(exercise.id), {
         title: exercise.title,
         sentences: exercise.sentences.map(({ id, text, blankIndexes }) => ({ id, text, blankIndexes })),
     });
 }
 
+/** Exercises the current user has uploaded and analysed, newest first. */
+export async function fetchHistory(signal?: AbortSignal): Promise<ListeningHistoryItem[]> {
+    const response = await authApis().get<ApiResult<ListeningHistoryItem[]>>(endpoints.getListeningExercises, { signal });
+    if (!response.data?.isSuccess || !response.data.value) {
+        throw new Error(response.data?.error?.message || "Không tải được lịch sử.");
+    }
+    return response.data.value;
+}
+
+/** Loads one saved exercise (with sentences and blank positions) so the learner can practise it again. */
+export async function fetchExercise(exerciseId: number): Promise<ListeningExercise> {
+    const response = await authApis().get<ApiResult<ListeningExercise>>(endpoints.getListeningExercise(exerciseId));
+    if (!response.data?.isSuccess || !response.data.value) {
+        throw new Error(response.data?.error?.message || "Không tải được bài nghe.");
+    }
+    return response.data.value;
+}
+
 export async function submitAttempt(exerciseId: number, score: number, totalBlanks: number): Promise<void> {
-    if (USE_MOCK) return;
     await authApis().post(endpoints.submitListeningAttempt(exerciseId), { score, totalBlanks });
 }
