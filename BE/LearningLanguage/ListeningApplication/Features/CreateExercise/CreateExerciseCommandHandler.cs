@@ -113,7 +113,7 @@ namespace Listening.Application.Features.CreateExercise
                     BlankRatio = request.BlankRatio,
                     AudioUrl = audioUrl,
                     ListeningSentences = sources
-                        .Select((source, index) => BuildSentence(source, index + 1, request.BlankRatio, request.PreferContentWords))
+                        .Select((source, index) => BuildSentence(source, index + 1, request.BlankRatio, request.PreferContentWords, languageCode))
                         .ToList(),
                     ListeningAttempts = new List<ListeningAttempt>()
                 };
@@ -127,11 +127,12 @@ namespace Listening.Application.Features.CreateExercise
             }
         }
 
-        private static ListeningSentence BuildSentence(SentenceSource source, int orderNo, int ratio, bool preferContentWords)
+        private static ListeningSentence BuildSentence(SentenceSource source, int orderNo, int ratio, bool preferContentWords, string languageCode)
         {
-            var tokens = ClozeGenerator.Tokenize(source.Text);
+            var tokens = ClozeGenerator.Tokenize(source.Text, languageCode);
             // seed = số thứ tự câu để các câu có độ dài giống nhau không bị đục cùng một kiểu.
-            var indexes = ClozeGenerator.PickBlankIndexes(source.Text, ratio, orderNo, preferContentWords);
+            var indexes = ClozeGenerator.PickBlankIndexes(
+                source.Text, ratio, orderNo, preferContentWords, languageCode: languageCode);
 
             return new ListeningSentence
             {

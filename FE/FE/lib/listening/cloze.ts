@@ -21,7 +21,34 @@ const STOP_WORDS = new Set(
 
 const EDGE_PUNCTUATION = /^([^\p{L}\p{N}]*)(.*?)([^\p{L}\p{N}]*)$/u;
 
-export function tokenize(sentence: string): Token[] {
+// Chinese and Japanese are written without spaces, so every character is one token.
+// Must stay in sync with ClozeGenerator.CharacterLanguages on the backend: both sides compute the blank indexes.
+const CHARACTER_LANGUAGES = new Set(["zh", "ja"]);
+const LETTER_OR_NUMBER = /^[\p{L}\p{N}]$/u;
+
+export function usesCharacterTokens(languageCode?: string): boolean {
+    return !!languageCode && CHARACTER_LANGUAGES.has(languageCode.toLowerCase());
+}
+
+function tokenizeCharacters(sentence: string): Token[] {
+    const tokens: Token[] = [];
+    let pendingPrefix = "";
+    // for...of walks code points, so characters outside the BMP stay in one piece.
+    for (const char of sentence) {
+        if (LETTER_OR_NUMBER.test(char)) {
+            tokens.push({ prefix: pendingPrefix, word: char, suffix: "" });
+            pendingPrefix = "";
+        } else if (!/\s/u.test(char)) {
+            // Punctuation sticks to the character before it (or to the first one when it opens the sentence).
+            if (tokens.length === 0) pendingPrefix += char;
+            else tokens[tokens.length - 1].suffix += char;
+        }
+    }
+    return tokens;
+}
+
+export function tokenize(sentence: string, languageCode?: string): Token[] {
+    if (usesCharacterTokens(languageCode)) return tokenizeCharacters(sentence);
     return sentence
         .split(/\s+/)
         .filter(Boolean)
@@ -55,12 +82,14 @@ export type PickOptions = {
     preferContentWords?: boolean;
     /** Never leave more than this many blanks next to each other, so the learner keeps some context. */
     maxConsecutive?: number;
+    /** Audio language: decides how the sentence is split into words. */
+    languageCode?: string;
 };
 
 /** Returns the sorted word indexes (into tokenize(sentence)) to blank out. */
 export function pickBlankIndexes(sentence: string, options: PickOptions): number[] {
-    const { ratio, seed = 0, preferContentWords = true, maxConsecutive = 2 } = options;
-    const tokens = tokenize(sentence);
+    const { ratio, seed = 0, preferContentWords = true, maxConsecutive = 2, languageCode } = options;
+    const tokens = tokenize(sentence, languageCode);
     // A token made only of punctuation (e.g. "—") has an empty word and can never be a blank.
     const eligibleCount = tokens.filter((token) => token.word).length;
     if (eligibleCount === 0) return [];

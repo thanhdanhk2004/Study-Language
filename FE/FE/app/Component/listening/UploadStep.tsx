@@ -3,7 +3,7 @@
 import { FileAudio, FolderOpen, Loader2, UploadCloud, X } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type ChangeEvent, type DragEvent, type KeyboardEvent } from "react";
 import { createPortal } from "react-dom";
-import { fillTemplate, formatTime, pickBlankIndexes, tokenize } from "../../../lib/listening/cloze";
+import { fillTemplate, formatTime, pickBlankIndexes, tokenize, usesCharacterTokens } from "../../../lib/listening/cloze";
 import {
     ACCEPTED_EXTENSIONS,
     MAX_DURATION_SEC,
@@ -16,14 +16,17 @@ import {
 } from "../../../lib/listening/service";
 import { useLanguage } from "../../Context/LanguageContext";
 
-const SAMPLE_SENTENCE = "The weather in Tokyo is usually warm during the summer months.";
+// Sample sentence for the blank-ratio preview, one per audio language.
+const SAMPLE_SENTENCES: Record<string, string> = {
+    en: "The weather in Tokyo is usually warm during the summer months.",
+    zh: "东京的夏天天气通常非常温暖，我们都很喜欢。",
+    ja: "東京の夏は天気がいつもとても暖かいので、私たちはみんな好きです。",
+};
 
 const AUDIO_LANGUAGES = [
     { code: "en", label: "English" },
-    { code: "fr", label: "Français" },
-    { code: "de", label: "Deutsch" },
-    { code: "es", label: "Español" },
-    { code: "vi", label: "Tiếng Việt" },
+    { code: "zh", label: "Chinese" },
+    { code: "ja", label: "Japanese" },
 ];
 
 type UploadStepProps = {
@@ -88,10 +91,11 @@ export default function UploadStep({ onAnalyzed }: UploadStepProps) {
     const acceptedTypes = ACCEPTED_EXTENSIONS.map((ext) => ext.toUpperCase()).join(", ");
 
     const preview = useMemo(() => {
-        const tokens = tokenize(SAMPLE_SENTENCE);
-        const blanks = new Set(pickBlankIndexes(SAMPLE_SENTENCE, { ratio, preferContentWords }));
+        const sample = SAMPLE_SENTENCES[languageCode] ?? SAMPLE_SENTENCES.en;
+        const tokens = tokenize(sample, languageCode);
+        const blanks = new Set(pickBlankIndexes(sample, { ratio, preferContentWords, languageCode }));
         return tokens.map((token, index) => ({ ...token, isBlank: blanks.has(index) }));
-    }, [ratio, preferContentWords]);
+    }, [ratio, preferContentWords, languageCode]);
 
     async function selectFile(candidate: File | undefined) {
         if (!candidate) return;
@@ -340,7 +344,8 @@ export default function UploadStep({ onAnalyzed }: UploadStepProps) {
                                 ) : (
                                     token.word
                                 )}
-                                {token.suffix}{" "}
+                                {token.suffix}
+                                {!usesCharacterTokens(languageCode) && " "}
                             </span>
                         ))}
                     </p>

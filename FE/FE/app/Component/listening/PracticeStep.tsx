@@ -2,7 +2,7 @@
 
 import { ArrowRight, Lightbulb, Pause, Play, RotateCcw, Trophy } from "lucide-react";
 import { useEffect, useMemo, useRef, useState, type KeyboardEvent } from "react";
-import { fillTemplate, formatTime, gradeAnswer, tokenize, type BlankResult } from "../../../lib/listening/cloze";
+import { fillTemplate, formatTime, gradeAnswer, tokenize, usesCharacterTokens, type BlankResult } from "../../../lib/listening/cloze";
 import { submitAttempt, type ListeningExercise } from "../../../lib/listening/service";
 import { useLanguage } from "../../Context/LanguageContext";
 import { useSegmentPlayer } from "./useSegmentPlayer";
@@ -43,7 +43,11 @@ export default function PracticeStep({ exercise, onRetry, onNew }: PracticeStepP
     const [speed, setSpeed] = useState(1);
 
     const sentence = rounds[Math.min(index, rounds.length - 1)];
-    const tokens = useMemo(() => tokenize(sentence?.text ?? ""), [sentence]);
+    const isCharacterLanguage = usesCharacterTokens(exercise.languageCode);
+    const tokens = useMemo(
+        () => tokenize(sentence?.text ?? "", exercise.languageCode),
+        [sentence, exercise.languageCode],
+    );
     const blanks = sentence?.blankIndexes ?? [];
     const score = Math.max(0, correctTotal - hintsUsed);
 
@@ -215,7 +219,11 @@ export default function PracticeStep({ exercise, onRetry, onNew }: PracticeStepP
                 </div>
             </div>
 
-            <p className="flex flex-wrap items-center gap-x-1.5 gap-y-3 py-2 text-xl text-gray-900 dark:text-slate-100">
+            <p
+                className={`flex flex-wrap items-center gap-y-3 py-2 text-xl text-gray-900 dark:text-slate-100 ${
+                    isCharacterLanguage ? "gap-x-0.5" : "gap-x-1.5"
+                }`}
+            >
                 {tokens.map((token, tokenIndex) => {
                     const pos = blanks.indexOf(tokenIndex);
                     if (pos === -1) {
@@ -252,7 +260,7 @@ export default function PracticeStep({ exercise, onRetry, onNew }: PracticeStepP
                                     });
                                 }}
                                 onKeyDown={(event) => handleInputKey(event, pos)}
-                                className={`h-9 w-28 rounded-md border px-2 text-center text-base outline-none focus:ring-2 focus:ring-indigo-500 ${
+                                className={`h-9 ${isCharacterLanguage ? "w-12" : "w-28"} rounded-md border px-2 text-center text-base outline-none focus:ring-2 focus:ring-indigo-500 ${
                                     result
                                         ? RESULT_STYLES[result]
                                         : "border-gray-300 bg-white text-gray-900 dark:border-slate-600 dark:bg-slate-800 dark:text-slate-100"

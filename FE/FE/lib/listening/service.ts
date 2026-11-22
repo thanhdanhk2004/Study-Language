@@ -94,7 +94,7 @@ export function readAudioDuration(file: File): Promise<number> {
 /** Re-picks blanks for every sentence. Used by "re-roll" on the review screen. */
 export function applyBlanks(
     sentences: ListeningSentence[],
-    options: { ratio: number; seed: number; preferContentWords: boolean },
+    options: { ratio: number; seed: number; preferContentWords: boolean; languageCode?: string },
 ): ListeningSentence[] {
     return sentences.map((sentence) => ({
         ...sentence,
@@ -102,6 +102,7 @@ export function applyBlanks(
             ratio: options.ratio,
             seed: options.seed + sentence.order,
             preferContentWords: options.preferContentWords,
+            languageCode: options.languageCode,
         }),
     }));
 }

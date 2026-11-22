@@ -39,7 +39,7 @@ namespace Listening.Application.Features.UpdateExercise
                         return Fail(ListeningErrors.SentenceInvalid);
 
                     // Tokenize lại theo chữ MỚI của câu: chỉ số lỗ và đáp án luôn khớp với đúng chữ được lưu.
-                    var tokens = ClozeGenerator.Tokenize(text);
+                    var tokens = ClozeGenerator.Tokenize(text, exercise.LanguageCode);
                     var indexes = item.BlankIndexes.Distinct().OrderBy(i => i).ToList();
                     if (indexes.Any(i => i < 0 || i >= tokens.Count || tokens[i].Word.Length == 0))
                         return Fail(ListeningErrors.BlankInvalid);

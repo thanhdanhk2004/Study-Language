@@ -2,7 +2,7 @@
 
 import { ArrowLeft, Check, Loader2, Pause, Pencil, Play, RefreshCw, X } from "lucide-react";
 import { useState } from "react";
-import { fillTemplate, formatTime, pickBlankIndexes, tokenize } from "../../../lib/listening/cloze";
+import { fillTemplate, formatTime, pickBlankIndexes, tokenize, usesCharacterTokens } from "../../../lib/listening/cloze";
 import {
     applyBlanks,
     listeningErrorMessage,
@@ -32,6 +32,7 @@ export default function ReviewStep({ exercise, preferContentWords, onChange, onB
     const [isSaving, setIsSaving] = useState(false);
     const [error, setError] = useState("");
 
+    const isCharacterLanguage = usesCharacterTokens(exercise.languageCode);
     const totalBlanks = exercise.sentences.reduce((sum, sentence) => sum + sentence.blankIndexes.length, 0);
 
     function updateSentence(id: number, patch: Partial<ListeningSentence>) {
@@ -59,6 +60,7 @@ export default function ReviewStep({ exercise, preferContentWords, onChange, onB
                 ratio: exercise.blankRatio,
                 seed: nextSeed,
                 preferContentWords,
+                languageCode: exercise.languageCode,
             }),
         });
     }
@@ -80,6 +82,7 @@ export default function ReviewStep({ exercise, preferContentWords, onChange, onB
                     ratio: exercise.blankRatio,
                     seed: seed + sentence.order,
                     preferContentWords,
+                    languageCode: exercise.languageCode,
                 }),
             });
         }
@@ -125,7 +128,7 @@ export default function ReviewStep({ exercise, preferContentWords, onChange, onB
                 {exercise.sentences.map((sentence) => {
                     const isPlaying = player.playingKey === sentence.id;
                     const isEditing = editingId === sentence.id;
-                    const tokens = tokenize(sentence.text);
+                    const tokens = tokenize(sentence.text, exercise.languageCode);
 
                     return (
                         <li key={sentence.id} className="flex items-start gap-3 py-3">
@@ -180,7 +183,8 @@ export default function ReviewStep({ exercise, preferContentWords, onChange, onB
                                                     >
                                                         {token.word}
                                                     </button>
-                                                    {token.suffix}{" "}
+                                                    {token.suffix}
+                                                    {!isCharacterLanguage && " "}
                                                 </span>
                                             );
                                         })}
