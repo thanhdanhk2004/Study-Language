@@ -323,8 +323,6 @@ type TranslationValue = {
         ratioHard: string;
         previewLabel: string;
         preferContent: string;
-        reviewFirst: string;
-        reviewFirstHint: string;
         analyze: string;
         analyzing: string;
         analyzingTitle: string;
@@ -374,6 +372,26 @@ type TranslationValue = {
         historyNeverDone: string;
         historyLastScore: string;
         historyQuestions: string;
+        addWordTitle: string;
+        addWordFront: string;
+        addWordMeaning: string;
+        addWordMeaningPlaceholder: string;
+        addWordExample: string;
+        addWordSets: string;
+        addWordSearch: string;
+        addWordNoSets: string;
+        addWordCards: string;
+        addWordNewSet: string;
+        addWordNewSetName: string;
+        addWordLanguage: string;
+        addWordSubmit: string;
+        addWordCancel: string;
+        addWordMeaningRequired: string;
+        addWordSetRequired: string;
+        addWordSaved: string;
+        addWordDuplicate: string;
+        addWordLoadError: string;
+        addWordSaveError: string;
     };
     writing: {
         title: string;
@@ -745,7 +763,7 @@ const translations: Record<Language, TranslationValue> = {
             subtitle: "Tải lên một đoạn audio, hệ thống sẽ đục lỗ các từ để bạn nghe và điền lại.",
             demoBanner: "Chế độ demo: backend chưa sẵn sàng nên transcript là văn bản mẫu, không phải nội dung audio thật.",
             stepUpload: "Tải audio",
-            stepReview: "Kiểm tra đục lỗ",
+            stepReview: "Xem lại",
             stepPractice: "Làm bài",
             dropTitle: "Kéo thả file audio vào đây",
             dropHint: "{types} · tối đa {minutes} phút · {mb} MB",
@@ -760,8 +778,6 @@ const translations: Record<Language, TranslationValue> = {
             ratioHard: "Khó",
             previewLabel: "Xem trước một câu mẫu",
             preferContent: "Ưu tiên đục danh từ, động từ, tính từ (bỏ qua a, the, of...)",
-            reviewFirst: "Xem lại và chỉnh sửa trước khi làm bài",
-            reviewFirstHint: "Bạn sẽ thấy toàn bộ văn bản của audio, nên chỉ bật khi cần sửa lỗi nhận dạng.",
             analyze: "Phân tích audio",
             analyzing: "Đang phân tích...",
             analyzingTitle: "Đang phân tích audio",
@@ -811,6 +827,26 @@ const translations: Record<Language, TranslationValue> = {
             historyNeverDone: "Chưa làm bài này",
             historyLastScore: "Lần gần nhất: {score}/{total} ({count} lần làm)",
             historyQuestions: "{count} câu",
+            addWordTitle: "Thêm vào bộ thẻ",
+            addWordFront: "Từ (mặt trước)",
+            addWordMeaning: "Nghĩa (mặt sau)",
+            addWordMeaningPlaceholder: "Nhập nghĩa của từ, ví dụ: tốt, giỏi",
+            addWordExample: "Câu ví dụ",
+            addWordSets: "Bộ thẻ",
+            addWordSearch: "Tìm bộ thẻ",
+            addWordNoSets: "Chưa có bộ thẻ nào.",
+            addWordCards: "{count} thẻ",
+            addWordNewSet: "Tạo bộ thẻ mới",
+            addWordNewSetName: "Tên bộ thẻ mới",
+            addWordLanguage: "Ngôn ngữ",
+            addWordSubmit: "Thêm thẻ",
+            addWordCancel: "Hủy",
+            addWordMeaningRequired: "Nhập nghĩa của từ trước khi thêm.",
+            addWordSetRequired: "Chọn ít nhất một bộ thẻ hoặc tạo bộ mới.",
+            addWordSaved: "Đã thêm \"{word}\" vào {sets}",
+            addWordDuplicate: "\"{word}\" đã có trong {sets}.",
+            addWordLoadError: "Không tải được danh sách bộ thẻ.",
+            addWordSaveError: "Không thêm được thẻ.",
         },
         writing: {
             title: "Luyện viết",
@@ -1187,7 +1223,7 @@ const translations: Record<Language, TranslationValue> = {
             subtitle: "Upload an audio clip and the app blanks out some words for you to listen to and fill in.",
             demoBanner: "Demo mode: the backend is not ready, so the transcript is sample text, not your real audio.",
             stepUpload: "Upload audio",
-            stepReview: "Check blanks",
+            stepReview: "Review",
             stepPractice: "Practice",
             dropTitle: "Drag and drop an audio file here",
             dropHint: "{types} · up to {minutes} min · {mb} MB",
@@ -1202,8 +1238,6 @@ const translations: Record<Language, TranslationValue> = {
             ratioHard: "Hard",
             previewLabel: "Preview on a sample sentence",
             preferContent: "Prefer nouns, verbs and adjectives (skip a, the, of...)",
-            reviewFirst: "Review and edit before practicing",
-            reviewFirstHint: "You will see the full transcript, so turn this on only when you need to fix recognition errors.",
             analyze: "Analyze audio",
             analyzing: "Analyzing...",
             analyzingTitle: "Analyzing your audio",
@@ -1253,6 +1287,26 @@ const translations: Record<Language, TranslationValue> = {
             historyNeverDone: "Not practised yet",
             historyLastScore: "Latest: {score}/{total} ({count} attempts)",
             historyQuestions: "{count} sentences",
+            addWordTitle: "Add to flashcard set",
+            addWordFront: "Word (front)",
+            addWordMeaning: "Meaning (back)",
+            addWordMeaningPlaceholder: "Enter the meaning, e.g. good, skilled",
+            addWordExample: "Example sentence",
+            addWordSets: "Flashcard sets",
+            addWordSearch: "Search sets",
+            addWordNoSets: "No sets yet.",
+            addWordCards: "{count} cards",
+            addWordNewSet: "Create new set",
+            addWordNewSetName: "New set name",
+            addWordLanguage: "Language",
+            addWordSubmit: "Add card",
+            addWordCancel: "Cancel",
+            addWordMeaningRequired: "Enter the meaning before adding.",
+            addWordSetRequired: "Pick at least one set or create a new one.",
+            addWordSaved: "Added \"{word}\" to {sets}",
+            addWordDuplicate: "\"{word}\" is already in {sets}.",
+            addWordLoadError: "Couldn't load your flashcard sets.",
+            addWordSaveError: "Couldn't add the card.",
         },
         writing: {
             title: "Writing practice",

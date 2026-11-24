@@ -17,11 +17,13 @@ const RESULT_STYLES: Record<BlankResult, string> = {
 
 type PracticeStepProps = {
     exercise: ListeningExercise;
+    /** Called once when the learner reaches the result screen (unlocks the review step for a new exercise). */
+    onFinished: () => void;
     onRetry: () => void;
     onNew: () => void;
 };
 
-export default function PracticeStep({ exercise, onRetry, onNew }: PracticeStepProps) {
+export default function PracticeStep({ exercise, onFinished, onRetry, onNew }: PracticeStepProps) {
     const { t } = useLanguage();
     const text = t.listening;
     const player = useSegmentPlayer(exercise.audioUrl);
@@ -87,6 +89,7 @@ export default function PracticeStep({ exercise, onRetry, onNew }: PracticeStepP
         player.stop();
         if (index >= rounds.length - 1) {
             setFinished(true);
+            onFinished();
             // Saving the attempt is best-effort: a failure must not take the result screen away from the learner.
             void submitAttempt(exercise.id, score, totalBlanks).catch(() => undefined);
             return;

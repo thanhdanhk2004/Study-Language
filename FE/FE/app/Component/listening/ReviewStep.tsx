@@ -1,7 +1,7 @@
 "use client";
 
 import { ArrowLeft, Check, Loader2, Pause, Pencil, Play, RefreshCw, X } from "lucide-react";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import { fillTemplate, formatTime, pickBlankIndexes, tokenize, usesCharacterTokens } from "../../../lib/listening/cloze";
 import {
     applyBlanks,
@@ -11,19 +11,21 @@ import {
     type ListeningSentence,
 } from "../../../lib/listening/service";
 import { useLanguage } from "../../Context/LanguageContext";
+import AddWordDialog from "./AddWordDialog";
 import { useSegmentPlayer } from "./useSegmentPlayer";
 
 type ReviewStepProps = {
     exercise: ListeningExercise;
     preferContentWords: boolean;
-    onChange: (exercise: ListeningExercise) => void;
     onBack: () => void;
-    onStart: () => void;
+    onStart: (exercise: ListeningExercise) => void;
 };
 
-export default function ReviewStep({ exercise, preferContentWords, onChange, onBack, onStart }: ReviewStepProps) {
+export default function ReviewStep({ exercise: initialExercise, preferContentWords, onBack, onStart }: ReviewStepProps) {
     const { t } = useLanguage();
     const text = t.listening;
+    // Local draft: edits only reach the parent (and the practice step) once they are saved.
+    const [exercise, setExercise] = useState(initialExercise);
     const player = useSegmentPlayer(exercise.audioUrl);
 
     const [seed, setSeed] = useState(0);
@@ -31,12 +33,22 @@ export default function ReviewStep({ exercise, preferContentWords, onChange, onB
     const [draft, setDraft] = useState("");
     const [isSaving, setIsSaving] = useState(false);
     const [error, setError] = useState("");
+    // Right-click on a word opens the "add to flashcard set" dialog; saved words get an underline.
+    const [addTarget, setAddTarget] = useState<{ key: string; word: string; example: string } | null>(null);
+    const [savedKeys, setSavedKeys] = useState<Set<string>>(new Set());
+    const [notice, setNotice] = useState("");
+
+    useEffect(() => {
+        if (!notice) return;
+        const timer = setTimeout(() => setNotice(""), 4000);
+        return () => clearTimeout(timer);
+    }, [notice]);
 
     const isCharacterLanguage = usesCharacterTokens(exercise.languageCode);
     const totalBlanks = exercise.sentences.reduce((sum, sentence) => sum + sentence.blankIndexes.length, 0);
 
     function updateSentence(id: number, patch: Partial<ListeningSentence>) {
-        onChange({
+        setExercise({
             ...exercise,
             sentences: exercise.sentences.map((sentence) => (sentence.id === id ? { ...sentence, ...patch } : sentence)),
         });
@@ -54,7 +66,7 @@ export default function ReviewStep({ exercise, preferContentWords, onChange, onB
         const nextSeed = seed + 1;
         setSeed(nextSeed);
         setError("");
-        onChange({
+        setExercise({
             ...exercise,
             sentences: applyBlanks(exercise.sentences, {
                 ratio: exercise.blankRatio,
@@ -98,7 +110,7 @@ export default function ReviewStep({ exercise, preferContentWords, onChange, onB
         setIsSaving(true);
         try {
             await saveExercise(exercise);
-            onStart();
+            onStart(exercise);
         } catch (err) {
             setError(`${text.saveError} ${listeningErrorMessage(err)}`);
             setIsSaving(false);
@@ -175,11 +187,19 @@ export default function ReviewStep({ exercise, preferContentWords, onChange, onB
                                                         type="button"
                                                         aria-pressed={isBlank}
                                                         onClick={() => toggleBlank(sentence, index)}
+                                                        onContextMenu={(event) => {
+                                                            event.preventDefault();
+                                                            setAddTarget({
+                                                                key: `${sentence.id}:${index}`,
+                                                                word: token.word,
+                                                                example: sentence.text,
+                                                            });
+                                                        }}
                                                         className={`rounded-md border px-1.5 py-0.5 transition-colors ${
                                                             isBlank
                                                                 ? "border-indigo-300 bg-indigo-100 text-indigo-800 dark:border-indigo-700 dark:bg-indigo-950 dark:text-indigo-200"
                                                                 : "border-transparent hover:bg-gray-100 dark:hover:bg-slate-800"
-                                                        }`}
+                                                        } ${savedKeys.has(`${sentence.id}:${index}`) ? "border-b-2 border-b-emerald-500" : ""}`}
                                                     >
                                                         {token.word}
                                                     </button>
@@ -217,6 +237,15 @@ export default function ReviewStep({ exercise, preferContentWords, onChange, onB
                 })}
             </ul>
 
+            {notice && (
+                <div
+                    role="status"
+                    className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300"
+                >
+                    {notice}
+                </div>
+            )}
+
             {error && (
                 <div
                     role="alert"
@@ -244,6 +273,20 @@ export default function ReviewStep({ exercise, preferContentWords, onChange, onB
                     {text.startPractice}
                 </button>
             </div>
+
+            {addTarget && (
+                <AddWordDialog
+                    word={addTarget.word}
+                    example={addTarget.example}
+                    languageCode={exercise.languageCode}
+                    onClose={() => setAddTarget(null)}
+                    onAdded={(addedSets) => {
+                        setSavedKeys((current) => new Set(current).add(addTarget.key));
+                        setNotice(fillTemplate(text.addWordSaved, { word: addTarget.word, sets: addedSets.join(", ") }));
+                        setAddTarget(null);
+                    }}
+                />
+            )}
         </div>
     );
 }
