@@ -6,8 +6,13 @@ import { createPortal } from "react-dom";
 import { fillTemplate } from "../../../lib/listening/cloze";
 import {
     addWordToSets,
+    CARD_LIMITS,
     fetchFlashcardLanguages,
     fetchFlashcardSets,
+    validateAddWordInput,
+    type AddWordInput,
+    type CardField,
+    type CardValidationErrors,
     type FlashcardLanguage,
     type FlashcardSetOption,
 } from "../../../lib/listening/flashcardQuickAdd";
@@ -44,7 +49,7 @@ export default function AddWordDialog({ word: initialWord, example: initialExamp
     const [creating, setCreating] = useState(false);
     const [newName, setNewName] = useState("");
     const [newLanguageId, setNewLanguageId] = useState<number | null>(null);
-    const [errors, setErrors] = useState<{ meaning?: string; sets?: string }>({});
+    const [errors, setErrors] = useState<CardValidationErrors>({});
     const [message, setMessage] = useState("");
     const [isSaving, setIsSaving] = useState(false);
 
@@ -81,27 +86,63 @@ export default function AddWordDialog({ word: initialWord, example: initialExamp
 
     function toggleSet(id: number) {
         setSelected((current) => (current.includes(id) ? current.filter((value) => value !== id) : [...current, id]));
-        setErrors((current) => ({ ...current, sets: undefined }));
+        clearError("sets");
+    }
+
+    // Editing a field clears its own error.
+    function clearError(field: CardField) {
+        setErrors((current) => (current[field] ? { ...current, [field]: undefined } : current));
+    }
+
+    function errorText(field: CardField): string | undefined {
+        const error = errors[field];
+        if (!error) return undefined;
+        switch (error.code) {
+            case "tooLong":
+                return fillTemplate(text.addWordTooLong, { max: error.max });
+            case "noLetters":
+                return text.addWordNoLetters;
+            case "nameTaken":
+                return text.addWordSetNameTaken;
+            case "required":
+                return {
+                    word: text.addWordWordRequired,
+                    meaning: text.addWordMeaningRequired,
+                    example: undefined,
+                    sets: text.addWordSetRequired,
+                    newSetName: text.addWordSetNameRequired,
+                    newSetLanguage: text.addWordLanguageRequired,
+                }[field];
+        }
+    }
+
+    function fieldError(field: CardField) {
+        const message = errorText(field);
+        if (!message) return null;
+        return (
+            <span role="alert" className="mt-1 block text-xs text-red-600 dark:text-red-400">
+                {message}
+            </span>
+        );
     }
 
     async function handleSubmit() {
-        const nextErrors: { meaning?: string; sets?: string } = {};
-        if (!meaning.trim()) nextErrors.meaning = text.addWordMeaningRequired;
-        const newSetLanguageId = creating && newName.trim() !== "" ? newLanguageId : null;
-        if (selected.length === 0 && newSetLanguageId === null) nextErrors.sets = text.addWordSetRequired;
+        if (isSaving) return; // block double submit
+        const input: AddWordInput = {
+            word,
+            meaning,
+            example,
+            sets: (sets ?? []).filter((set) => selected.includes(set.id)),
+            newSet: creating ? { name: newName, languageId: newLanguageId ?? 0 } : undefined,
+        };
+        const nextErrors = validateAddWordInput(input, sets ?? [], languages.map((item) => item.id));
         setErrors(nextErrors);
-        if (nextErrors.meaning || nextErrors.sets || !word.trim()) return;
+        if (Object.keys(nextErrors).length > 0) return;
 
         setIsSaving(true);
         setMessage("");
         try {
-            const result = await addWordToSets({
-                word: word.trim(),
-                meaning: meaning.trim(),
-                example: example.trim(),
-                sets: (sets ?? []).filter((set) => selected.includes(set.id)),
-                newSet: newSetLanguageId === null ? undefined : { name: newName.trim(), languageId: newSetLanguageId },
-            });
+            const result = await addWordToSets(input);
             if (result.added.length === 0) {
                 setMessage(fillTemplate(text.addWordDuplicate, { word: word.trim(), sets: result.skipped.join(", ") }));
                 setIsSaving(false);
@@ -116,6 +157,7 @@ export default function AddWordDialog({ word: initialWord, example: initialExamp
 
     const fieldClass =
         "w-full rounded-lg border border-gray-300 bg-white px-3 py-2 text-sm text-gray-900 dark:border-slate-700 dark:bg-slate-800 dark:text-slate-100";
+    const invalidClass = "border-red-500 dark:border-red-500";
 
     return createPortal(
         <div className="fixed inset-0 z-50 flex items-center justify-center bg-black/45 p-4" onMouseDown={() => !isSaving && onClose()}>
@@ -141,7 +183,17 @@ export default function AddWordDialog({ word: initialWord, example: initialExamp
 
                 <label className="block text-xs text-gray-500 dark:text-slate-400">
                     {text.addWordFront}
-                    <input value={word} onChange={(event) => setWord(event.target.value)} className={`${fieldClass} mt-1`} />
+                    <input
+                        value={word}
+                        maxLength={CARD_LIMITS.word}
+                        aria-invalid={!!errors.word}
+                        onChange={(event) => {
+                            setWord(event.target.value);
+                            clearError("word");
+                        }}
+                        className={`${fieldClass} mt-1 ${errors.word ? invalidClass : ""}`}
+                    />
+                    {fieldError("word")}
                 </label>
 
                 <label className="block text-xs text-gray-500 dark:text-slate-400">
@@ -151,22 +203,31 @@ export default function AddWordDialog({ word: initialWord, example: initialExamp
                         value={meaning}
                         rows={2}
                         placeholder={text.addWordMeaningPlaceholder}
+                        maxLength={CARD_LIMITS.meaning}
+                        aria-invalid={!!errors.meaning}
                         onChange={(event) => {
                             setMeaning(event.target.value);
-                            setErrors((current) => ({ ...current, meaning: undefined }));
+                            clearError("meaning");
                         }}
-                        className={`${fieldClass} mt-1 ${errors.meaning ? "border-red-500 dark:border-red-500" : ""}`}
+                        className={`${fieldClass} mt-1 ${errors.meaning ? invalidClass : ""}`}
                     />
-                    {errors.meaning && (
-                        <span role="alert" className="mt-1 block text-red-600 dark:text-red-400">
-                            {errors.meaning}
-                        </span>
-                    )}
+                    {fieldError("meaning")}
                 </label>
 
                 <label className="block text-xs text-gray-500 dark:text-slate-400">
                     {text.addWordExample}
-                    <textarea value={example} rows={2} onChange={(event) => setExample(event.target.value)} className={`${fieldClass} mt-1`} />
+                    <textarea
+                        value={example}
+                        rows={2}
+                        maxLength={CARD_LIMITS.example}
+                        aria-invalid={!!errors.example}
+                        onChange={(event) => {
+                            setExample(event.target.value);
+                            clearError("example");
+                        }}
+                        className={`${fieldClass} mt-1 ${errors.example ? invalidClass : ""}`}
+                    />
+                    {fieldError("example")}
                 </label>
 
                 <div className="border-t border-gray-200 pt-3 dark:border-slate-800">
@@ -206,28 +267,44 @@ export default function AddWordDialog({ word: initialWord, example: initialExamp
                         <div className="mt-2 space-y-2 rounded-lg bg-gray-50 p-3 dark:bg-slate-800">
                             <input
                                 value={newName}
-                                onChange={(event) => setNewName(event.target.value)}
+                                maxLength={CARD_LIMITS.setName}
+                                aria-invalid={!!errors.newSetName}
+                                onChange={(event) => {
+                                    setNewName(event.target.value);
+                                    clearError("newSetName");
+                                }}
                                 placeholder={text.addWordNewSetName}
                                 aria-label={text.addWordNewSetName}
-                                className={fieldClass}
+                                className={`${fieldClass} ${errors.newSetName ? invalidClass : ""}`}
                             />
+                            {fieldError("newSetName")}
                             <select
                                 value={newLanguageId ?? ""}
-                                onChange={(event) => setNewLanguageId(Number(event.target.value))}
+                                aria-invalid={!!errors.newSetLanguage}
+                                onChange={(event) => {
+                                    setNewLanguageId(Number(event.target.value));
+                                    clearError("newSetLanguage");
+                                }}
                                 aria-label={text.addWordLanguage}
-                                className={fieldClass}
+                                className={`${fieldClass} ${errors.newSetLanguage ? invalidClass : ""}`}
                             >
+                                <option value="" disabled>
+                                    {text.addWordLanguage}
+                                </option>
                                 {languages.map((item) => (
                                     <option key={item.id} value={item.id}>
                                         {item.name}
                                     </option>
                                 ))}
                             </select>
+                            {fieldError("newSetLanguage")}
                             <button
                                 type="button"
                                 onClick={() => {
                                     setCreating(false);
                                     setNewName("");
+                                    clearError("newSetName");
+                                    clearError("newSetLanguage");
                                 }}
                                 className="text-xs text-gray-500 hover:underline dark:text-slate-400"
                             >
@@ -243,11 +320,7 @@ export default function AddWordDialog({ word: initialWord, example: initialExamp
                             <Plus size={14} /> {text.addWordNewSet}
                         </button>
                     )}
-                    {errors.sets && (
-                        <p role="alert" className="mt-1 text-xs text-red-600 dark:text-red-400">
-                            {errors.sets}
-                        </p>
-                    )}
+                    {fieldError("sets")}
                 </div>
 
                 {message && (

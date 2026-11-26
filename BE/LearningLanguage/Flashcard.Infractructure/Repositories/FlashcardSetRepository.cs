@@ -1,5 +1,4 @@
 ﻿using Flashcard.Domain.Entities;
-using Flashcard.Domain.Enums;
 using Flashcard.Domain.IRepositories;
 using LanguageLearning.Persistence.Persistence;
 using Microsoft.EntityFrameworkCore;
@@ -9,7 +8,7 @@ namespace Flashcard.Infractructure.Repositories
     public class FlashcardSetRepository : IFlashcardsetRepository
     {
         private readonly AppDbContext _context;
-       
+
         public FlashcardSetRepository(AppDbContext context)
         {
             _context = context;
@@ -85,6 +84,17 @@ namespace Flashcard.Infractructure.Repositories
                 .Select(f => f.LanguageID)
                 .Distinct()
                 .ToListAsync();
+        }
+
+        public async Task<Dictionary<int, int>> CountFlashcardsBySetAsync(IReadOnlyCollection<int> flashcardSetIds)
+        {
+            if (flashcardSetIds.Count == 0)
+                return new Dictionary<int, int>();
+            return await _context.Flashcards
+                .Where(f => flashcardSetIds.Contains(f.FlashcardSetId))
+                .GroupBy(f => f.FlashcardSetId)
+                .Select(g => new { SetId = g.Key, Count = g.Count() })
+                .ToDictionaryAsync(x => x.SetId, x => x.Count);
         }
 
         public async Task<int> CreateMergedFlashcardSetAsync(FlashcardSet newSet, IReadOnlyList<int> sourceSetIds)

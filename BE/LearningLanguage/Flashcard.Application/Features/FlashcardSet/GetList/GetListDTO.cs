@@ -6,5 +6,6 @@
         public string FlashcardSetName { get; set; }
         public string FlashcardSetDescription { get; set; }
         public string FlashcardSetStatus { get; set; }
+        public int CardsCount { get; set; }
     }
 }

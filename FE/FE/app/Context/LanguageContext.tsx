@@ -392,6 +392,12 @@ type TranslationValue = {
         addWordDuplicate: string;
         addWordLoadError: string;
         addWordSaveError: string;
+        addWordWordRequired: string;
+        addWordNoLetters: string;
+        addWordTooLong: string;
+        addWordSetNameRequired: string;
+        addWordSetNameTaken: string;
+        addWordLanguageRequired: string;
     };
     writing: {
         title: string;
@@ -847,6 +853,12 @@ const translations: Record<Language, TranslationValue> = {
             addWordDuplicate: "\"{word}\" đã có trong {sets}.",
             addWordLoadError: "Không tải được danh sách bộ thẻ.",
             addWordSaveError: "Không thêm được thẻ.",
+            addWordWordRequired: "Nhập từ cần lưu.",
+            addWordNoLetters: "Từ phải có ít nhất một chữ cái hoặc chữ số.",
+            addWordTooLong: "Tối đa {max} ký tự.",
+            addWordSetNameRequired: "Nhập tên bộ thẻ mới.",
+            addWordSetNameTaken: "Bạn đã có bộ thẻ tên này. Hãy chọn nó trong danh sách.",
+            addWordLanguageRequired: "Chọn ngôn ngữ cho bộ mới.",
         },
         writing: {
             title: "Luyện viết",
@@ -1307,6 +1319,12 @@ const translations: Record<Language, TranslationValue> = {
             addWordDuplicate: "\"{word}\" is already in {sets}.",
             addWordLoadError: "Couldn't load your flashcard sets.",
             addWordSaveError: "Couldn't add the card.",
+            addWordWordRequired: "Enter the word.",
+            addWordNoLetters: "The word needs at least one letter or number.",
+            addWordTooLong: "Up to {max} characters.",
+            addWordSetNameRequired: "Enter a name for the new set.",
+            addWordSetNameTaken: "You already have a set with this name. Pick it from the list.",
+            addWordLanguageRequired: "Pick a language for the new set.",
         },
         writing: {
             title: "Writing practice",

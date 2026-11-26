@@ -1,6 +1,6 @@
 "use client";
 
-import { ArrowLeft, Check, Loader2, Pause, Pencil, Play, RefreshCw, X } from "lucide-react";
+import { ArrowLeft, Check, Loader2, Pause, Pencil, Play, Plus, RefreshCw, X } from "lucide-react";
 import { useEffect, useState } from "react";
 import { fillTemplate, formatTime, pickBlankIndexes, tokenize, usesCharacterTokens } from "../../../lib/listening/cloze";
 import {
@@ -177,32 +177,41 @@ export default function ReviewStep({ exercise: initialExercise, preferContentWor
                                         </div>
                                     </div>
                                 ) : (
-                                    <p className="leading-9 text-gray-900 dark:text-slate-100">
+                                    <p className="leading-10 text-gray-900 dark:text-slate-100">
                                         {tokens.map((token, index) => {
                                             const isBlank = sentence.blankIndexes.includes(index);
+                                            const key = `${sentence.id}:${index}`;
+                                            const isSaved = savedKeys.has(key);
                                             return (
                                                 <span key={index}>
                                                     {token.prefix}
-                                                    <button
-                                                        type="button"
-                                                        aria-pressed={isBlank}
-                                                        onClick={() => toggleBlank(sentence, index)}
-                                                        onContextMenu={(event) => {
-                                                            event.preventDefault();
-                                                            setAddTarget({
-                                                                key: `${sentence.id}:${index}`,
-                                                                word: token.word,
-                                                                example: sentence.text,
-                                                            });
-                                                        }}
-                                                        className={`rounded-md border px-1.5 py-0.5 transition-colors ${
-                                                            isBlank
-                                                                ? "border-indigo-300 bg-indigo-100 text-indigo-800 dark:border-indigo-700 dark:bg-indigo-950 dark:text-indigo-200"
-                                                                : "border-transparent hover:bg-gray-100 dark:hover:bg-slate-800"
-                                                        } ${savedKeys.has(`${sentence.id}:${index}`) ? "border-b-2 border-b-emerald-500" : ""}`}
-                                                    >
-                                                        {token.word}
-                                                    </button>
+                                                    {/* group: hovering the word reveals its plus button */}
+                                                    <span className="group relative inline-block">
+                                                        <button
+                                                            type="button"
+                                                            aria-pressed={isBlank}
+                                                            onClick={() => toggleBlank(sentence, index)}
+                                                            className={`rounded-md border px-1.5 py-0.5 transition-colors ${isBlank
+                                                                    ? "border-indigo-300 bg-indigo-100 text-indigo-800 dark:border-indigo-700 dark:bg-indigo-950 dark:text-indigo-200"
+                                                                    : "border-transparent hover:bg-gray-100 dark:hover:bg-slate-800"
+                                                                } ${isSaved ? "border-b-2 border-b-emerald-500" : ""}`}
+                                                        >
+                                                            {token.word}
+                                                        </button>
+                                                        {/* Mouse devices: shown on hover or keyboard focus. Touch devices (no hover): always shown.
+                                                            Saved words: always show a check. */}
+                                                        <button
+                                                            type="button"
+                                                            aria-label={`${text.addWordTitle}: ${token.word}`}
+                                                            onClick={() => setAddTarget({ key, word: token.word, example: sentence.text })}
+                                                            className={`absolute -right-2 -top-2.5 z-10 flex h-[18px] w-[18px] items-center justify-center rounded-full border bg-white transition-opacity dark:bg-slate-900 ${isSaved
+                                                                    ? "border-emerald-400 text-emerald-600 opacity-100 dark:text-emerald-400"
+                                                                    : "border-gray-300 text-gray-500 opacity-0 hover:border-indigo-500 hover:bg-indigo-600 hover:text-white focus-visible:opacity-100 group-hover:opacity-100 dark:border-slate-600 dark:text-slate-400 [@media(hover:none)]:opacity-100"
+                                                                }`}
+                                                        >
+                                                            {isSaved ? <Check size={11} /> : <Plus size={11} />}
+                                                        </button>
+                                                    </span>
                                                     {token.suffix}
                                                     {!isCharacterLanguage && " "}
                                                 </span>
@@ -222,14 +231,7 @@ export default function ReviewStep({ exercise: initialExercise, preferContentWor
                                     >
                                         {isPlaying ? <Pause size={16} /> : <Play size={16} />}
                                     </button>
-                                    <button
-                                        type="button"
-                                        aria-label={text.editSentence}
-                                        onClick={() => startEditing(sentence)}
-                                        className="rounded-lg border border-gray-300 p-2 text-gray-700 hover:bg-gray-50 dark:border-slate-700 dark:text-slate-200 dark:hover:bg-slate-800"
-                                    >
-                                        <Pencil size={16} />
-                                    </button>
+
                                 </div>
                             )}
                         </li>

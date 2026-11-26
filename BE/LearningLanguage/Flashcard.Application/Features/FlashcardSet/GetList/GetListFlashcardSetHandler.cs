@@ -25,12 +25,16 @@ namespace Flashcard.Application.Features.FlashcardSet.GetList
                 if (totalFlashcards > 0)
                 {
                     result.TotalFlashcards = totalFlashcards;
+                    // One GROUP BY query for the whole page instead of one count per set.
+                    var counts = await _flashcardSetRepository.CountFlashcardsBySetAsync(
+                        flashcardSets.Select(f => f.FlashcardSetId).ToList());
                     result.FlashcardSets = flashcardSets.Select(f => new GetListDTO
                     {
                         FlashcardSetId = f.FlashcardSetId,
                         FlashcardSetName = f.FlashcardSetName,
                         FlashcardSetDescription = f.FlashcardSetDescription,
-                        FlashcardSetStatus = f.StatusFlashcard == 0 ? "Draft" : "Published"
+                        FlashcardSetStatus = f.StatusFlashcard == 0 ? "Draft" : "Published",
+                        CardsCount = counts.GetValueOrDefault(f.FlashcardSetId)
                     }).ToList();
                 }
 
