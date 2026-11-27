@@ -38,6 +38,7 @@ namespace LanguageLearning.Persistence.Persistence
         public virtual DbSet<Listening.Domain.Enitites.ListeningBlank> ListeningBlanks { get; set; }
         public virtual DbSet<Listening.Domain.Enitites.ListeningAttempt> ListeningAttempts { get; set; }
         public virtual DbSet<Listening.Domain.Enitites.ListeningUsage> ListeningUsages { get; set; }
+        public virtual DbSet<Writing.Domain.Entities.Writing> Writings { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfiguration(new UserConfiguration());
@@ -65,6 +66,7 @@ namespace LanguageLearning.Persistence.Persistence
             modelBuilder.ApplyConfiguration(new ListeningBlankConfiguration());
             modelBuilder.ApplyConfiguration(new ListeningAttemptConfiguration());
             modelBuilder.ApplyConfiguration(new ListeningUsageConfiguration());
+            modelBuilder.ApplyConfiguration(new WritingConfiguration());
         }
 
     }
