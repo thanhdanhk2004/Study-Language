@@ -6,4 +6,10 @@
     <Nullable>enable</Nullable>
   </PropertyGroup>
 
+  <ItemGroup>
+    <ProjectReference Include="..\LanguageLearning.Persistence\LanguageLearning.Persistence.csproj" />
+    <ProjectReference Include="..\Writing.Application\Writing.Application.csproj" />
+    <ProjectReference Include="..\Writing.Domain\Writing.Domain.csproj" />
+  </ItemGroup>
+
 </Project>

@@ -4,7 +4,8 @@ using System.Text;
 
 namespace Writing.Infratructure.Repository
 {
-    internal interface WritingRepository
+    public interface WritingRepository
     {
+
     }
 }

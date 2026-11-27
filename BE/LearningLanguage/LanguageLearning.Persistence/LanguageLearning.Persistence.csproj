@@ -29,6 +29,7 @@
     <ProjectReference Include="..\SharedKernel\SharedKernel.csproj" />
     <ProjectReference Include="..\Speaking.Domain\Speaking.Domain.csproj" />
     <ProjectReference Include="..\User.Domain\User.Domain.csproj" />
+    <ProjectReference Include="..\Writing.Domain\Writing.Domain.csproj" />
 	  <PackageReference Include="System.Security.Cryptography.Xml" Version="10.0.6" />
   </ItemGroup>
 

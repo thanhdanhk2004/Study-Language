@@ -31,6 +31,11 @@
     <Project Path="User.Domain/User.Domain.csproj" Id="8fa83f98-c147-484f-a605-b929f798b89d" />
     <Project Path="User.Infractructure/User.Infractructure.csproj" Id="7655b988-59a1-4ee3-8888-16ad0e9c6cf4" />
   </Folder>
+  <Folder Name="/Modules/Writing/">
+    <Project Path="Writing.Application/Writing.Application.csproj" />
+    <Project Path="Writing.Domain/Writing.Domain.csproj" />
+    <Project Path="Writing.Infratructure/Writing.Infratructure.csproj" />
+  </Folder>
   <Project Path="LanguageLearning.Api/LanguageLearning.Api.csproj" Id="fd2702f6-7a2d-4345-94cc-e116f51514b8" />
   <Project Path="LanguageLearning.Persistence/LanguageLearning.Persistence.csproj" Id="5a74ab25-a9e2-4fee-9681-a3ba4aa4ef15" />
   <Project Path="SharedKernel/SharedKernel.csproj" Id="9bf9d4d3-6520-4218-a572-bf1aa8f24810" />
