@@ -876,6 +876,38 @@ namespace LanguageLearning.Persistence.Migrations
                     b.ToTable("Users", (string)null);
                 });
 
+            modelBuilder.Entity("Writing.Domain.Entities.Writing", b =>
+                {
+                    b.Property<int>("WritingId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("WritingId"));
+
+                    b.Property<string>("Chinese")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("English")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Japanese")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<int>("LevelId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("VietNamese")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.HasKey("WritingId");
+
+                    b.ToTable("Writing", (string)null);
+                });
+
             modelBuilder.Entity("Flashcard.Domain.Entities.Flashcard", b =>
                 {
                     b.HasOne("Flashcard.Domain.Entities.FlashcardSet", "FlashcardSet")

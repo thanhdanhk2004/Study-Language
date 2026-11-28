@@ -1,8 +1,4 @@
-﻿using System;
-using System.Collections.Generic;
-using System.Text;
-
-namespace Writing.Domain.Entities
+﻿namespace Writing.Domain.Entities
 {
     public class Writing
     {
@@ -12,7 +8,6 @@ namespace Writing.Domain.Entities
         public string Japanese { get; set; }
         public string Chinese { get; set; }
         public int LevelId { get; set; }
-        public int LanguageId { get; set; }
 
     }
 }

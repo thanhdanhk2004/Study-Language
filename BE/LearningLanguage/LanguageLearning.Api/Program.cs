@@ -33,6 +33,7 @@ using User.Application;
 using User.Application.Features.Login;
 using User.Application.Features.Register;
 using User.Infractructure;
+using Writing.Infratructure;
 
 var builder = WebApplication.CreateBuilder(args);
 var _context = new AppDbContext();
@@ -62,6 +63,7 @@ builder.Services.AddSpeakingInfrastructure(builder.Configuration);
 builder.Services.AddListeningInfrastructure(builder.Configuration, builder.Environment.ContentRootPath);
 builder.Services.AddLanguageDependency();
 builder.Services.DashboardInfrastructure(builder.Configuration);
+builder.Services.AddWritingInfrastructure(builder.Configuration);
 builder.Services.AddMediatR(cfg =>
 {
     cfg.RegisterServicesFromAssembly(typeof(LoginCommand).Assembly);

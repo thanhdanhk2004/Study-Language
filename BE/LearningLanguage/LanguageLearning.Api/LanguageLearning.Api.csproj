@@ -43,6 +43,8 @@
     <ProjectReference Include="..\Speaking.Infractructure\Speaking.Infractructure.csproj" />
     <ProjectReference Include="..\User.Application\User.Application.csproj" />
     <ProjectReference Include="..\User.Infractructure\User.Infractructure.csproj" />
+    <ProjectReference Include="..\Writing.Application\Writing.Application.csproj" />
+    <ProjectReference Include="..\Writing.Infratructure\Writing.Infratructure.csproj" />
   </ItemGroup>
 
 </Project>
