@@ -2,7 +2,7 @@
 
 import { useState, type KeyboardEvent } from "react";
 import { fillTemplate } from "../../../lib/listening/cloze";
-import { gradeTranslation, type SentenceStatus, type TranslationGrade } from "../../../lib/writing/grade";
+import { gradeTranslation, wordSeparator, type SentenceStatus, type TranslationGrade } from "../../../lib/writing/grade";
 import type { WritingSentence } from "../../../lib/writing/service";
 import { useLanguage } from "../../Context/LanguageContext";
 import type { RoundReport } from "./SentenceSession";
@@ -38,7 +38,7 @@ export default function TranslateRound({ sentence, onChecked }: TranslateRoundPr
             setError(text.errTranslateEmpty);
             return;
         }
-        const result = gradeTranslation(value, sentence.answers);
+        const result = gradeTranslation(value, sentence.answers, sentence.language);
         setGrade(result);
         onChecked({ status: result.status, answer: result.answer });
     }
@@ -97,7 +97,8 @@ export default function TranslateRound({ sentence, onChecked }: TranslateRoundPr
                                         : "text-red-600 line-through dark:text-red-400"
                                 }
                             >
-                                {item.word}{" "}
+                                {item.word}
+                                {wordSeparator(sentence.language)}
                             </span>
                         ))}
                     </p>

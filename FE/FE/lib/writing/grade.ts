@@ -1,8 +1,20 @@
 // Pure helpers for the sentence-writing exercises: comparing what the learner wrote with the prepared
-// answers. No React, no network - easy to unit test. Words are split on whitespace, so languages
-// written without spaces (Chinese, Japanese) would need their own tokenizer before they can use this.
+// answers. No React, no network - easy to unit test. Words are split on whitespace, except for
+// languages written without spaces (Japanese, Chinese), which go through Intl.Segmenter.
 
 import { seededRandom } from "../listening/cloze";
+
+/** Languages written without spaces between words. */
+const UNSPACED_LANGUAGES = new Set(["ja", "zh"]);
+
+function isUnspaced(language?: string): boolean {
+    return language !== undefined && UNSPACED_LANGUAGES.has(language);
+}
+
+/** What goes between words when they are joined back into a sentence. */
+export function wordSeparator(language?: string): string {
+    return isUnspaced(language) ? "" : " ";
+}
 
 export type SentenceStatus = "correct" | "close" | "wrong";
 
@@ -35,7 +47,27 @@ export function normalizeWord(word: string): string {
         .replace(/^'+|'+$/g, "");
 }
 
-export function splitWords(sentence: string): string[] {
+export function splitWords(sentence: string, language?: string): string[] {
+    if (isUnspaced(language) && typeof Intl.Segmenter === "function") {
+        const segmenter = new Intl.Segmenter(language, { granularity: "word" });
+        // Punctuation is not a word of its own: attach it to the word before it (。！？),
+        // or to the next word when it opens the sentence (「), the way English keeps "time." together.
+        const words: string[] = [];
+        let prefix = "";
+        for (const part of segmenter.segment(sentence)) {
+            const piece = part.segment.trim();
+            if (!piece) continue;
+            if (part.isWordLike) {
+                words.push(prefix + piece);
+                prefix = "";
+            } else if (words.length > 0) {
+                words[words.length - 1] += piece;
+            } else {
+                prefix += piece;
+            }
+        }
+        return words;
+    }
     return sentence.split(/\s+/).filter((word) => normalizeWord(word) !== "");
 }
 
@@ -73,13 +105,13 @@ export function statusFromScore(score: number): SentenceStatus {
 }
 
 /** Grades a free-typed translation against every accepted answer and keeps the closest one. */
-export function gradeTranslation(input: string, answers: string[]): TranslationGrade {
-    const userWords = splitWords(input);
+export function gradeTranslation(input: string, answers: string[], language?: string): TranslationGrade {
+    const userWords = splitWords(input, language);
     const userNormalized = userWords.map(normalizeWord);
 
     let best: (TranslationGrade & { inB: Set<number>; answerWords: string[] }) | null = null;
     for (const answer of answers) {
-        const answerWords = splitWords(answer);
+        const answerWords = splitWords(answer, language);
         const common = commonWords(userNormalized, answerWords.map(normalizeWord));
         const longest = Math.max(userWords.length, answerWords.length);
         const score = longest === 0 ? 0 : common.length / longest;
@@ -110,12 +142,12 @@ export type OrderGrade = {
 };
 
 /** Checks a word-ordering attempt. Any of the accepted answers is fine. */
-export function gradeOrder(placed: string[], answers: string[]): OrderGrade {
+export function gradeOrder(placed: string[], answers: string[], language?: string): OrderGrade {
     const placedNormalized = placed.map(normalizeWord);
     let best: OrderGrade | null = null;
     let bestHits = -1;
     for (const answer of answers) {
-        const answerNormalized = splitWords(answer).map(normalizeWord);
+        const answerNormalized = splitWords(answer, language).map(normalizeWord);
         const positionCorrect = placedNormalized.map((word, index) => word === answerNormalized[index]);
         const hits = positionCorrect.filter(Boolean).length;
         const correct = placed.length === answerNormalized.length && hits === answerNormalized.length;

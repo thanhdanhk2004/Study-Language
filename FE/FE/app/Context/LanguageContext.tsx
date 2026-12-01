@@ -410,11 +410,8 @@ type TranslationValue = {
         loading: string;
         loadError: string;
         retryLoad: string;
-        sentenceOf: string;
-        scoreLabel: string;
         checkButton: string;
         nextSentence: string;
-        seeResult: string;
         orderInstruction: string;
         orderAnswerArea: string;
         orderWordBank: string;
@@ -435,11 +432,6 @@ type TranslationValue = {
         matchLabel: string;
         missingWords: string;
         acceptedAnswers: string;
-        resultTitle: string;
-        resultSummary: string;
-        reviewSentences: string;
-        noMistakes: string;
-        newSet: string;
         topicLabel: string;
         newTopic: string;
         topics: string[];
@@ -468,6 +460,17 @@ type TranslationValue = {
         issueStyle: string;
         rewrittenTitle: string;
         writeAnother: string;
+        pickTitle: string;
+        pickDescription: string;
+        pickLanguageLabel: string;
+        startButton: string;
+        closeButton: string;
+        changeLanguage: string;
+        languageNames: { en: string; ja: string; zh: string };
+        levelLabel: string;
+        level1: string;
+        level2: string;
+        level3: string;
     };
 };
 
@@ -863,7 +866,7 @@ const translations: Record<Language, TranslationValue> = {
         writing: {
             title: "Luyện viết",
             subtitle: "Viết câu và đoạn văn, nhận kết quả chấm và gợi ý sửa ngay.",
-            demoBanner: "Chế độ demo: backend chưa sẵn sàng nên câu hỏi là dữ liệu mẫu và phần chấm đoạn văn chỉ dùng vài quy tắc đơn giản, không phải AI thật.",
+            demoBanner: "Chế độ demo: backend chấm đoạn văn chưa sẵn sàng nên bài viết chỉ được chấm bằng vài quy tắc đơn giản, không phải AI thật.",
             modeGroup: "Chế độ luyện viết",
             modeOrder: "Sắp xếp từ",
             modeTranslate: "Dịch câu",
@@ -871,11 +874,8 @@ const translations: Record<Language, TranslationValue> = {
             loading: "Đang tải câu...",
             loadError: "Không tải được bài.",
             retryLoad: "Thử lại",
-            sentenceOf: "Câu {current} / {total}",
-            scoreLabel: "Điểm",
             checkButton: "Kiểm tra",
             nextSentence: "Câu tiếp theo",
-            seeResult: "Xem kết quả",
             orderInstruction: "Sắp xếp các từ thành câu hoàn chỉnh",
             orderAnswerArea: "Câu của bạn",
             orderWordBank: "Các từ có thể chọn",
@@ -896,11 +896,6 @@ const translations: Record<Language, TranslationValue> = {
             matchLabel: "Độ khớp {percent}%",
             missingWords: "Thiếu",
             acceptedAnswers: "Đáp án chấp nhận được",
-            resultTitle: "Hoàn thành bài",
-            resultSummary: "Bạn làm đúng {score}/{total} câu.",
-            reviewSentences: "Câu cần ôn lại",
-            noMistakes: "Không có câu nào sai, rất tốt!",
-            newSet: "Bộ câu mới",
             topicLabel: "Đề bài",
             newTopic: "Đổi đề",
             topics: [
@@ -936,6 +931,17 @@ const translations: Record<Language, TranslationValue> = {
             issueStyle: "Văn phong",
             rewrittenTitle: "Bản viết lại tự nhiên hơn",
             writeAnother: "Viết bài khác",
+            pickTitle: "Luyện viết",
+            pickDescription: "Chọn ngôn ngữ bạn muốn luyện viết.",
+            pickLanguageLabel: "Ngôn ngữ luyện",
+            startButton: "Bắt đầu",
+            closeButton: "Đóng",
+            changeLanguage: "Đổi ngôn ngữ luyện",
+            languageNames: { en: "Tiếng Anh", ja: "Tiếng Nhật", zh: "Tiếng Trung" },
+            levelLabel: "Trình độ",
+            level1: "Cơ bản",
+            level2: "Trung cấp",
+            level3: "Nâng cao",
         },
     },
     en: {
@@ -1329,7 +1335,7 @@ const translations: Record<Language, TranslationValue> = {
         writing: {
             title: "Writing practice",
             subtitle: "Write sentences and paragraphs and get instant grading and corrections.",
-            demoBanner: "Demo mode: the backend is not ready, so the sentences are sample data and paragraph grading uses a few simple rules instead of real AI.",
+            demoBanner: "Demo mode: paragraph grading has no backend yet, so it uses a few simple rules instead of real AI.",
             modeGroup: "Writing mode",
             modeOrder: "Word order",
             modeTranslate: "Translate",
@@ -1337,11 +1343,8 @@ const translations: Record<Language, TranslationValue> = {
             loading: "Loading sentences...",
             loadError: "Couldn't load the exercise.",
             retryLoad: "Try again",
-            sentenceOf: "Sentence {current} / {total}",
-            scoreLabel: "Score",
             checkButton: "Check",
             nextSentence: "Next sentence",
-            seeResult: "See result",
             orderInstruction: "Put the words in order to make a sentence",
             orderAnswerArea: "Your sentence",
             orderWordBank: "Available words",
@@ -1362,11 +1365,6 @@ const translations: Record<Language, TranslationValue> = {
             matchLabel: "{percent}% match",
             missingWords: "Missing",
             acceptedAnswers: "Accepted answers",
-            resultTitle: "Exercise complete",
-            resultSummary: "You got {score}/{total} sentences right.",
-            reviewSentences: "Sentences to review",
-            noMistakes: "No mistakes. Well done!",
-            newSet: "New set of sentences",
             topicLabel: "Topic",
             newTopic: "Change topic",
             topics: [
@@ -1402,6 +1400,17 @@ const translations: Record<Language, TranslationValue> = {
             issueStyle: "Style",
             rewrittenTitle: "A more natural rewrite",
             writeAnother: "Write another",
+            pickTitle: "Writing practice",
+            pickDescription: "Choose the language you want to practise writing.",
+            pickLanguageLabel: "Practice language",
+            startButton: "Start",
+            closeButton: "Close",
+            changeLanguage: "Change practice language",
+            languageNames: { en: "English", ja: "Japanese", zh: "Chinese" },
+            levelLabel: "Level",
+            level1: "Beginner",
+            level2: "Intermediate",
+            level3: "Advanced",
         },
     },
 };

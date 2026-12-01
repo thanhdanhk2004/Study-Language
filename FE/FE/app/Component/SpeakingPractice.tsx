@@ -454,7 +454,7 @@ export default function SpeakingPractice() {
                     ) : characters.length === 0 ? (
                         <p className="text-sm text-gray-500">Chưa có nhân vật nào. Hãy kiểm tra migration và dữ liệu seed.</p>
                     ) : (
-                        <div className="grid gap-3 sm:grid-cols-3">
+                        <div className="grid grid-cols-1 gap-3 sm:grid-cols-3">
                             {characters.map((character) => (
                                 <button
                                     key={character.id}

@@ -83,6 +83,7 @@ builder.Services.AddMediatR(cfg =>
     cfg.RegisterServicesFromAssembly(typeof(FlashcardShareCreateCommand).Assembly);
     cfg.RegisterServicesFromAssembly(typeof(DashboardQuery).Assembly);
     cfg.RegisterServicesFromAssembly(typeof(CreateExerciseCommand).Assembly);
+    cfg.RegisterServicesFromAssembly(typeof(Writing.Application.Features.GetSentence.GetSentenceQuery).Assembly);
 });
 
 

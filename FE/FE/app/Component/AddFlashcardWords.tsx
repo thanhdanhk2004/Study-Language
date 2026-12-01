@@ -505,7 +505,7 @@ export default function AddFlashcardWords() {
 
                 </div>
 
-                <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,2.3fr)_minmax(300px,1fr)]">
+                <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,2.3fr)_minmax(300px,1fr)]">
                     <div className="space-y-4">
                         {cards.map((card, index) => {
                             const isActive = card.id === activeId;
@@ -531,7 +531,7 @@ export default function AddFlashcardWords() {
                                         </span>
 
                                         <div className="grid min-w-0 flex-1 gap-4">
-                                            <div className="grid gap-4 sm:grid-cols-2">
+                                            <div className="grid grid-cols-1 gap-4 sm:grid-cols-2">
                                                 <FieldInput
                                                     label={isActive ? t.flashcardWords.frontLabel : undefined}
                                                     value={card.front}

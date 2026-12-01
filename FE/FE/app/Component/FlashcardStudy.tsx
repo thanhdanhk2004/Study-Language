@@ -504,7 +504,7 @@ export default function FlashcardStudy() {
                         <p className="text-sm text-slate-500 dark:text-slate-400">{t.flashcardStudy.emptyState}</p>
                     </div>
                 ) : (
-                    <div className="mt-5 grid gap-5 lg:grid-cols-[minmax(0,2.3fr)_minmax(280px,1fr)]">
+                    <div className="mt-5 grid grid-cols-1 gap-5 lg:grid-cols-[minmax(0,2.3fr)_minmax(280px,1fr)]">
                         <div className="space-y-4">
                             {activeTab === "study" ? (
                                 <>
@@ -685,7 +685,7 @@ export default function FlashcardStudy() {
                                     )}
                                 </>
                             ) : (
-                                <div className="grid gap-3 sm:grid-cols-2">
+                                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                                     {orderedCards.map((card) => {
                                         const reviewCount = progress[card.id] ?? 0;
                                         const status = reviewCount >= MASTERY_THRESHOLD ? "mastered" : reviewCount > 0 ? "inProgress" : "notStarted";

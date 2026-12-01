@@ -3,7 +3,7 @@
 import { Eraser, Lightbulb } from "lucide-react";
 import { useMemo, useState } from "react";
 import { fillTemplate } from "../../../lib/listening/cloze";
-import { gradeOrder, shuffleWords, splitWords, type OrderGrade } from "../../../lib/writing/grade";
+import { gradeOrder, shuffleWords, splitWords, wordSeparator, type OrderGrade } from "../../../lib/writing/grade";
 import type { WritingSentence } from "../../../lib/writing/service";
 import { useLanguage } from "../../Context/LanguageContext";
 import type { RoundReport } from "./SentenceSession";
@@ -29,7 +29,7 @@ export default function OrderRound({ sentence, onChecked }: OrderRoundProps) {
     const text = t.writing;
 
     const initialBank = useMemo<Chip[]>(
-        () => shuffleWords(splitWords(sentence.answers[0]), sentence.id).map((word, id) => ({ id, word })),
+        () => shuffleWords(splitWords(sentence.answers[0], sentence.language), sentence.id).map((word, id) => ({ id, word })),
         [sentence],
     );
     const [bank, setBank] = useState<Chip[]>(initialBank);
@@ -68,6 +68,7 @@ export default function OrderRound({ sentence, onChecked }: OrderRoundProps) {
         const result = gradeOrder(
             placed.map((chip) => chip.word),
             sentence.answers,
+            sentence.language,
         );
         setGrade(result);
         onChecked({ status: result.correct ? "correct" : "wrong", answer: result.answer });
@@ -122,7 +123,9 @@ export default function OrderRound({ sentence, onChecked }: OrderRoundProps) {
                 {error && <p role="alert" className="text-red-600 dark:text-red-400">{error}</p>}
                 {hintShown && !checked && (
                     <p className="text-gray-600 dark:text-slate-300">
-                        {fillTemplate(text.hintText, { words: splitWords(sentence.answers[0]).slice(0, 2).join(" ") })}
+                        {fillTemplate(text.hintText, { words: splitWords(sentence.answers[0], sentence.language)
+                            .slice(0, 2)
+                            .join(wordSeparator(sentence.language)) })}
                     </p>
                 )}
                 {grade &&

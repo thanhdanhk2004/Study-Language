@@ -1,27 +1,35 @@
 import axios from "axios";
 import { authApis, endpoints } from "../api";
 import { countWords } from "./grade";
+import type { WritingLanguage, WritingLevel } from "./preferences";
 
 export const PARAGRAPH_DAILY_LIMIT = 3;
 export const PARAGRAPH_MIN_WORDS = 10;
 export const PARAGRAPH_MAX_WORDS = 150;
-export const SENTENCES_PER_SESSION = 10;
 
 /**
- * The backend for this feature is not built yet. While NEXT_PUBLIC_WRITING_MOCK is not "false" the
- * service below serves a built-in sentence bank and grades paragraphs with a few simple rules, so
- * the UI can be used end to end.
+ * Sentences come from the backend (GET /writing/sentence). Paragraph grading has no backend yet: while
+ * NEXT_PUBLIC_WRITING_MOCK is not "false" it is graded locally with a few simple rules.
  */
-export const USE_MOCK = process.env.NEXT_PUBLIC_WRITING_MOCK !== "false";
+export const USE_PARAGRAPH_MOCK = process.env.NEXT_PUBLIC_WRITING_MOCK !== "false";
 
 export type SentenceMode = "order" | "translate";
 
 export type WritingSentence = {
     id: number;
-    /** The sentence in the learner's own language, shown as the exercise prompt. */
+    /** The Vietnamese sentence, shown as the exercise prompt. */
     prompt: string;
     /** Accepted answers in the language being practised. The first one is the canonical answer. */
     answers: string[];
+    /** The language being practised, so answers are split into words the right way. */
+    language: WritingLanguage;
+};
+
+/** One row of GET /writing/sentence. */
+type SentenceDto = {
+    writingId: number;
+    prompt: string;
+    sentence: string;
 };
 
 export type IssueCategory = "grammar" | "vocabulary" | "spelling" | "style";
@@ -63,73 +71,6 @@ type ApiResult<T> = {
     value?: T;
     error?: { code?: string; message?: string };
 };
-
-type MockSentence = { id: number; prompt: { vi: string; en: string }; answers: string[] };
-
-const MOCK_SENTENCES: MockSentence[] = [
-    {
-        id: 1,
-        prompt: { vi: "Tôi muốn gọi một ly cà phê.", en: "I would like to order a coffee." },
-        answers: ["I would like to order a coffee.", "I'd like to order a coffee."],
-    },
-    {
-        id: 2,
-        prompt: { vi: "Hôm qua tôi đã đi chợ cùng mẹ.", en: "Yesterday I went to the market with my mother." },
-        answers: ["Yesterday I went to the market with my mother.", "Yesterday I went to the market with my mom."],
-    },
-    {
-        id: 3,
-        prompt: { vi: "Nhà ga nằm cách đây khoảng hai cây số.", en: "The station is about two kilometers from here." },
-        answers: ["The station is about two kilometers away from here.", "The station is about two kilometers from here."],
-    },
-    {
-        id: 4,
-        prompt: { vi: "Bạn có thể chỉ cho tôi đường đến bảo tàng không?", en: "Could you show me the way to the museum?" },
-        answers: [
-            "Could you show me the way to the museum?",
-            "Can you show me the way to the museum?",
-            "Could you tell me how to get to the museum?",
-        ],
-    },
-    {
-        id: 5,
-        prompt: { vi: "Trời bắt đầu mưa nên chúng tôi ở lại trong nhà.", en: "It started to rain, so we stayed inside." },
-        answers: ["It started to rain, so we stayed inside.", "It started raining, so we stayed inside."],
-    },
-    {
-        id: 6,
-        prompt: { vi: "Cô ấy đã học tiếng Nhật được hai năm rồi.", en: "She has been studying Japanese for two years." },
-        answers: ["She has been studying Japanese for two years.", "She has studied Japanese for two years."],
-    },
-    {
-        id: 7,
-        prompt: { vi: "Tôi quên mang ô nên bị ướt hết.", en: "I forgot my umbrella, so I got soaked." },
-        answers: ["I forgot to bring an umbrella, so I got soaked.", "I forgot my umbrella, so I got completely wet."],
-    },
-    {
-        id: 8,
-        prompt: { vi: "Tối nay chúng ta ăn tối ở đâu?", en: "Where are we eating dinner tonight?" },
-        answers: [
-            "Where are we eating dinner tonight?",
-            "Where are we having dinner tonight?",
-            "Where shall we have dinner tonight?",
-        ],
-    },
-    {
-        id: 9,
-        prompt: { vi: "Anh ấy luôn đến văn phòng sớm hơn mọi người.", en: "He always arrives at the office before everyone else." },
-        answers: ["He always arrives at the office earlier than everyone else.", "He always gets to the office earlier than everyone else."],
-    },
-    {
-        id: 10,
-        prompt: { vi: "Bạn làm ơn nói chậm hơn một chút được không?", en: "Could you please speak a little more slowly?" },
-        answers: [
-            "Could you please speak a little more slowly?",
-            "Could you speak more slowly, please?",
-            "Can you speak a bit slower, please?",
-        ],
-    },
-];
 
 type MockRule = {
     pattern: RegExp;
@@ -238,28 +179,35 @@ export function writingErrorMessage(err: unknown): string {
     return err instanceof Error ? err.message : "Có lỗi xảy ra.";
 }
 
-/** Fetches one practice session of sentences. Their prompts come back in `uiLanguage`. */
-export async function getSentences(mode: SentenceMode, uiLanguage: string): Promise<WritingSentence[]> {
-    if (USE_MOCK) {
-        await new Promise((resolve) => setTimeout(resolve, 400));
-        const language = uiLanguage === "vi" ? "vi" : "en";
-        return [...MOCK_SENTENCES]
-            .sort(() => Math.random() - 0.5)
-            .slice(0, SENTENCES_PER_SESSION)
-            .map((sentence) => ({ id: sentence.id, prompt: sentence.prompt[language], answers: sentence.answers }));
-    }
+/** A random sentence may come back twice in one session; ask again this many times before accepting a repeat. */
+const DUPLICATE_RETRIES = 2;
 
-    const response = await authApis().get<ApiResult<WritingSentence[]>>(endpoints.getWritingSentences, {
-        params: { mode, count: SENTENCES_PER_SESSION, promptLanguage: uiLanguage },
+async function fetchSentence(language: WritingLanguage, level: WritingLevel): Promise<WritingSentence> {
+    const response = await authApis().get<ApiResult<SentenceDto>>(endpoints.getWritingSentence, {
+        params: { language, level },
     });
-    if (!response.data?.isSuccess || !response.data.value) {
-        throw new Error(response.data?.error?.message || "Không tải được danh sách câu.");
+    const dto = response.data?.value;
+    if (!response.data?.isSuccess || !dto) {
+        throw new Error(response.data?.error?.message || "Không tải được câu.");
     }
-    return response.data.value;
+    return { id: dto.writingId, prompt: dto.prompt, answers: [dto.sentence], language };
+}
+
+/** Fetches one random sentence of `level`, avoiding the ids already shown in this session where possible. */
+export async function getSentence(
+    language: WritingLanguage,
+    level: WritingLevel,
+    seenIds: readonly number[] = [],
+): Promise<WritingSentence> {
+    let sentence = await fetchSentence(language, level);
+    for (let attempt = 0; attempt < DUPLICATE_RETRIES && seenIds.includes(sentence.id); attempt++) {
+        sentence = await fetchSentence(language, level);
+    }
+    return sentence;
 }
 
 export async function getParagraphUsage(): Promise<ParagraphUsage> {
-    if (USE_MOCK) return { used: readMockUsed(), limit: PARAGRAPH_DAILY_LIMIT };
+    if (USE_PARAGRAPH_MOCK) return { used: readMockUsed(), limit: PARAGRAPH_DAILY_LIMIT };
 
     const response = await authApis().get<ApiResult<ParagraphUsage>>(endpoints.getWritingParagraphUsage);
     if (!response.data?.isSuccess || !response.data.value) {
@@ -270,7 +218,7 @@ export async function getParagraphUsage(): Promise<ParagraphUsage> {
 
 /** Sends a paragraph to be graded. The backend answers 429 once the daily limit is used up. */
 export async function submitParagraph(input: SubmitParagraphInput): Promise<SubmitParagraphResult> {
-    if (USE_MOCK) {
+    if (USE_PARAGRAPH_MOCK) {
         await new Promise((resolve) => setTimeout(resolve, 1500));
         const used = readMockUsed();
         if (used >= PARAGRAPH_DAILY_LIMIT) throw new Error("Bạn đã dùng hết lượt chấm hôm nay. Hãy quay lại vào ngày mai.");

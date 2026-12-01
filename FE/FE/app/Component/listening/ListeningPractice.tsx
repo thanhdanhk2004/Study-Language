@@ -61,7 +61,8 @@ export default function ListeningPractice() {
 
     return (
         <div className="mx-auto w-full max-w-3xl space-y-4 p-4 sm:p-6">
-            <div className="flex items-start gap-3">
+            {/* On phones the title comes first and the history button sits under it. */}
+            <div className="flex flex-col-reverse items-start gap-3 sm:flex-row">
                 <button
                     type="button"
                     onClick={() => setHistoryOpen(true)}

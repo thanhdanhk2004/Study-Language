@@ -259,7 +259,7 @@ export default function UploadStep({ onAnalyzed }: UploadStepProps) {
             </div>
 
             <div className="rounded-xl border border-indigo-200 bg-white p-4 space-y-4 dark:border-slate-800 dark:bg-slate-900">
-                <div className="grid gap-3 sm:grid-cols-2">
+                <div className="grid grid-cols-1 gap-3 sm:grid-cols-2">
                     <div>
                         <label htmlFor="listening-title" className="mb-1 block text-sm font-medium text-gray-700 dark:text-slate-300">
                             {text.titleLabel}

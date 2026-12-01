@@ -17,15 +17,12 @@ namespace Writing.Application.Features.GetSentence
         {
             try
             {
-                if (request.Language == "" || request.Level <= 0)
+                if (string.IsNullOrWhiteSpace(request.Language) || request.Level <= 0)
                     return ResultBase<SentenceResponse>.Failure(new Error("Input error"));
 
                 var result = await _writingRepositories.GetSentence(request.Level, request.Language);
-                SentenceResponse response = new SentenceResponse
-                {
-                    WritingId = result.WritingId,
-                    Sentence = result.Sentence,
-                };
+                if (result == null)
+                    return ResultBase<SentenceResponse>.Failure(new Error("Không tìm thấy câu phù hợp."));
 
                 return ResultBase<SentenceResponse>.Success(result);
             }
@@ -34,7 +31,5 @@ namespace Writing.Application.Features.GetSentence
                 return ResultBase<SentenceResponse>.Failure(new Error(ex.Message));
             }
         }
-
-
     }
 }

@@ -1,9 +1,10 @@
 "use client";
 
 import { useState } from "react";
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { useLanguage } from "../Context/LanguageContext";
 import { startPageLoading } from "./PageProgressBar";
+import WritingLanguageModal from "./writing/WritingLanguageModal";
 import {
   Menu,
   X,
@@ -32,7 +33,9 @@ type SidebarProps = {
 
 export default function Sidebar({ collapsed, onCollapsedChange }: SidebarProps) {
   const router = useRouter();
+  const pathname = usePathname();
   const [openSidebar, setOpenSidebar] = useState(false);
+  const [openWritingPicker, setOpenWritingPicker] = useState(false);
 
   const { t } = useLanguage();
 
@@ -142,8 +145,14 @@ export default function Sidebar({ collapsed, onCollapsedChange }: SidebarProps) 
                 <div key={item.id}>
                   <a
                     href={item.href}
-                    onClick={() => {
+                    onClick={(event) => {
                       setOpenSidebar(false);
+                      if (item.id === "writing") {
+                        // Pick the practice language first; the popup navigates on "Start".
+                        event.preventDefault();
+                        setOpenWritingPicker(true);
+                        return;
+                      }
                       startPageLoading();
                     }}
                     className="w-full flex items-center gap-3 px-3 py-2.5 rounded-lg hover:bg-indigo-100 dark:hover:bg-slate-800 transition-colors group"
@@ -169,6 +178,19 @@ export default function Sidebar({ collapsed, onCollapsedChange }: SidebarProps) 
           className="fixed inset-0 bg-black/50 lg:hidden z-40 transition-opacity"
         />
       )}
+
+      <WritingLanguageModal
+        isOpen={openWritingPicker}
+        onClose={() => setOpenWritingPicker(false)}
+        onStart={() => {
+          setOpenWritingPicker(false);
+          // Tell a /writing page that is already open to pick up the new language.
+          window.dispatchEvent(new Event("writing-language-change"));
+          if (pathname === "/writing") return;
+          startPageLoading();
+          router.push("/writing");
+        }}
+      />
     </>
   );
 }

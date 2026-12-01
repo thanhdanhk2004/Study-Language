@@ -6,8 +6,7 @@ namespace Writing.Application.Features.GetSentence
 {
     public class GetSentenceQuery : IRequest<ResultBase<SentenceResponse>>
     {
-        public int Level;
-        public string Language;
-
+        public int Level { get; set; }
+        public string Language { get; set; } = string.Empty;
     }
 }
