@@ -39,6 +39,9 @@ namespace LanguageLearning.Persistence.Persistence
         public virtual DbSet<Listening.Domain.Enitites.ListeningAttempt> ListeningAttempts { get; set; }
         public virtual DbSet<Listening.Domain.Enitites.ListeningUsage> ListeningUsages { get; set; }
         public virtual DbSet<Writing.Domain.Entities.Writing> Writings { get; set; }
+        public virtual DbSet<Writing.Domain.Entities.WritingSubmission> WritingSubmissions { get; set; }
+        public virtual DbSet<Writing.Domain.Entities.WritingTopic> WritingTopics { get; set; }
+        public virtual DbSet<Writing.Domain.Entities.WritingParagrapUsage> WritingParagrapUsages { get; set; }
         protected override void OnModelCreating(ModelBuilder modelBuilder)
         {
             modelBuilder.ApplyConfiguration(new UserConfiguration());
@@ -67,6 +70,9 @@ namespace LanguageLearning.Persistence.Persistence
             modelBuilder.ApplyConfiguration(new ListeningAttemptConfiguration());
             modelBuilder.ApplyConfiguration(new ListeningUsageConfiguration());
             modelBuilder.ApplyConfiguration(new WritingConfiguration());
+            modelBuilder.ApplyConfiguration(new WritingSubmissionConfiguration());
+            modelBuilder.ApplyConfiguration(new WritingTopicConfiguration());
+            modelBuilder.ApplyConfiguration(new WritingParagrapUsageConfiguration());
         }
 
     }
