@@ -1,4 +1,5 @@
 ﻿using LanguageLearning.Persistence.Persistence;
+using Microsoft.EntityFrameworkCore;
 using System;
 using System.Collections.Generic;
 using System.Text;
@@ -19,19 +20,24 @@ namespace Writing.Infratructure.Repository
             throw new NotImplementedException();
         }
 
-        public Task<WritingTopic> GetRandomTopic(int userId, int level, string language, CancellationToken token)
+        public async Task<WritingTopic> GetRandomTopic(int userId, int level, string language, CancellationToken token)
         {
-            throw new NotImplementedException();
+            var all = _context.WritingTopics.Where(w => w.LevelId == level);
+            var fresh = all.Where(w => !w.WritingSubmissions.Any(s => s.UserId == userId));
+
+            return await fresh.OrderBy(f => Guid.NewGuid()).FirstOrDefaultAsync(token) ??
+                await all.OrderBy(f => Guid.NewGuid()).FirstOrDefaultAsync(token);
+
         }
 
-        public Task<WritingTopic?> GetTopic(int topicId, CancellationToken ct)
+        public async Task<WritingTopic?> GetTopic(int topicId, CancellationToken ct)
         {
-            throw new NotImplementedException();
+            return await _context.WritingTopics.Where(w => w.TopicId == topicId).FirstOrDefaultAsync(ct);
         }
 
-        public Task<int> GetUsedCount(int userId, DateOnly date, CancellationToken ct)
+        public async Task<int> GetUsedCount(int userId, DateOnly date, CancellationToken ct)
         {
-            throw new NotImplementedException();
+            return await _context.WritingParagrapUsages.Where(w => w.UserId == userId && w.Date == date).Select(w => w.Count).FirstOrDefaultAsync(ct);
         }
 
         public Task Refund(int userId, DateOnly date)

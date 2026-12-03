@@ -8,7 +8,7 @@ namespace Writing.Domain.Entities
     {
         public int UsageId { get; set; }
         public int UserId { get; set; }
-        public DateTime Date { get; set; }
+        public DateOnly Date { get; set; }
         public int Count { get; set; }
     }
 }
