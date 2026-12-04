@@ -2,7 +2,10 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using Writing.Application.Features.GetParagraphTopic;
+using Writing.Application.Features.GetParagraphUsage;
 using Writing.Application.Features.GetSentence;
+using Writing.Application.Features.SubmitPragraph;
 
 namespace LanguageLearning.Api.Controller
 {
@@ -28,5 +31,50 @@ namespace LanguageLearning.Api.Controller
             var result = await _mediator.Send(query, cancellationToken);
             return result.IsSuccess ? Ok(result) : BadRequest(result);
         }
+
+        // GET /writing/paragraphs/usage
+        [HttpGet("paragraphs/usage")]
+        [Authorize]
+        public async Task<IActionResult> GetParagraphUsage(CancellationToken cancellationToken)
+        {
+            if (!TryGetUserId(out var userId))
+                return Unauthorized();
+            var result = await _mediator.Send(new GetParagraphUsageQuery(userId), cancellationToken);
+            return result.IsSuccess ? Ok(result) : BadRequest(result);
+        }
+
+        // GET /writing/paragraphs/topic?level=1&language=en
+        [HttpGet("paragraphs/topic")]
+        [Authorize]
+        public async Task<IActionResult> GetParagraphTopic([FromQuery] int level, [FromQuery] string language, CancellationToken cancellationToken)
+        {
+            if (!TryGetUserId(out var userId))
+                return Unauthorized();
+            var result = await _mediator.Send(new GetParagraphTopicQuery(userId, level, language), cancellationToken);
+            return result.IsSuccess ? Ok(result) : BadRequest(result);
+        }
+
+        // POST /writing/paragraphs
+        [HttpPost("paragraphs")]
+        [Authorize]
+        public async Task<IActionResult> SubmitParagraph([FromBody] SubmitParagraphCommand command, CancellationToken cancellationToken)
+        {
+            if (!TryGetUserId(out var userId))
+                return Unauthorized();
+            command.UserId = userId;
+            var result = await _mediator.Send(command, cancellationToken);
+            if (result.IsSuccess)
+                return Ok(result);
+
+            return result.Error.Code switch
+            {
+                "daily_limit_exceeded" => StatusCode(StatusCodes.Status429TooManyRequests, result),
+                "grading_failed" => StatusCode(StatusCodes.Status503ServiceUnavailable, result),
+                _ => BadRequest(result)
+            };
+        }
+
+        private bool TryGetUserId(out int userId) =>
+            int.TryParse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out userId);
     }
 }

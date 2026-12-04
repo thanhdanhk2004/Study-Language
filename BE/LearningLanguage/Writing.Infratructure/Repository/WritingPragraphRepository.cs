@@ -25,7 +25,8 @@ namespace Writing.Infratructure.Repository
         public async Task<WritingTopic> GetRandomTopic(int userId, int level, string language, CancellationToken token)
         {
             var all = _context.WritingTopics.Where(w => w.LevelId == level);
-            var fresh = all.Where(w => !w.WritingSubmissions.Any(s => s.UserId == userId));
+            // "Chưa viết" tính riêng theo từng ngôn ngữ luyện
+            var fresh = all.Where(w => !w.WritingSubmissions.Any(s => s.UserId == userId && s.Language == language));
 
             return await fresh.OrderBy(f => Guid.NewGuid()).FirstOrDefaultAsync(token) ??
                 await all.OrderBy(f => Guid.NewGuid()).FirstOrDefaultAsync(token);
