@@ -25,4 +25,10 @@ namespace Writing.Domain.Model
 
     //submit bai viet
     public record SubmitParagraphResponse(ParagraphFeedback Feedback, ParagraphUsage Usage);
+
+    //Lich su lam bai
+    public record ParagraphItemHistory(int submissionId, string TopicVietNamese, string TopicEnglish, int levelId, string Language, double score, DateTime SubmissionDate);
+
+    //Chi tiet bai da lam
+    public record ParagraphDetailHistory(int submissionId, string TopicVietNamese, string TopicEnglish, int levelId, string Language, DateTime SubmissionDate, string Content, ParagraphFeedback Feedback);
 }

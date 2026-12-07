@@ -101,7 +101,8 @@ export default function Sidebar({ collapsed, onCollapsedChange }: SidebarProps) 
       >
         <div className="flex flex-col h-full">
           {/* HEADER */}
-          <div className={`flex justify-between items-center px-4 py-6 ${collapsed ? "pb-[28px]" : ""} border-b border-indigo-200 bg-white/40 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/70`}>
+          {/* Same fixed height as the top Header (72px) so the two bottom borders line up. */}
+          <div className={`flex h-[72px] shrink-0 items-center px-4 ${collapsed ? "justify-center" : "justify-between"} border-b border-indigo-200 bg-white/40 backdrop-blur-sm dark:border-slate-800 dark:bg-slate-900/70`}>
             {!collapsed && (
               <div
                 className="flex items-center gap-2 cursor-pointer"

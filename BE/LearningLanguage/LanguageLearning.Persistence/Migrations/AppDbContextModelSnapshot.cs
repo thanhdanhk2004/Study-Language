@@ -908,6 +908,97 @@ namespace LanguageLearning.Persistence.Migrations
                     b.ToTable("Writing", (string)null);
                 });
 
+            modelBuilder.Entity("Writing.Domain.Entities.WritingParagrapUsage", b =>
+                {
+                    b.Property<int>("UsageId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("UsageId"));
+
+                    b.Property<int>("Count")
+                        .HasColumnType("int");
+
+                    b.Property<DateOnly>("Date")
+                        .HasColumnType("date");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.HasKey("UsageId");
+
+                    b.HasIndex("UserId", "Date")
+                        .IsUnique();
+
+                    b.ToTable("WritingUsages", (string)null);
+                });
+
+            modelBuilder.Entity("Writing.Domain.Entities.WritingSubmission", b =>
+                {
+                    b.Property<int>("SubmissionId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("SubmissionId"));
+
+                    b.Property<string>("Content")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Feedback")
+                        .IsRequired()
+                        .HasColumnType("nvarchar(max)");
+
+                    b.Property<string>("Language")
+                        .IsRequired()
+                        .HasMaxLength(100)
+                        .HasColumnType("nvarchar(100)");
+
+                    b.Property<double>("Score")
+                        .HasColumnType("float");
+
+                    b.Property<DateTime>("SubmissionDate")
+                        .HasColumnType("datetime2");
+
+                    b.Property<int>("UserId")
+                        .HasColumnType("int");
+
+                    b.Property<int>("WritingTopicId")
+                        .HasColumnType("int");
+
+                    b.HasKey("SubmissionId");
+
+                    b.HasIndex("WritingTopicId");
+
+                    b.ToTable("WritingSubmissions", (string)null);
+                });
+
+            modelBuilder.Entity("Writing.Domain.Entities.WritingTopic", b =>
+                {
+                    b.Property<int>("TopicId")
+                        .ValueGeneratedOnAdd()
+                        .HasColumnType("int");
+
+                    SqlServerPropertyBuilderExtensions.UseIdentityColumn(b.Property<int>("TopicId"));
+
+                    b.Property<int>("LevelId")
+                        .HasColumnType("int");
+
+                    b.Property<string>("TopicEnglish")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.Property<string>("TopicVietNamese")
+                        .IsRequired()
+                        .HasMaxLength(500)
+                        .HasColumnType("nvarchar(500)");
+
+                    b.HasKey("TopicId");
+
+                    b.ToTable("WritingTopics", (string)null);
+                });
+
             modelBuilder.Entity("Flashcard.Domain.Entities.Flashcard", b =>
                 {
                     b.HasOne("Flashcard.Domain.Entities.FlashcardSet", "FlashcardSet")
@@ -1095,6 +1186,17 @@ namespace LanguageLearning.Persistence.Migrations
                         .IsRequired();
                 });
 
+            modelBuilder.Entity("Writing.Domain.Entities.WritingSubmission", b =>
+                {
+                    b.HasOne("Writing.Domain.Entities.WritingTopic", "WritingTopic")
+                        .WithMany("WritingSubmissions")
+                        .HasForeignKey("WritingTopicId")
+                        .OnDelete(DeleteBehavior.Cascade)
+                        .IsRequired();
+
+                    b.Navigation("WritingTopic");
+                });
+
             modelBuilder.Entity("Flashcard.Domain.Entities.Flashcard", b =>
                 {
                     b.Navigation("FlashcardProgresses");
@@ -1158,6 +1260,11 @@ namespace LanguageLearning.Persistence.Migrations
             modelBuilder.Entity("Speaking.Domain.Entities.SpeakingLanguages", b =>
                 {
                     b.Navigation("CharacterVoices");
+                });
+
+            modelBuilder.Entity("Writing.Domain.Entities.WritingTopic", b =>
+                {
+                    b.Navigation("WritingSubmissions");
                 });
 #pragma warning restore 612, 618
         }

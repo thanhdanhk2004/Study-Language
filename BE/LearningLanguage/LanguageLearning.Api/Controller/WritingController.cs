@@ -2,6 +2,8 @@
 using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using System.Security.Claims;
+using Writing.Application.Features.GetParagraphHistory;
+using Writing.Application.Features.GetParagraphSubmission;
 using Writing.Application.Features.GetParagraphTopic;
 using Writing.Application.Features.GetParagraphUsage;
 using Writing.Application.Features.GetSentence;
@@ -74,6 +76,30 @@ namespace LanguageLearning.Api.Controller
             };
         }
 
+
+        // GET /writing/paragraphs/history
+        [HttpGet("paragraphs/history")]
+        [Authorize]
+        public async Task<IActionResult> GetParagraphHistory(CancellationToken cancellationToken)
+        {
+            if (!TryGetUserId(out var userId))
+                return Unauthorized();
+            var result = await _mediator.Send(new GetParagraphHistoryQuery(userId), cancellationToken);
+            return result.IsSuccess ? Ok(result) : BadRequest(result);
+        }
+
+        // GET /writing/paragraphs/history/12
+        [HttpGet("paragraphs/history/{submissionId:int}")]
+        [Authorize]
+        public async Task<IActionResult> GetParagraphSubmission(int submissionId, CancellationToken cancellationToken)
+        {
+            if (!TryGetUserId(out var userId))
+                return Unauthorized();
+            var result = await _mediator.Send(new GetParagraphSubmissionQuery(userId, submissionId), cancellationToken);
+            if (result.IsSuccess)
+                return Ok(result);
+            return result.Error.Code == "submission_not_found" ? NotFound(result) : BadRequest(result);
+        }
         private bool TryGetUserId(out int userId) =>
             int.TryParse(User.FindFirst(ClaimTypes.NameIdentifier)?.Value, out userId);
     }

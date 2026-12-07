@@ -1,17 +1,6 @@
 import axios from "axios";
 import { authApis, endpoints } from "../api";
-import { countWords } from "./grade";
 import type { WritingLanguage, WritingLevel } from "./preferences";
-
-export const PARAGRAPH_DAILY_LIMIT = 3;
-export const PARAGRAPH_MIN_WORDS = 10;
-export const PARAGRAPH_MAX_WORDS = 150;
-
-/**
- * Sentences come from the backend (GET /writing/sentence). Paragraph grading has no backend yet: while
- * NEXT_PUBLIC_WRITING_MOCK is not "false" it is graded locally with a few simple rules.
- */
-export const USE_PARAGRAPH_MOCK = process.env.NEXT_PUBLIC_WRITING_MOCK !== "false";
 
 export type SentenceMode = "order" | "translate";
 
@@ -41,10 +30,18 @@ export type WritingIssue = {
     explanation: string;
 };
 
+export type ParagraphCriteria = {
+    grammar: number;
+    vocabulary: number;
+    coherence: number;
+    cohesion: number;
+    taskAchievement: number;
+};
+
 export type ParagraphFeedback = {
     /** 0-10 */
     overallScore: number;
-    criteria: { grammar: number; vocabulary: number; coherence: number; task: number };
+    criteria: ParagraphCriteria;
     issues: WritingIssue[];
     rewritten: string;
 };
@@ -54,9 +51,18 @@ export type ParagraphUsage = {
     limit: number;
 };
 
+/** The topic comes in both languages; the screen shows the one matching the UI language. */
+export type ParagraphTopic = {
+    topicId: number;
+    topicVietNamese: string;
+    topicEnglish: string;
+};
+
 export type SubmitParagraphInput = {
+    topicId: number;
     text: string;
-    topic: string;
+    /** The language being practised. */
+    language: WritingLanguage;
     /** The learner's UI language, so the explanations come back in a language they read. */
     uiLanguage: string;
 };
@@ -72,101 +78,9 @@ type ApiResult<T> = {
     error?: { code?: string; message?: string };
 };
 
-type MockRule = {
-    pattern: RegExp;
-    category: IssueCategory;
-    suggestion: string;
-    explanation: { vi: string; en: string };
-};
-
-// Deliberately tiny: it only exists so the feedback screen has something real-looking to show.
-const MOCK_RULES: MockRule[] = [
-    {
-        pattern: /\bI go\b/g,
-        category: "grammar",
-        suggestion: "I went",
-        explanation: { vi: "Hành động đã xảy ra nên dùng thì quá khứ đơn.", en: "The action already happened, so use the simple past." },
-    },
-    {
-        pattern: /\band buy\b/g,
-        category: "grammar",
-        suggestion: "and bought",
-        explanation: { vi: "Động từ cần ở quá khứ để khớp với phần còn lại của câu.", en: "The verb must be in the past to match the rest of the sentence." },
-    },
-    {
-        pattern: /\bfruits was\b/gi,
-        category: "grammar",
-        suggestion: "fruits were",
-        explanation: { vi: "Danh từ số nhiều đi với \"were\".", en: "A plural noun takes \"were\"." },
-    },
-    {
-        pattern: /\bmany fruit\b/gi,
-        category: "vocabulary",
-        suggestion: "a lot of fruit",
-        explanation: { vi: "\"Fruit\" thường không đếm được, nên dùng \"a lot of\".", en: "\"Fruit\" is usually uncountable, so use \"a lot of\"." },
-    },
-    ...(["dont", "cant", "wont"] as const).map(
-        (word): MockRule => ({
-            pattern: new RegExp(`\\b${word}\\b`, "gi"),
-            category: "spelling",
-            suggestion: `${word.slice(0, -1)}'t`,
-            explanation: { vi: "Thiếu dấu nháy đơn trong dạng viết tắt.", en: "The contraction is missing its apostrophe." },
-        }),
-    ),
-];
-
-const MOCK_USAGE_KEY = "writing-paragraph-usage";
-
-function todayKey(): string {
-    return new Date().toISOString().slice(0, 10);
-}
-
-function readMockUsed(): number {
-    if (typeof window === "undefined") return 0;
-    try {
-        const stored = JSON.parse(window.localStorage.getItem(MOCK_USAGE_KEY) ?? "null") as { day: string; used: number } | null;
-        return stored && stored.day === todayKey() ? stored.used : 0;
-    } catch {
-        return 0;
-    }
-}
-
-function writeMockUsed(used: number) {
-    window.localStorage.setItem(MOCK_USAGE_KEY, JSON.stringify({ day: todayKey(), used }));
-}
-
-function clampScore(value: number): number {
-    return Math.round(Math.min(10, Math.max(0, value)) * 10) / 10;
-}
-
-function mockFeedback(input: SubmitParagraphInput): ParagraphFeedback {
-    const language = input.uiLanguage === "vi" ? "vi" : "en";
-    const issues: WritingIssue[] = [];
-    let rewritten = input.text.trim();
-
-    for (const rule of MOCK_RULES) {
-        for (const match of input.text.matchAll(rule.pattern)) {
-            issues.push({
-                category: rule.category,
-                original: match[0],
-                suggestion: rule.suggestion,
-                explanation: rule.explanation[language],
-            });
-        }
-        rewritten = rewritten.replace(rule.pattern, rule.suggestion);
-    }
-
-    const words = countWords(input.text);
-    const sentences = input.text.split(/[.!?]+/).filter((part) => part.trim()).length;
-    const count = (category: IssueCategory) => issues.filter((issue) => issue.category === category).length;
-
-    const grammar = clampScore(9.5 - count("grammar") * 1.5 - count("spelling"));
-    const vocabulary = clampScore(6 + Math.min(3, new Set(input.text.toLowerCase().split(/\W+/)).size / Math.max(words, 1) * 3) - count("vocabulary"));
-    const coherence = clampScore(5 + Math.min(4, sentences));
-    const task = clampScore(words >= 30 ? 9 : 7);
-    const overallScore = clampScore((grammar + vocabulary + coherence + task) / 4);
-
-    return { overallScore, criteria: { grammar, vocabulary, coherence, task }, issues, rewritten };
+/** HTTP status of a failed request, so the screen can react differently to 429 (quota) and 503 (AI busy). */
+export function getWritingErrorStatus(err: unknown): number | undefined {
+    return axios.isAxiosError(err) ? err.response?.status : undefined;
 }
 
 export function writingErrorMessage(err: unknown): string {
@@ -206,9 +120,18 @@ export async function getSentence(
     return sentence;
 }
 
-export async function getParagraphUsage(): Promise<ParagraphUsage> {
-    if (USE_PARAGRAPH_MOCK) return { used: readMockUsed(), limit: PARAGRAPH_DAILY_LIMIT };
+/** A random paragraph topic of `level`, preferring ones the learner has not written in this language yet. */
+export async function getParagraphTopic(language: WritingLanguage, level: WritingLevel): Promise<ParagraphTopic> {
+    const response = await authApis().get<ApiResult<ParagraphTopic>>(endpoints.getWritingParagraphTopic, {
+        params: { language, level },
+    });
+    if (!response.data?.isSuccess || !response.data.value) {
+        throw new Error(response.data?.error?.message || "Không tải được đề bài.");
+    }
+    return response.data.value;
+}
 
+export async function getParagraphUsage(): Promise<ParagraphUsage> {
     const response = await authApis().get<ApiResult<ParagraphUsage>>(endpoints.getWritingParagraphUsage);
     if (!response.data?.isSuccess || !response.data.value) {
         throw new Error(response.data?.error?.message || "Không tải được số lượt chấm.");
@@ -216,16 +139,63 @@ export async function getParagraphUsage(): Promise<ParagraphUsage> {
     return response.data.value;
 }
 
-/** Sends a paragraph to be graded. The backend answers 429 once the daily limit is used up. */
-export async function submitParagraph(input: SubmitParagraphInput): Promise<SubmitParagraphResult> {
-    if (USE_PARAGRAPH_MOCK) {
-        await new Promise((resolve) => setTimeout(resolve, 1500));
-        const used = readMockUsed();
-        if (used >= PARAGRAPH_DAILY_LIMIT) throw new Error("Bạn đã dùng hết lượt chấm hôm nay. Hãy quay lại vào ngày mai.");
-        writeMockUsed(used + 1);
-        return { feedback: mockFeedback(input), usage: { used: used + 1, limit: PARAGRAPH_DAILY_LIMIT } };
-    }
+/** One row of the history list. */
+export type ParagraphHistoryItem = {
+    submissionId: number;
+    topicVietNamese: string;
+    topicEnglish: string;
+    levelId: number;
+    /** The language that was practised. */
+    language: string;
+    /** 0-10 */
+    score: number;
+    /** UTC timestamp, possibly without a zone suffix. */
+    submissionDate: string;
+};
 
+/** A past submission with its stored grading. */
+export type ParagraphHistoryDetail = {
+    submissionId: number;
+    topicVietNamese: string;
+    topicEnglish: string;
+    levelId: number;
+    language: string;
+    submissionDate: string;
+    content: string;
+    feedback: ParagraphFeedback;
+};
+
+export async function fetchParagraphHistory(signal?: AbortSignal): Promise<ParagraphHistoryItem[]> {
+    const response = await authApis().get<ApiResult<ParagraphHistoryItem[]>>(endpoints.getWritingParagraphHistory, {
+        signal,
+    });
+    if (!response.data?.isSuccess || !response.data.value) {
+        throw new Error(response.data?.error?.message || "Không tải được lịch sử.");
+    }
+    return response.data.value;
+}
+
+export async function fetchParagraphSubmission(submissionId: number): Promise<ParagraphHistoryDetail> {
+    const response = await authApis().get<ApiResult<ParagraphHistoryDetail>>(
+        `${endpoints.getWritingParagraphHistory}/${submissionId}`,
+    );
+    if (!response.data?.isSuccess || !response.data.value) {
+        throw new Error(response.data?.error?.message || "Không mở được bài viết.");
+    }
+    return response.data.value;
+}
+
+/** The API returns UTC timestamps without a zone suffix; without one the browser would read them as local time. */
+export function formatWritingDate(value: string): string {
+    const hasZone = /(Z|[+-]\d{2}:?\d{2})$/.test(value);
+    return new Date(hasZone ? value : `${value}Z`).toLocaleDateString();
+}
+
+/**
+ * Sends a paragraph to be graded. The backend answers 429 once the daily limit is used up and 503 when the
+ * AI could not grade it (the grading is then not counted).
+ */
+export async function submitParagraph(input: SubmitParagraphInput): Promise<SubmitParagraphResult> {
     const response = await authApis().post<ApiResult<SubmitParagraphResult>>(endpoints.submitWritingParagraph, input);
     if (!response.data?.isSuccess || !response.data.value) {
         throw new Error(response.data?.error?.message || "Không chấm được bài viết.");

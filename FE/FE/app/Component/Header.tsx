@@ -24,7 +24,12 @@ function isValidImageSrc(src: string): boolean {
     return /^https?:\/\//i.test(src) || src.startsWith("/");
 }
 
-export default function Header() {
+type HeaderProps = {
+    /** Mirrors the desktop sidebar width so the header starts beside it instead of underneath it. */
+    sidebarCollapsed?: boolean;
+};
+
+export default function Header({ sidebarCollapsed = false }: HeaderProps) {
     const router = useRouter();
     const [isDarkMode, setIsDarkMode] = useState(false);
     const [authModal, setAuthModal] = useState<"login" | "register" | null>(null);
@@ -166,7 +171,7 @@ export default function Header() {
     };
 
     return (
-        <div className="fixed top-0 left-0 right-0 z-40 h-[72px] bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800 pl-[68px] pr-3 sm:pr-6 lg:pl-6 flex items-center gap-2 sm:gap-4 transition-colors">
+        <div className={`fixed top-0 left-0 right-0 ${sidebarCollapsed ? "lg:left-20" : "lg:left-64"} z-40 h-[72px] bg-white dark:bg-slate-900 border-b border-gray-200 dark:border-slate-800 pl-[68px] pr-3 sm:pr-6 lg:pl-6 flex items-center gap-2 sm:gap-4 transition-[left,colors] duration-300`}>
             {isLogin ? (
                 <>
                     {/* LEFT - SEARCH */}

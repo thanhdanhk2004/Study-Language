@@ -8,6 +8,7 @@ namespace Writing.Application.Common
     public static class WritingRules
     {
         public const int MaxDailySubmissions = 2;
+        public const int HistoryLimit = 50;
 
         public static DateOnly Today()
         {

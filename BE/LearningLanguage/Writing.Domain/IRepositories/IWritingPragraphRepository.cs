@@ -2,6 +2,7 @@
 using System.Collections.Generic;
 using System.Text;
 using Writing.Domain.Entities;
+using Writing.Domain.Model;
 
 namespace Writing.Domain.IRepositories
 {
@@ -13,5 +14,7 @@ namespace Writing.Domain.IRepositories
         Task<bool> TryReserve(int userId, DateOnly date, int limit, CancellationToken ct);
         Task Refund(int userId, DateOnly date);
         Task AddSubmission(WritingSubmission submission, CancellationToken ct);
+        Task<List<ParagraphItemHistory>> GetSubmissionHistory(int userId, int take, CancellationToken ct);
+        Task<WritingSubmission?> GetSubmissionDetail(int submissionId, int userId, CancellationToken ct);
     }
 }

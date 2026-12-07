@@ -3,6 +3,7 @@
 import { useEffect, useRef, useState, type ReactNode } from "react";
 import { usePathname } from "next/navigation";
 import Footer from "./Footer";
+import Header from "./Header";
 import Sidebar from "./Sidebar";
 
 type AppShellProps = {
@@ -27,12 +28,15 @@ export default function AppShell({ children }: AppShellProps) {
     const contentOffset = collapsed ? "lg:ml-20" : "lg:ml-64";
 
     return (
-        <div className="flex flex-1 pt-[72px]">
-            <Sidebar collapsed={collapsed} onCollapsedChange={setCollapsed} />
-            <div className={`min-w-0 flex flex-1 flex-col transition-[margin] duration-300 ${contentOffset}`}>
-                <main className="min-w-0 flex-1">{children}</main>
-                <Footer />
+        <>
+            <Header sidebarCollapsed={collapsed} />
+            <div className="flex flex-1 pt-[72px]">
+                <Sidebar collapsed={collapsed} onCollapsedChange={setCollapsed} />
+                <div className={`min-w-0 flex flex-1 flex-col transition-[margin] duration-300 ${contentOffset}`}>
+                    <main className="min-w-0 flex-1">{children}</main>
+                    <Footer />
+                </div>
             </div>
-        </div>
+        </>
     );
 }

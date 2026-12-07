@@ -6,6 +6,7 @@ using System.Collections.Generic;
 using System.Text;
 using Writing.Domain.Entities;
 using Writing.Domain.IRepositories;
+using Writing.Domain.Model;
 
 namespace Writing.Infratructure.Repository
 {
@@ -31,6 +32,22 @@ namespace Writing.Infratructure.Repository
             return await fresh.OrderBy(f => Guid.NewGuid()).FirstOrDefaultAsync(token) ??
                 await all.OrderBy(f => Guid.NewGuid()).FirstOrDefaultAsync(token);
 
+        }
+
+        public async Task<WritingSubmission?> GetSubmissionDetail(int submissionId, int userId, CancellationToken ct)
+        {
+            return await _context.WritingSubmissions.Include(w => w.WritingTopic).Where(w => w.SubmissionId == submissionId && w.UserId == userId).FirstOrDefaultAsync(ct);
+        }
+
+        public async Task<List<ParagraphItemHistory>> GetSubmissionHistory(int userId, int take, CancellationToken ct)
+        {
+            if(take <= 0)
+                take = 10;
+            return await _context.WritingSubmissions.Where(w => w.UserId == userId)
+                .OrderByDescending(w => w.SubmissionDate)
+                .Take(take)
+                .Select(w => new ParagraphItemHistory(w.SubmissionId, w.WritingTopic.TopicVietNamese, w.WritingTopic.TopicEnglish, w.WritingTopic.LevelId, w.Language, w.Score, w.SubmissionDate))
+                .ToListAsync(ct);
         }
 
         public async Task<WritingTopic?> GetTopic(int topicId, CancellationToken ct)

@@ -42,8 +42,10 @@ export const endpoints = {
     'updateListeningExercise': (exerciseId: string | number) => `${API_BASE_URL}/listening/exercises/${exerciseId}`,
     'submitListeningAttempt': (exerciseId: string | number) => `${API_BASE_URL}/listening/exercises/${exerciseId}/attempts`,
     'getWritingSentence': `${API_BASE_URL}/writing/sentence`,
+    'getWritingParagraphTopic': `${API_BASE_URL}/writing/paragraphs/topic`,
     'getWritingParagraphUsage': `${API_BASE_URL}/writing/paragraphs/usage`,
     'submitWritingParagraph': `${API_BASE_URL}/writing/paragraphs`,
+    'getWritingParagraphHistory': `${API_BASE_URL}/writing/paragraphs/history`,
 }
 
 // Backend keeps the refresh token in an HttpOnly cookie; it only ever returns the access token in the body.

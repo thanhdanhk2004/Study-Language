@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Globe, Info, Languages, PenLine, Shuffle, type LucideIcon } from "lucide-react";
+import { ChevronDown, Globe, Languages, PenLine, Shuffle, type LucideIcon } from "lucide-react";
 import { useEffect, useState } from "react";
 import {
     DEFAULT_WRITING_LANGUAGE,
@@ -9,7 +9,6 @@ import {
     type WritingLanguage,
     type WritingLevel,
 } from "../../../lib/writing/preferences";
-import { USE_PARAGRAPH_MOCK } from "../../../lib/writing/service";
 import { useLanguage } from "../../Context/LanguageContext";
 import WritingLanguageModal from "./WritingLanguageModal";
 import OrderRound from "./OrderRound";
@@ -100,16 +99,6 @@ export default function WritingPractice() {
                 }}
             />
 
-            {mode === "paragraph" && USE_PARAGRAPH_MOCK && (
-                <div
-                    role="note"
-                    className="flex items-start gap-2 rounded-lg border border-amber-200 bg-amber-50 px-4 py-3 text-sm text-amber-800 dark:border-amber-900 dark:bg-amber-950 dark:text-amber-200"
-                >
-                    <Info className="mt-0.5 shrink-0" size={16} />
-                    {text.demoBanner}
-                </div>
-            )}
-
             <div className="flex flex-wrap gap-2" role="group" aria-label={text.modeGroup}>
                 {modes.map(({ id, label, icon: Icon }) => {
                     const isCurrent = id === mode;
@@ -150,7 +139,9 @@ export default function WritingPractice() {
                     renderRound={(sentence, onChecked) => <TranslateRound sentence={sentence} onChecked={onChecked} />}
                 />
             )}
-            {mode === "paragraph" && <ParagraphMode key={`paragraph-${language}`} />}
+            {mode === "paragraph" && (
+                <ParagraphMode key={`paragraph-${sessionKey}`} writingLanguage={writingLanguage} level={level} />
+            )}
         </div>
     );
 }

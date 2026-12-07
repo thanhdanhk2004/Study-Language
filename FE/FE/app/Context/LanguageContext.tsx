@@ -402,7 +402,6 @@ type TranslationValue = {
     writing: {
         title: string;
         subtitle: string;
-        demoBanner: string;
         modeGroup: string;
         modeOrder: string;
         modeTranslate: string;
@@ -434,7 +433,14 @@ type TranslationValue = {
         acceptedAnswers: string;
         topicLabel: string;
         newTopic: string;
-        topics: string[];
+        topicLoading: string;
+        unitWords: string;
+        unitChars: string;
+        essayTitle: string;
+        highlightHint: string;
+        errAiBusy: string;
+        gradingWaitTitle: string;
+        gradingWaitHint: string;
         paragraphLabel: string;
         paragraphPlaceholder: string;
         wordCount: string;
@@ -451,7 +457,8 @@ type TranslationValue = {
         critGrammar: string;
         critVocabulary: string;
         critCoherence: string;
-        critTask: string;
+        critCohesion: string;
+        critTaskAchievement: string;
         issuesTitle: string;
         noIssues: string;
         issueGrammar: string;
@@ -460,6 +467,16 @@ type TranslationValue = {
         issueStyle: string;
         rewrittenTitle: string;
         writeAnother: string;
+        historyButton: string;
+        historyTitle: string;
+        historyClose: string;
+        historyEmpty: string;
+        historyRetry: string;
+        historyLoadError: string;
+        historyOpenError: string;
+        historyScore: string;
+        historyViewing: string;
+        historyBack: string;
         pickTitle: string;
         pickDescription: string;
         pickLanguageLabel: string;
@@ -866,7 +883,6 @@ const translations: Record<Language, TranslationValue> = {
         writing: {
             title: "Luyện viết",
             subtitle: "Viết câu và đoạn văn, nhận kết quả chấm và gợi ý sửa ngay.",
-            demoBanner: "Chế độ demo: backend chấm đoạn văn chưa sẵn sàng nên bài viết chỉ được chấm bằng vài quy tắc đơn giản, không phải AI thật.",
             modeGroup: "Chế độ luyện viết",
             modeOrder: "Sắp xếp từ",
             modeTranslate: "Dịch câu",
@@ -898,23 +914,23 @@ const translations: Record<Language, TranslationValue> = {
             acceptedAnswers: "Đáp án chấp nhận được",
             topicLabel: "Đề bài",
             newTopic: "Đổi đề",
-            topics: [
-                "Kể về chuyến đi chợ gần nhất của bạn.",
-                "Giới thiệu về một người bạn thân của bạn.",
-                "Mô tả một ngày cuối tuần lý tưởng.",
-                "Bạn muốn đi du lịch ở đâu và vì sao?",
-                "Kể về một món ăn bạn thích nấu hoặc thích ăn.",
-                "Mô tả thành phố hoặc nơi bạn đang sống.",
-            ],
+            topicLoading: "Đang tải đề bài...",
+            unitWords: "từ",
+            unitChars: "ký tự",
+            essayTitle: "Bài viết của bạn",
+            highlightHint: "Bấm vào phần được tô màu để xem giải thích.",
+            errAiBusy: "AI đang bận nên chưa chấm được. Bạn không bị trừ lượt, hãy thử lại sau ít phút.",
+            gradingWaitTitle: "Đang chấm bài, vui lòng chờ...",
+            gradingWaitHint: "AI đang đọc và chấm bài của bạn, việc này có thể mất vài chục giây. Đừng đóng trang nhé.",
             paragraphLabel: "Bài viết của bạn",
             paragraphPlaceholder: "Viết bằng ngôn ngữ bạn đang học...",
-            wordCount: "{count} / {max} từ",
-            wordRange: "Viết {min}–{max} từ",
+            wordCount: "{count} / {max} {unit}",
+            wordRange: "Viết {min}–{max} {unit}",
             quotaLabel: "Lượt chấm hôm nay: {used}/{limit}",
             quotaHint: "Mỗi lần gửi chấm trừ 1 lượt",
             errParaEmpty: "Hãy viết nội dung trước khi gửi chấm.",
-            errParaShort: "Bài viết cần ít nhất {min} từ.",
-            errParaLong: "Bài viết tối đa {max} từ.",
+            errParaShort: "Bài viết cần ít nhất {min} {unit}.",
+            errParaLong: "Bài viết tối đa {max} {unit}.",
             errQuota: "Bạn đã dùng hết {limit} lượt chấm hôm nay. Quay lại vào ngày mai nhé.",
             submit: "Gửi chấm",
             grading: "Đang chấm...",
@@ -922,7 +938,8 @@ const translations: Record<Language, TranslationValue> = {
             critGrammar: "Ngữ pháp",
             critVocabulary: "Từ vựng",
             critCoherence: "Mạch lạc",
-            critTask: "Đúng đề",
+            critCohesion: "Liên kết",
+            critTaskAchievement: "Đúng đề",
             issuesTitle: "{count} điểm cần sửa",
             noIssues: "Không phát hiện lỗi nào, rất tốt!",
             issueGrammar: "Ngữ pháp",
@@ -931,6 +948,16 @@ const translations: Record<Language, TranslationValue> = {
             issueStyle: "Văn phong",
             rewrittenTitle: "Bản viết lại tự nhiên hơn",
             writeAnother: "Viết bài khác",
+            historyButton: "Lịch sử",
+            historyTitle: "Lịch sử bài viết",
+            historyClose: "Đóng",
+            historyEmpty: "Bạn chưa có bài viết nào được chấm.",
+            historyRetry: "Thử lại",
+            historyLoadError: "Không tải được lịch sử.",
+            historyOpenError: "Không mở được bài này.",
+            historyScore: "{score}/10",
+            historyViewing: "Bài đã chấm ngày {date}",
+            historyBack: "Quay lại luyện viết",
             pickTitle: "Luyện viết",
             pickDescription: "Chọn ngôn ngữ bạn muốn luyện viết.",
             pickLanguageLabel: "Ngôn ngữ luyện",
@@ -1335,7 +1362,6 @@ const translations: Record<Language, TranslationValue> = {
         writing: {
             title: "Writing practice",
             subtitle: "Write sentences and paragraphs and get instant grading and corrections.",
-            demoBanner: "Demo mode: paragraph grading has no backend yet, so it uses a few simple rules instead of real AI.",
             modeGroup: "Writing mode",
             modeOrder: "Word order",
             modeTranslate: "Translate",
@@ -1367,23 +1393,23 @@ const translations: Record<Language, TranslationValue> = {
             acceptedAnswers: "Accepted answers",
             topicLabel: "Topic",
             newTopic: "Change topic",
-            topics: [
-                "Tell us about your most recent trip to the market.",
-                "Introduce one of your close friends.",
-                "Describe your ideal weekend.",
-                "Where would you like to travel, and why?",
-                "Write about a dish you love to cook or eat.",
-                "Describe the city or place where you live.",
-            ],
+            topicLoading: "Loading topic...",
+            unitWords: "words",
+            unitChars: "characters",
+            essayTitle: "Your paragraph",
+            highlightHint: "Tap a highlighted part to see the explanation.",
+            errAiBusy: "The AI is busy right now. You were not charged a grading, please try again in a few minutes.",
+            gradingWaitTitle: "Grading your paragraph, please wait...",
+            gradingWaitHint: "The AI is reading and grading your paragraph. This can take up to a minute, so please keep this page open.",
             paragraphLabel: "Your paragraph",
             paragraphPlaceholder: "Write in the language you are learning...",
-            wordCount: "{count} / {max} words",
-            wordRange: "Write {min}–{max} words",
+            wordCount: "{count} / {max} {unit}",
+            wordRange: "Write {min}–{max} {unit}",
             quotaLabel: "Gradings today: {used}/{limit}",
             quotaHint: "Each submission uses 1 grading",
             errParaEmpty: "Write something before submitting.",
-            errParaShort: "Your paragraph needs at least {min} words.",
-            errParaLong: "Your paragraph can have at most {max} words.",
+            errParaShort: "Your paragraph needs at least {min} {unit}.",
+            errParaLong: "Your paragraph can have at most {max} {unit}.",
             errQuota: "You've used all {limit} gradings for today. Come back tomorrow.",
             submit: "Submit for grading",
             grading: "Grading...",
@@ -1391,7 +1417,8 @@ const translations: Record<Language, TranslationValue> = {
             critGrammar: "Grammar",
             critVocabulary: "Vocabulary",
             critCoherence: "Coherence",
-            critTask: "On topic",
+            critCohesion: "Cohesion",
+            critTaskAchievement: "On topic",
             issuesTitle: "{count} things to fix",
             noIssues: "No issues found. Well done!",
             issueGrammar: "Grammar",
@@ -1400,6 +1427,16 @@ const translations: Record<Language, TranslationValue> = {
             issueStyle: "Style",
             rewrittenTitle: "A more natural rewrite",
             writeAnother: "Write another",
+            historyButton: "History",
+            historyTitle: "Writing history",
+            historyClose: "Close",
+            historyEmpty: "You have no graded paragraphs yet.",
+            historyRetry: "Retry",
+            historyLoadError: "Could not load your history.",
+            historyOpenError: "Could not open this paragraph.",
+            historyScore: "{score}/10",
+            historyViewing: "Graded on {date}",
+            historyBack: "Back to writing",
             pickTitle: "Writing practice",
             pickDescription: "Choose the language you want to practise writing.",
             pickLanguageLabel: "Practice language",

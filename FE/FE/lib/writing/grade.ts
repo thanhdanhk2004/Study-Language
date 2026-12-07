@@ -176,3 +176,11 @@ export function shuffleWords(words: string[], seed: number): string[] {
 export function countWords(text: string): number {
     return text.trim() ? text.trim().split(/\s+/).length : 0;
 }
+
+/**
+ * Length of a paragraph the way the backend measures it: words for spaced languages, non-space characters
+ * for Japanese and Chinese (which have no spaces between words).
+ */
+export function countWritten(text: string, language?: string): number {
+    return isUnspaced(language) ? text.replace(/\s+/g, "").length : countWords(text);
+}
