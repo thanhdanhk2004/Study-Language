@@ -1,11 +1,12 @@
 "use client";
 
-import { Eraser, Lightbulb } from "lucide-react";
-import { useMemo, useState } from "react";
+import { Check, Eraser, Lightbulb, Plus } from "lucide-react";
+import { useEffect, useMemo, useState } from "react";
 import { fillTemplate } from "../../../lib/listening/cloze";
 import { gradeOrder, shuffleWords, splitWords, wordSeparator, type OrderGrade } from "../../../lib/writing/grade";
 import type { WritingSentence } from "../../../lib/writing/service";
 import { useLanguage } from "../../Context/LanguageContext";
+import AddWordDialog from "../listening/AddWordDialog";
 import type { RoundReport } from "./SentenceSession";
 
 type Chip = { id: number; word: string };
@@ -17,6 +18,36 @@ const CHIP_IDLE =
 const CHIP_RIGHT =
     "border-green-500 bg-green-50 text-green-800 dark:border-green-600 dark:bg-green-950 dark:text-green-200";
 const CHIP_WRONG = "border-red-500 bg-red-50 text-red-800 dark:border-red-600 dark:bg-red-950 dark:text-red-200";
+
+/** The chip text without the punctuation around it ("coffee." -> "coffee"), as it goes on a flashcard. */
+function cardWord(word: string): string {
+    return word.replace(/^[^\p{L}\p{N}]+|[^\p{L}\p{N}]+$/gu, "");
+}
+
+type AddButtonProps = {
+    label: string;
+    saved: boolean;
+    onClick: () => void;
+};
+
+/** Small "+" on the corner of a word, same behaviour as in Listening. The parent must have the `group` class. */
+function AddButton({ label, saved, onClick }: AddButtonProps) {
+    return (
+        <button
+            type="button"
+            aria-label={label}
+            title={label}
+            onClick={onClick}
+            className={`absolute -right-2 -top-2.5 z-10 flex h-[18px] w-[18px] items-center justify-center rounded-full border bg-white transition-opacity dark:bg-slate-900 ${
+                saved
+                    ? "border-emerald-400 text-emerald-600 opacity-100 dark:text-emerald-400"
+                    : "border-gray-300 text-gray-500 opacity-0 hover:border-indigo-500 hover:bg-indigo-600 hover:text-white focus-visible:opacity-100 group-hover:opacity-100 dark:border-slate-600 dark:text-slate-400 [@media(hover:none)]:opacity-100"
+            }`}
+        >
+            {saved ? <Check size={11} /> : <Plus size={11} />}
+        </button>
+    );
+}
 
 type OrderRoundProps = {
     sentence: WritingSentence;
@@ -38,7 +69,30 @@ export default function OrderRound({ sentence, onChecked }: OrderRoundProps) {
     const [hintShown, setHintShown] = useState(false);
     const [error, setError] = useState("");
 
+    // Words can be added to a flashcard set only once the answer has been revealed.
+    const [addTarget, setAddTarget] = useState<string | null>(null);
+    const [savedWords, setSavedWords] = useState<Set<string>>(new Set());
+    const [notice, setNotice] = useState("");
+
+    useEffect(() => {
+        if (!notice) return;
+        const timer = setTimeout(() => setNotice(""), 4000);
+        return () => clearTimeout(timer);
+    }, [notice]);
+
     const checked = grade !== null;
+
+    function addButton(word: string) {
+        const clean = cardWord(word);
+        if (!clean) return null;
+        return (
+            <AddButton
+                label={`${t.listening.addWordTitle}: ${clean}`}
+                saved={savedWords.has(clean.toLowerCase())}
+                onClick={() => setAddTarget(clean)}
+            />
+        );
+    }
 
     function place(chip: Chip) {
         if (checked) return;
@@ -91,15 +145,18 @@ export default function OrderRound({ sentence, onChecked }: OrderRoundProps) {
                     placed.map((chip, position) => {
                         const tone = grade ? (grade.positionCorrect[position] ? CHIP_RIGHT : CHIP_WRONG) : CHIP_IDLE;
                         return (
-                            <button
-                                key={chip.id}
-                                type="button"
-                                disabled={checked}
-                                onClick={() => unplace(chip)}
-                                className={`${CHIP_BASE} ${tone}`}
-                            >
-                                {chip.word}
-                            </button>
+                            <span key={chip.id} className="group relative inline-block">
+                                <button
+                                    type="button"
+                                    disabled={checked}
+                                    onClick={() => unplace(chip)}
+                                    className={`${CHIP_BASE} ${tone}`}
+                                >
+                                    {chip.word}
+                                </button>
+                                {/* On a correct answer these chips are the answer itself. */}
+                                {grade?.correct && addButton(chip.word)}
+                            </span>
                         );
                     })
                 )}
@@ -135,6 +192,43 @@ export default function OrderRound({ sentence, onChecked }: OrderRoundProps) {
                         <p className="text-gray-700 dark:text-slate-300">{fillTemplate(text.wrongOrder, { answer: grade.answer })}</p>
                     ))}
             </div>
+
+            {/* Wrong answer: the chips above are the learner's attempt, so offer the words of the right sentence. */}
+            {grade && !grade.correct && (
+                <div className="flex flex-wrap gap-2">
+                    {splitWords(grade.answer, sentence.language).map((word, position) => (
+                        <span key={position} className="group relative inline-block">
+                            <span className={`inline-block ${CHIP_BASE} ${CHIP_RIGHT}`}>{word}</span>
+                            {addButton(word)}
+                        </span>
+                    ))}
+                </div>
+            )}
+
+            {grade && <p className="text-xs text-gray-500 dark:text-slate-400">{text.orderAddHint}</p>}
+
+            {notice && (
+                <div
+                    role="status"
+                    className="rounded-lg border border-emerald-200 bg-emerald-50 px-4 py-2 text-sm text-emerald-700 dark:border-emerald-900 dark:bg-emerald-950 dark:text-emerald-300"
+                >
+                    {notice}
+                </div>
+            )}
+
+            {addTarget && grade && (
+                <AddWordDialog
+                    word={addTarget}
+                    example={grade.answer}
+                    languageCode={sentence.language}
+                    onClose={() => setAddTarget(null)}
+                    onAdded={(addedSets) => {
+                        setSavedWords((current) => new Set(current).add(addTarget.toLowerCase()));
+                        setNotice(fillTemplate(t.listening.addWordSaved, { word: addTarget, sets: addedSets.join(", ") }));
+                        setAddTarget(null);
+                    }}
+                />
+            )}
 
             {!checked && (
                 <div className="flex items-center justify-between">

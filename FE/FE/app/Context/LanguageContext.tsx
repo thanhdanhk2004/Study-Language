@@ -415,6 +415,7 @@ type TranslationValue = {
         orderAnswerArea: string;
         orderWordBank: string;
         orderEmpty: string;
+        orderAddHint: string;
         errOrderEmpty: string;
         hintButton: string;
         hintText: string;
@@ -896,6 +897,7 @@ const translations: Record<Language, TranslationValue> = {
             orderAnswerArea: "Câu của bạn",
             orderWordBank: "Các từ có thể chọn",
             orderEmpty: "Bấm vào từ bên dưới để đặt vào câu",
+            orderAddHint: "Bấm dấu + trên một từ để thêm vào flashcard.",
             errOrderEmpty: "Hãy đặt ít nhất một từ vào câu trước.",
             hintButton: "Gợi ý",
             hintText: "Câu bắt đầu bằng: {words}",
@@ -1375,6 +1377,7 @@ const translations: Record<Language, TranslationValue> = {
             orderAnswerArea: "Your sentence",
             orderWordBank: "Available words",
             orderEmpty: "Tap a word below to add it to the sentence",
+            orderAddHint: "Press + on a word to add it to a flashcard set.",
             errOrderEmpty: "Add at least one word to the sentence first.",
             hintButton: "Hint",
             hintText: "The sentence starts with: {words}",
